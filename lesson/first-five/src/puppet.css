@@ -1,0 +1,815 @@
+.puppet {
+  --max: 1300px;
+  background: #f7f5ef;
+}
+.puppetdesk {
+  padding-top: 14px;
+}
+.storyhead {
+  margin-bottom: 12px;
+}
+.storyhead h2 {
+  font-size: 23px;
+}
+.storyhead > .line:last-child {
+  gap: 4px;
+}
+.stagegrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 26%, 350px);
+  gap: 16px;
+  align-items: start;
+}
+.playarea {
+  background: white;
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-width: 0;
+}
+.proscenium {
+  position: relative;
+  isolation: isolate;
+  background: #092233;
+  overflow: hidden;
+}
+#stage {
+  width: 100%;
+  touch-action: none;
+  aspect-ratio: 16/9;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+  outline-offset: -6px;
+}
+#stage:active {
+  cursor: grabbing;
+}
+.transport {
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: space-between;
+}
+.transport .line {
+  flex: 1;
+}
+.transport span {
+  font-size: 14px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+#clockRange {
+  flex: 1;
+}
+#clock {
+  min-width: 36px;
+}
+#endTime,
+.stagehint {
+  color: var(--muted);
+}
+.stagehint {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.stagehint span {
+  font-size: 13px;
+  font-weight: 500;
+}
+#recordBadge,
+#stopper,
+#screenExit {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  background: #14263ddd;
+  color: white;
+  font-size: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+}
+#recordBadge {
+  left: 14px;
+  pointer-events: none;
+}
+#recordBadge:before {
+  content: '';
+  display: inline-block;
+  vertical-align: 0;
+  width: 10px;
+  height: 10px;
+  background: #ff6749;
+  border-radius: 100%;
+  margin-right: 9px;
+}
+#screenExit,
+#stopper {
+  right: 14px;
+  border: 0;
+}
+#stopper {
+  background: #b73a26;
+}
+.cinema .playarea {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #031828;
+}
+.cinema .playarea .transport {
+  background: white;
+  width: 100%;
+}
+.cinema .proscenium {
+  width: min(100%, calc((100dvh - 73px) * 16 / 9));
+  margin: auto;
+}
+.cinema .stagehint {
+  display: none;
+}
+.actorchoice {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  padding: 3px 10px 3px 7px;
+}
+.actorchoice span {
+  flex: 1;
+  text-align: left;
+}
+.actorbox {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+#portrait {
+  width: 50px;
+}
+.direction {
+  padding: 20px;
+  display: flex;
+  gap: 13px;
+  flex-direction: column;
+  width: 100%;
+}
+.direction .field {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.direction textarea {
+  line-height: 1.45;
+  resize: none;
+}
+.locations {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: repeat(3, 1fr);
+}
+.locations button {
+  display: grid;
+  font-size: 13px;
+  padding: 3px 3px 6px;
+  gap: 5px;
+}
+.locations button img {
+  aspect-ratio: 1.65;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.locations button[aria-pressed='true'] {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+.direction #duration {
+  color: var(--teal);
+  gap: 6px;
+}
+.voicebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -10px 0;
+}
+#voiceinfo {
+  font-size: 13px;
+  color: var(--muted);
+  flex: 1;
+  white-space: nowrap;
+}
+#wave {
+  width: 55%;
+  max-height: 27px;
+}
+.direction #recordVoice,
+.direction [data-do='action'] {
+  min-height: 48px;
+  font-size: 16px;
+}
+.timeline {
+  grid-column: 1/2;
+  padding: 12px 18px 16px;
+}
+#reel {
+  display: flex;
+  align-items: stretch;
+  overflow: auto;
+  position: relative;
+  padding: 4px 0 0;
+  gap: 9px;
+  scrollbar-width: thin;
+}
+.clip,
+.newclip {
+  position: relative;
+  min-width: 115px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 0 0 min(22%, 175px);
+  border: 2px solid transparent;
+  background: #edf2f0;
+  padding: 3px;
+}
+.clip canvas {
+  width: 100%;
+  border-radius: 8px;
+  pointer-events: none;
+}
+.clip i {
+  left: 8px;
+  top: 8px;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  background: #0b2234d9;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 12px;
+  font-style: normal;
+}
+.clip[aria-pressed='true']:not(.primary),
+.shooting .clip[aria-current='true'] {
+  border-color: #e08b14;
+  background: #ffedca;
+  color: #7f480b;
+}
+.shooting .clip[aria-current='false'] {
+  border-color: transparent;
+  background: #edf2f0;
+}
+.clip div {
+  display: flex;
+  padding: 5px 4px 3px;
+  width: 100%;
+  font-size: 12px;
+  gap: 6px;
+  line-height: 18px;
+}
+.clip span {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.clip span + span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+.newclip {
+  background: #fcfbf8;
+  border: 1.5px dashed #b6c7c1;
+  gap: 6px;
+  color: var(--teal);
+  flex-basis: 110px;
+}
+.actorgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.actorgrid button {
+  flex-direction: column;
+  background: #f6f8f6;
+}
+.actorgrid canvas {
+  width: 100%;
+}
+.cutdialog {
+  width: min(690px, 96vw);
+}
+.cutspace {
+  display: grid;
+  place-items: center;
+  background: repeating-conic-gradient(#dce4e3 0 25%, #f5f6f4 25% 50%) 0/21px 21px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.cutspace canvas,
+.drawing,
+.editview {
+  max-width: 100%;
+  max-height: 44dvh;
+  touch-action: none;
+  border-radius: 10px;
+}
+.drawing {
+  margin: auto;
+  max-height: 55dvh;
+  border: 1px solid var(--line);
+}
+.ground span {
+  white-space: nowrap;
+}
+.ground output {
+  min-width: 30px;
+}
+.cutmsg {
+  font-size: 14px;
+  color: var(--deep);
+  font-weight: 620;
+}
+.inkbar button[data-paint] {
+  width: 33px;
+  height: 33px;
+  min-height: 0;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: var(--paint);
+  outline: 1px solid #c9cecb;
+  padding: 0;
+}
+.inkbar button[data-paint][aria-pressed='true'] {
+  outline: 3px solid var(--ink);
+}
+.inkbar input {
+  flex: 1;
+  min-width: 65px;
+}
+#ideas {
+  font-size: 17px;
+  padding-left: 23px;
+}
+#ideas li {
+  margin: 13px 0;
+}
+@media (min-width: 981px) {
+  .direction {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .stagegrid {
+    grid-template-rows: auto auto;
+  }
+  .direction {
+    position: sticky;
+    top: 12px;
+  }
+}
+@media (min-width: 981px) and (max-width: 1130px) {
+  .stagehint {
+    display: none;
+  }
+  .direction {
+    padding: 16px;
+    gap: 10px;
+  }
+}
+@media (max-width: 980px) {
+  .stagegrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .timeline {
+    grid-row: 2;
+  }
+  .direction {
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .direction > .rule {
+    display: none;
+  }
+  .direction .field {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .direction > .spread {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .voicebar {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .locations {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .locations button img {
+    max-height: 62px;
+  }
+  .actorbox {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .transport {
+    padding: 5px 12px;
+  }
+  .direction [data-do='action'] {
+    grid-row: 4;
+    grid-column: 1;
+  }
+  .direction #recordVoice {
+    grid-row: 4;
+    grid-column: 2;
+  }
+  .clip {
+    flex-basis: min(23%, 140px);
+  }
+}
+@media (max-width: 680px) {
+  .storyhead h2 {
+    font-size: 18px;
+  }
+  .storyhead .line {
+    gap: 6px;
+  }
+  .storyhead button {
+    padding: 8px;
+    min-height: 38px;
+  }
+  .storyhead button.sq {
+    min-width: 31px;
+    width: 31px;
+    height: 38px;
+  }
+  .storyhead .pill {
+    font-size: 12px;
+    padding: 3px 8px;
+  }
+  .storyhead [data-do='watch'] {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .storyhead {
+    gap: 0;
+    margin-bottom: 7px;
+  }
+  .puppetdesk {
+    padding-top: 7px;
+  }
+  .stagegrid {
+    gap: 9px;
+  }
+  .stagehint {
+    display: none;
+  }
+  .transport {
+    padding: 1px 9px;
+  }
+  .transport .line {
+    gap: 6px;
+  }
+  .transport span {
+    font-size: 13px;
+  }
+  .transport button.sq {
+    width: 34px;
+    min-width: 34px;
+    height: 40px;
+    min-height: 40px;
+  }
+  .timeline {
+    padding: 6px 10px 9px;
+  }
+  .timeline h3,
+  .direction h3 {
+    font-size: 15px;
+  }
+  .clip {
+    flex-basis: 29%;
+    min-width: 84px;
+  }
+  .clip div {
+    font-size: 11px;
+    gap: 3px;
+    padding: 2px 1px 0;
+  }
+  .clip span + span {
+    font-size: 11px;
+  }
+  .clip i {
+    width: 17px;
+    height: 17px;
+    font-size: 10px;
+    left: 5px;
+    top: 5px;
+    border-radius: 5px;
+  }
+  #reel {
+    gap: 5px;
+  }
+  .newclip {
+    flex-basis: 64px;
+    min-width: 64px;
+    padding: 2px;
+    font-size: 13px;
+  }
+  .direction {
+    padding: 10px;
+    gap: 7px 10px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .direction > .spread {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .direction #duration {
+    min-height: 29px;
+    padding: 2px;
+  }
+  .locations {
+    gap: 3px;
+  }
+  .locations button span {
+    display: none;
+  }
+  .locations button {
+    min-width: 0;
+    padding: 2px;
+    min-height: 42px;
+  }
+  .locations button img {
+    aspect-ratio: 1.22;
+    max-height: 48px;
+  }
+  .actorbox {
+    grid-row: 3;
+    gap: 3px;
+  }
+  .actorchoice {
+    font-size: 12px;
+    gap: 3px;
+    padding: 2px 5px;
+  }
+  .actorchoice span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .actorbox .sq {
+    width: 34px;
+    min-width: 34px;
+  }
+  #portrait {
+    width: 33px;
+  }
+  .actorchoice .ic {
+    width: 12px;
+  }
+  .direction .field {
+    grid-row: 2/4;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    gap: 3px;
+  }
+  .direction textarea {
+    padding: 5px 7px;
+    flex: 1;
+    line-height: 1.35;
+  }
+  .direction [data-do='action'],
+  .direction #recordVoice {
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .voicebar {
+    grid-column: 1/-1;
+    grid-row: 5;
+    margin: -3px 0 -6px;
+  }
+  .voicebar button.sq {
+    height: 35px;
+    min-height: 35px;
+  }
+  .actorgrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .importbar button {
+    white-space: nowrap;
+    font-size: 13px;
+    padding: 9px 6px;
+  }
+  #recordBadge,
+  #stopper,
+  #screenExit {
+    font-size: 12px;
+    margin: 0;
+    padding: 7px;
+    top: 6px;
+    min-height: 29px;
+  }
+  #stopper,
+  #screenExit {
+    right: 6px;
+  }
+  #recordBadge {
+    left: 6px;
+  }
+}
+@media (max-width: 365px) {
+  .storyhead [data-do='watch'] span {
+    display: none;
+  }
+  .timeline #running {
+    font-size: 11px;
+  }
+  .direction .ic {
+    width: 16px;
+  }
+  .cutdialog .segments button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .cutdialog .segments .ic {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  #reel .clip {
+    flex: 0 0 calc((100% - 72px) / 3);
+    min-width: 0;
+  }
+  #reel .newclip {
+    min-width: 55px;
+    flex-basis: 55px;
+  }
+  .stagehint {
+    display: none;
+  }
+  #reel .clip span + span {
+    display: none;
+  }
+  .timeline .clip div {
+    justify-content: center;
+  }
+  .locations button {
+    min-height: 40px;
+  }
+}
+@media (min-width: 981px) and (max-height: 920px) {
+  .puppetdesk,
+  .puppet .mastrow {
+    max-width: min(1300px, max(966px, calc((100dvh - 340px) * 2.23)));
+  }
+  .puppetdesk {
+    padding: 8px 0 14px;
+  }
+  .stagegrid {
+    gap: 12px;
+  }
+  .storyhead {
+    margin-bottom: 7px;
+  }
+  .direction {
+    padding: 16px;
+    gap: 12px;
+  }
+  .timeline {
+    padding: 7px 15px;
+  }
+  .clip {
+    flex-basis: 144px;
+  }
+  .clip canvas {
+    max-height: 75px;
+    object-fit: cover;
+  }
+  .transport {
+    padding-block: 5px;
+  }
+}
+@media (min-width: 981px) and (max-width: 1028px) {
+  .stagehint {
+    display: none;
+  }
+}
+@media (min-width: 981px) and (max-height: 780px) {
+  .puppet .mastrow {
+    min-height: 59px;
+  }
+  .direction {
+    gap: 9px;
+  }
+  .timeline .clip canvas {
+    max-height: 56px;
+  }
+  .stagehint {
+    display: none;
+  }
+}
+
+.castModes {
+  align-self: center;
+}
+.tapHint {
+  display: none;
+}
+@media (max-width: 680px) {
+  .puppetdesk .transport {
+    display: grid;
+    gap: 0;
+    grid-template-columns: 100%;
+  }
+  .tapHint {
+    display: block;
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+    margin: -2px 0 6px;
+  }
+  .cinema .tapHint,
+  .shooting .tapHint {
+    display: none;
+  }
+  .puppet .tools .collapse {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 368px) {
+  .castModes button {
+    padding: 6px 8px;
+  }
+  .cutdialog .segments button {
+    padding: 6px;
+  }
+}
+
+.inspire {
+  background: #f5f7f5;
+  padding: 14px;
+  border-radius: 14px;
+}
+.inspire summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--teal);
+}
+.inspire .stack {
+  padding-top: 15px;
+}
+#storyStatus {
+  font-size: 14px;
+  color: #8a420f;
+}
+@media print {
+  #paper .storyPaper {
+    break-inside: avoid;
+  }
+  .filmCard {
+    display: grid;
+    grid-template-columns: 86mm 1fr;
+    gap: 8mm;
+    align-items: start;
+    padding: 6mm 0;
+    border-top: 0.25mm solid #bacecb;
+    break-inside: avoid;
+  }
+  .filmCard h3 {
+    font-size: 12pt;
+    margin: 0 0 3mm;
+  }
+  .filmCard img {
+    width: 86mm;
+    aspect-ratio: 16/9;
+  }
+  #paper .filmCard p {
+    font-size: 11pt;
+    line-height: 1.55;
+    min-height: 14mm;
+    overflow-wrap: anywhere;
+  }
+  .filmCard b {
+    color: #0b5b53;
+    font-size: 10.5pt;
+  }
+  #paper .filmCard .writeLines {
+    height: 11mm;
+  }
+}
