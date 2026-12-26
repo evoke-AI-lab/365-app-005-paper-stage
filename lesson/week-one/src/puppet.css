@@ -1,0 +1,1815 @@
+.w1.puppet {
+  background: #121926;
+  --stage-bg: #1c2535;
+  --stage-text: #f5f4ee;
+  --stage-sub: #b6c2d5;
+  --stage-line: #374257;
+  --stage-gold: #f4c87b;
+}
+.w1.puppet #app {
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 24% 0, #28334b, transparent 55dvh);
+}
+.w1.puppet :is(.mast, .puppetdesk) {
+  color: var(--stage-text);
+}
+.w1.puppet .mast {
+  background: #121925ea;
+  border-color: #354153;
+}
+.w1.puppet .mastname > span {
+  color: #aebbd0;
+}
+.w1.puppet .mast .logo svg rect:nth-child(odd) {
+  fill: #f1b35f;
+}
+.w1.puppet .mast .logo svg rect:nth-child(even) {
+  fill: #ffe7ad;
+}
+.w1.puppet :is(.mast, .puppetdesk) .flat,
+.w1.puppet .mast .wbutton {
+  color: #dce3ef;
+}
+.w1.puppet .mast .tools:not(:empty) {
+  border-color: #3d4758;
+}
+.w1.puppet .puppetdesk :is(h2, h3) {
+  color: var(--stage-text);
+}
+.w1.puppet .puppetdesk .pill {
+  background: #ffffff14;
+  color: #ffd492;
+}
+.w1.puppet .puppetdesk :is(.panel, .playarea) {
+  background: var(--stage-bg);
+  border: 1px solid var(--stage-line);
+  color: #f4f7fa;
+  box-shadow: 0 12px 31px #00000024;
+}
+.w1.puppet .puppetdesk .playarea {
+  border-color: #424858;
+}
+.w1.puppet .puppetdesk :is(.field, small, #voiceinfo, .tapHint, .stagehint span, #endTime) {
+  color: var(--stage-sub);
+}
+.w1.puppet .puppetdesk #line {
+  background: #111928;
+  border-color: #475266;
+  color: #fff8e8;
+  caret-color: #fdcd70;
+  font-size: 16px;
+  line-height: 1.47;
+}
+.w1.puppet .puppetdesk #line::placeholder {
+  color: #b4c7d7;
+}
+.w1.puppet .puppetdesk .rule {
+  background: var(--stage-line);
+}
+.w1.puppet .puppetdesk input[type='range'] {
+  accent-color: var(--stage-gold);
+  color-scheme: dark;
+}
+.w1.puppet .puppetdesk input[type='range']::-webkit-slider-thumb {
+  background-color: #ffc569;
+}
+.w1.puppet .puppetdesk :is(.clip, .newclip, .locations button, .actorchoice, [data-do='edit']),
+.w1.puppet .mast .tools button:not(.primary) {
+  color: #e7e9ee;
+  background: #263246;
+  border-color: #3e4b62;
+}
+.w1.puppet .puppetdesk .newclip {
+  border-style: dashed;
+}
+.w1.puppet .puppetdesk :is(.clip[aria-pressed='true'], .locations [aria-pressed='true']),
+.w1.puppet.shooting .puppetdesk .clip[aria-current='true'] {
+  border-color: #f3c070;
+  background: #51432f;
+  color: #ffe4bf;
+}
+.w1.puppet.shooting .puppetdesk .clip[aria-current='false'] {
+  background: #253246;
+  border-color: #3e4b62;
+  color: white;
+}
+.w1.puppet .puppetdesk :is(#duration, .stagehint) {
+  color: #c8d0dd;
+}
+.w1.puppet .puppetdesk .tint {
+  background: #354257;
+  color: #f7f8ff;
+  border-color: transparent;
+}
+.w1.puppet :is(.mast .tools .primary, .puppetdesk #recordVoice, .puppetdesk [data-do='watch']) {
+  background: #ffd090;
+  border-color: #ffd090;
+  color: #3b2c1d;
+  box-shadow: none;
+  font-weight: 720;
+}
+.w1.puppet .puppetdesk #recordVoice {
+  background: #fbd49b;
+}
+.w1.puppet .puppetdesk .transport {
+  color: #f5f6f9;
+  background: #192130;
+}
+.w1.puppet .puppetdesk #wave {
+  background: #e9f5ef;
+  border-radius: 8px;
+}
+.w1.puppet :is(.mast, .puppetdesk) :is(button, .wbutton):focus-visible {
+  outline-color: #f8d080;
+}
+.w1.puppet .puppetdesk .clip[aria-pressed='true']:after {
+  content: '';
+  height: 2px;
+  border-radius: 2px;
+  background: #ebba79;
+  position: absolute;
+  inset: auto 12% -4px;
+}
+@media (hover: hover) {
+  .w1.puppet :is(.mast, .puppetdesk) button:not(:disabled):hover {
+    background: #394962;
+    color: #fff;
+    border-color: #546685;
+  }
+  .w1.puppet :is(.mast, .puppetdesk) button:is(.primary, [data-do='watch']):not(:disabled):hover {
+    background: #ffe6bf;
+    color: #302116;
+  }
+}
+.filming,
+.tracePanel {
+  border-top: 1px solid #ffffff16;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 12px;
+  min-height: 51px;
+}
+.filming > span {
+  margin-left: auto;
+  font-size: 14px;
+  color: #a6b4c7;
+  padding-right: 6px;
+}
+.w1.puppet .filming .wbutton {
+  color: #eef3ff;
+  border-radius: 10px;
+  min-height: 40px;
+  padding: 7px 12px;
+  font-size: 15px;
+  gap: 7px;
+}
+.w1.puppet .filming .wicon {
+  color: #f7ca82;
+}
+.w1.puppet .filming .wbutton[aria-pressed='true'] {
+  background: #524532;
+  color: #ffdc9b;
+}
+.w1.puppet .tracePanel .wbutton {
+  color: #ffdc9b;
+}
+.tracePanel b {
+  color: #ffdc9b;
+  font-size: 14px;
+  min-width: 52px;
+  text-align: center;
+}
+.tracePanel .wline {
+  gap: 3px;
+  flex: none;
+}
+.tracePanel small {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.w1.puppet:is(.cinema, .shooting) :is(.filming, .tracePanel) {
+  display: none;
+}
+.w1.puppet.cinema .puppetdesk .playarea {
+  background: #050913;
+  border: none;
+}
+.w1.puppet .puppetdesk .clip div {
+  color: inherit;
+}
+.w1.puppet .puppetdesk .clip div span:first-child {
+  color: #c7d3de;
+}
+.w1.puppet .puppetdesk .clip[aria-pressed='true'] div span:first-child {
+  color: #ffdc9b;
+}
+.w1.puppet dialog.cameraBox {
+  width: min(910px, calc(100vw - 30px), max(680px, calc((100dvh - 310px) * 1.78 + 44px)));
+}
+.w1.puppet :is(.cameraBox, .rushBox) .wbody {
+  padding: 15px 20px;
+}
+.lensModes,
+.timeKey {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 13px;
+  background: #e9f0ef;
+  margin-bottom: 12px;
+}
+.w1 .lensModes .wbutton,
+.w1 .timeKey .wbutton {
+  flex: 1;
+  min-height: 38px;
+  padding: 7px 12px;
+  font-size: 15px;
+  gap: 4px;
+  color: #304554;
+}
+.w1 .lensModes .wbutton[aria-pressed='true'],
+.w1 .timeKey .wbutton[aria-pressed='true'] {
+  color: white;
+  background: #184257;
+}
+.viewMonitor {
+  position: relative;
+  background: #021526;
+  border-radius: 15px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.viewMonitor canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+}
+.viewMonitor canvas[data-frame='active'] {
+  cursor: move;
+  touch-action: none;
+}
+.viewMonitor span {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: #06192dec;
+  color: #fff;
+  font-weight: 690;
+  letter-spacing: 0.02em;
+  font-size: 13px;
+  pointer-events: none;
+}
+.cameraTime,
+.camBar,
+.camZoom,
+.castFocus label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cameraTime {
+  padding: 5px 0;
+}
+.w1.puppet .cameraTime .wbutton,
+.w1.puppet .rush .wbutton[aria-pressed='true'] {
+  color: white;
+  background: #163a4b;
+}
+.cameraTime b,
+.camZoom b {
+  display: block;
+  min-width: 48px;
+  font-size: 15px;
+  color: #304758;
+}
+.camBar {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.camBar .timeKey {
+  margin: 0;
+  flex: none;
+}
+.camBar .castFocus select {
+  min-width: 125px;
+  width: auto;
+  font-size: 15px;
+  min-height: 42px;
+}
+.camZoom {
+  flex: 1;
+  min-width: 185px;
+  min-height: 42px;
+}
+.camZoom span,
+.castFocus label {
+  font-weight: 610;
+  font-size: 15px;
+}
+.w1.puppet :is(.cameraTime, .camZoom) input[type='range'] {
+  accent-color: #17685e;
+  flex: 1;
+  width: 100%;
+  height: 39px;
+  margin: 0;
+  padding: 0;
+  min-width: 55px;
+}
+.w1.puppet .cameraBox .camHint {
+  color: #41616c;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 7px 0 0;
+}
+.w1.puppet dialog.rushBox {
+  width: min(1060px, calc(100vw - 30px));
+}
+.rushPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin: 12px 0;
+}
+.rush {
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #151f30;
+  color: #fffdee;
+  gap: 6px;
+  padding: 13px;
+}
+.rush > div:first-child,
+.rush > div:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rush > div:last-child {
+  margin-top: auto;
+}
+.rush b {
+  font-size: 18px;
+}
+.rush canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  border-radius: 9px;
+}
+.rush > div > span {
+  color: #bdcbdf;
+  font-size: 14px;
+}
+.w1 .rush .wbutton.ghost {
+  color: #efc788;
+}
+.w1.puppet .rush .wbutton[aria-pressed='true'] {
+  background: #f2cb8d;
+  color: #14213c;
+}
+.rushText {
+  font-size: 16px;
+  line-height: 1.4;
+  color: #e9eff7;
+}
+.w1.puppet .rushBox [data-w='clearOld'] {
+  margin-right: auto;
+}
+@media (min-width: 981px) and (max-height: 935px) {
+  .w1.puppet :is(.puppetdesk, .mastrow) {
+    max-width: min(1310px, max(960px, calc((100dvh - 358px) * 2.23)));
+  }
+  .w1.puppet .mast .mastrow {
+    min-height: 61px;
+  }
+  .w1.puppet .timeline {
+    padding: 7px 13px;
+  }
+  .w1.puppet .filming {
+    padding: 2px 11px;
+    min-height: 44px;
+  }
+  .w1.puppet .puppetdesk .transport {
+    padding-block: 3px;
+  }
+  .w1.puppet #reel {
+    padding-block: 3px;
+  }
+}
+@media (max-width: 1020px) {
+  .w1 .filming > span {
+    display: none;
+  }
+  .w1.puppet .tracePanel small {
+    font-size: 13px;
+  }
+  .w1.puppet .stagehint {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .w1.puppet .puppetdesk :is(.panel, .playarea) {
+    border-radius: 16px;
+  }
+  .w1.puppet .filming {
+    gap: 3px;
+    justify-content: space-around;
+    padding: 3px;
+    min-height: 42px;
+  }
+  .w1.puppet .filming .wbutton {
+    min-height: 39px;
+    padding: 6px;
+    font-size: 13px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .w1.puppet .filming .wicon {
+    width: 16px;
+    height: 16px;
+  }
+  .w1.puppet .tracePanel {
+    padding: 4px 10px;
+    gap: 7px;
+  }
+  .tracePanel .wline {
+    gap: 2px;
+  }
+  .w1.puppet .tracePanel .wbutton.only {
+    width: 33px;
+    min-width: 33px;
+  }
+  .w1.puppet .tracePanel small {
+    font-size: 12px;
+  }
+  .w1.puppet dialog:is(.cameraBox, .rushBox) {
+    width: 100%;
+  }
+  .w1.puppet :is(.cameraBox, .rushBox) .wbody {
+    padding: 12px;
+  }
+  .w1.puppet .cameraBox .lensModes .wbutton {
+    font-size: 14px;
+    padding: 7px;
+  }
+  .w1.puppet .cameraBox .timeKey {
+    width: 100%;
+  }
+  .w1.puppet .camBar {
+    gap: 2px;
+  }
+  .w1.puppet .cameraTime {
+    padding-block: 9px;
+  }
+  .w1.puppet .cameraBox .camHint {
+    font-size: 14px;
+  }
+  .w1.puppet .rushPair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .w1.puppet .rush {
+    display: grid;
+    grid-template-columns: 56% 1fr;
+    gap: 5px 9px;
+    padding: 10px;
+  }
+  .w1.puppet .rush canvas {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .w1.puppet .rush > div:first-child {
+    grid-column: 1/-1;
+  }
+  .w1.puppet .rush b {
+    font-size: 15px;
+  }
+  .w1.puppet .rush > div > span {
+    font-size: 13px;
+  }
+  .w1.puppet .rushText {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .w1.puppet .rush > div:last-child {
+    grid-column: 1/-1;
+  }
+  .w1.puppet .rush .wbutton {
+    min-height: 35px;
+    gap: 6px;
+  }
+}
+@media (max-width: 362px) {
+  .w1.puppet .filming .wicon {
+    display: none;
+  }
+  .w1.puppet .filming .wbutton {
+    font-size: 12px;
+  }
+  .w1.puppet .storyhead .line {
+    gap: 3px;
+  }
+  .w1.puppet .rushBox .wfoot {
+    gap: 4px;
+  }
+  .w1.puppet .rushBox .wfoot .wbutton {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+}
+@media (max-height: 558px) and (orientation: landscape) {
+  .w1.puppet .cameraBox .wbody {
+    padding-block: 10px;
+  }
+  .w1.puppet .viewMonitor {
+    max-width: 56%;
+    margin: auto;
+  }
+}
+
+.w1.puppet .camTest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.camTest label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #193a45;
+  cursor: pointer;
+}
+.w1.puppet .camTest input {
+  accent-color: #096556;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+.w1.puppet .camTest button {
+  color: #923b0e;
+  background: #fff1dc;
+  border-color: #f5c29a;
+  font-size: 14px;
+  border-radius: 10px;
+  padding: 8px 11px;
+  min-height: 36px;
+}
+.camTest span {
+  font-size: 14px;
+  color: #00645a;
+}
+@media (max-width: 490px) {
+  .w1.puppet .camTest button {
+    font-size: 12px;
+    padding: 7px 6px;
+  }
+  .w1.puppet .camTest label,
+  .w1.puppet .camTest span {
+    font-size: 13px;
+  }
+}
+
+.tryBlind,
+.tapeBar,
+.tapeDock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.tryBlind button {
+  flex: none;
+}
+.w1 .tryBlind p {
+  margin: 0;
+}
+.w1.puppet dialog.earRoom {
+  width: min(990px, calc(100vw - 28px));
+  background: #101a2b;
+  color: #fff9ef;
+}
+.w1.puppet .earRoom :is(.whead, .wfoot) {
+  border-color: #354255;
+}
+.w1.puppet dialog.earRoom::backdrop {
+  background: #0b1624fa;
+  backdrop-filter: blur(24px);
+}
+.w1.puppet .earRoom .wbutton {
+  color: #f9ead5;
+  border: 1px solid #465460;
+  background: #253346;
+}
+.w1.puppet .earRoom .wbutton:disabled {
+  opacity: 0.6;
+}
+.w1.puppet .earRoom .wbutton.fill {
+  background: #ffd994;
+  color: #132638;
+  border-color: transparent;
+}
+.w1.puppet .earRoom .wbutton.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: #edd6b7;
+}
+.tapeRows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.tape {
+  min-width: 0;
+  padding: 16px;
+  border-radius: 19px;
+  border: 1px solid #364558;
+  background: #172437;
+}
+.tapeBar h3 {
+  font-size: 24px;
+  font-weight: 690;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: #afefdf;
+}
+.tapeBar b {
+  margin-left: auto;
+  font-weight: 530;
+  font-size: 14px;
+  color: #c9dedf;
+}
+.tapeDock {
+  gap: 7px;
+}
+.tapeDock > span {
+  margin-right: auto;
+  font-size: 16px;
+  color: #f8d795;
+}
+.soundAxis {
+  position: relative;
+  background: repeating-linear-gradient(90deg, #0c1829 0px 16px, #132136 16px 17px);
+  border-radius: 9px;
+  margin: 15px 0;
+}
+.soundAxis:before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  background: #304253;
+  height: 1px;
+}
+.soundAxis canvas {
+  width: 100%;
+  height: 74px;
+  display: block;
+  visibility: hidden;
+}
+.hasHeard .soundAxis canvas {
+  visibility: visible;
+}
+.w1.puppet .soundAxis input {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  touch-action: pan-y;
+}
+.soundAxis:focus-within {
+  outline: 2px solid #e6c085;
+  outline-offset: 2px;
+}
+.cuePoint,
+.playLine {
+  position: absolute;
+  inset: -4px auto -4px -2px;
+  width: 3px;
+  background: #fff;
+  pointer-events: none;
+}
+.cuePoint {
+  background: #ffb958;
+  z-index: 1;
+}
+.cuePoint:before,
+.playLine:before {
+  content: '';
+  position: absolute;
+  background: inherit;
+  top: -1px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  left: -3px;
+}
+.tapeFrame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-top: 14px;
+  aspect-ratio: 16/9;
+}
+.w1 .earRoom p.earNote {
+  color: #c4d4e7;
+  font-size: 15px;
+  margin: 0;
+}
+@media (max-width: 765px) {
+  .w1.puppet dialog.earRoom {
+    width: 100vw;
+  }
+  .w1.puppet dialog.earRoom .wbody {
+    padding: 12px;
+  }
+  .tapeRows {
+    gap: 8px;
+    grid-template-columns: 1fr;
+    margin: 9px 0;
+  }
+  .tape {
+    padding: 10px;
+  }
+  .tapeBar h3 {
+    font-size: 20px;
+  }
+  .tapeBar b,
+  .tapeDock > span,
+  .w1 .earRoom p.earNote,
+  .blindInvite {
+    font-size: 14px;
+  }
+  .soundAxis {
+    margin: 9px 0;
+  }
+  .soundAxis canvas {
+    height: 48px;
+  }
+  .w1.puppet .tape .wbutton {
+    font-size: 14px;
+    min-height: 38px;
+    gap: 6px;
+    padding: 7px 9px;
+  }
+}
+@media (max-width: 359px) {
+  .w1 .tapeDock .wicon,
+  .w1 .earRoom .wfoot .wicon {
+    display: none;
+  }
+}
+
+/* The first workspace shares the real canvas, project, takes, audio and renderer. */
+.w1.puppet:not(.pKids) :is(.pDesk, .pScenes, .pDeck, [data-w='pFile']),
+.w1.puppet.pKids
+  :is(.storyhead, .timeline, .direction, .transport, .filming, .tracePanel, #tools, [data-do='files']) {
+  display: none !important;
+}
+.w1.puppet .pSwitch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+}
+.w1.puppet .pSwitch .wbutton {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.w1.puppet .pSwitch .wbutton[data-w='pFile'] {
+  background: #f9d283;
+  color: #122b3c;
+  box-shadow: 0 3px 0 #bf8539;
+  border: 0;
+  padding: 11px 18px;
+}
+.w1.puppet:not(.pKids) #tools {
+  margin-left: 0;
+}
+.w1.puppet.pKids {
+  --pNavy: #172747;
+  --pSun: #ffdc7d;
+  --pPlum: #4c3866;
+  --stage-text: #fff7e5;
+  --pCream: #fff8e9;
+  --pMint: #b3eed0;
+  --pHead: 74px;
+  --pAvail: var(--extent, 100dvh);
+  background: #13203a;
+}
+.w1.puppet.pKids #app {
+  background: radial-gradient(ellipse at 50% -20%, #394370, #182643 68%, #16203a 100%);
+  min-height: var(--pAvail);
+}
+.w1.puppet.pKids .mast {
+  background: #15223a;
+  border-color: #37415c;
+}
+.w1.puppet.pKids .mastrow {
+  min-height: var(--pHead);
+  max-width: 1590px;
+  width: min(94vw, 1536px);
+}
+.w1.puppet.pKids .puppetdesk {
+  width: min(94vw, 1480px);
+  padding: 22px 0 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(var(--pAvail) - var(--pHead));
+  max-width: min(94vw, max(1030px, calc((var(--pAvail) - 264px) * 1.78 + 398px)));
+}
+.w1.puppet.pKids .stagegrid {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: minmax(0, 1fr) clamp(308px, 26vw, 392px);
+  align-items: stretch;
+}
+.w1.puppet.pKids .playarea {
+  align-self: center;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  overflow: visible;
+  border-radius: 20px;
+  min-width: 0;
+}
+.w1.puppet.pKids .proscenium {
+  border-radius: 23px;
+  border: 3px solid #f8e8ba;
+  box-shadow:
+    0 8px 0 #081634,
+    0 12px 30px #050a1c54;
+  isolation: isolate;
+}
+.w1.puppet.pKids #stage {
+  margin: 0;
+  max-height: none;
+  max-width: none;
+  width: 100%;
+  height: auto;
+  border: 0;
+  aspect-ratio: 16/9;
+}
+.pKids :is(.pDeck, .pSwitch, .pScenes, .pTry, .pPlayers, .pSteps, .pTask) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.pScenes,
+.pScenes nav,
+.pScenes nav button,
+.pDeck,
+.pSize,
+.pSize label,
+.pButtons,
+.pPaint,
+.pWhole {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pScenes {
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 19px;
+}
+.pScenes nav {
+  gap: 11px;
+  overflow: auto;
+  max-width: 100%;
+  position: relative;
+  scrollbar-width: thin;
+  padding: 4px 2px;
+}
+.pScenes nav button {
+  padding: 7px 19px 7px 7px;
+  gap: 12px;
+  flex: none;
+  background: #111e36a8;
+  color: #edecff;
+  line-height: 1.35;
+  border: 2px solid #7387a744;
+  border-radius: 18px;
+  text-align: left;
+}
+.pScenes nav button[aria-pressed='true'] {
+  background: #413c3c;
+  border-color: var(--pSun);
+  color: var(--pSun);
+}
+.pScenes nav button:hover {
+  border-color: #fbd99296;
+}
+.pScenes canvas {
+  width: 88px;
+  aspect-ratio: 16/9;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.pScenes span {
+  display: block;
+}
+.pScenes b,
+.w1.puppet.pKids .pScenes small {
+  display: block;
+  font-size: 17px;
+  font-weight: 710;
+  color: inherit;
+}
+.w1.puppet.pKids .pScenes small {
+  font-size: 13px;
+  opacity: 0.85;
+  font-weight: 560;
+  margin-bottom: 2px;
+}
+.w1.puppet.pKids .wbutton.pGold {
+  height: 56px;
+  min-height: 54px;
+  font-size: 18px;
+  align-self: center;
+  flex: none;
+  border-radius: 17px;
+  background: #ffe08c;
+  color: #27253a;
+  border: 0;
+  font-weight: 760;
+  box-shadow: 0 4px 0 #b67537;
+  gap: 10px;
+  padding: 12px 25px;
+  white-space: nowrap;
+}
+.pGold svg,
+.pDeck [data-w='pRehearse'] svg,
+[data-w='pAll'] svg {
+  fill: currentColor;
+}
+.pDeck {
+  margin-top: 20px;
+  padding: 0 6px;
+  justify-content: center;
+  gap: 18px;
+  min-height: 52px;
+}
+.w1.puppet.pKids .pDeck .wbutton {
+  color: white;
+  font-size: 17px;
+  padding: 10px 17px;
+  gap: 10px;
+}
+.w1.puppet.pKids .pDeck .wbutton:hover {
+  background: #314462;
+}
+.w1.puppet.pKids .pDeck .pLight {
+  color: #fff5d3;
+  border-color: #b6bbcb52;
+  background: #394969;
+  border-radius: 17px;
+  padding: 13px 26px;
+}
+.pDeck .wicon {
+  width: 21px;
+  height: 21px;
+}
+.pDesk {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  background: var(--pCream);
+  box-shadow:
+    0 6px 0 #cbbda7,
+    0 12px 25px #02091f30;
+  color: var(--pNavy);
+  border-radius: 26px;
+  overflow: hidden;
+  min-width: 0;
+}
+.pSteps {
+  background: #f2e6ce;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 10px 9px 0;
+  gap: 2px;
+  flex: none;
+}
+.pSteps button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  line-height: 1.3;
+  color: #615749;
+  font-size: 15px;
+  background: none;
+  padding: 15px 0;
+  border-radius: 17px 17px 0 0;
+}
+.pSteps button i {
+  font-style: normal;
+  width: 24px;
+  flex: none;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 740;
+  background: #faf8e8;
+}
+.pSteps button[aria-pressed='true'] {
+  background: var(--pCream);
+  color: var(--pNavy);
+}
+.pSteps button[aria-pressed='true'] i {
+  background: var(--pNavy);
+  color: #fff3c5;
+}
+.pTask {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: auto 0;
+  gap: 14px;
+  padding: clamp(17px, 1.8vw, 32px) clamp(18px, 1.8vw, 30px) 26px;
+  line-height: 1.4;
+  text-align: center;
+}
+.pBadge {
+  background: #ffda75;
+  display: grid;
+  place-items: center;
+  width: 73px;
+  height: 73px;
+  border-radius: 35% 56% 55% 47%;
+  transform: rotate(-7deg);
+  box-shadow: 0 3px 0 #dda54f;
+  margin-bottom: 5px;
+}
+.pKids[data-p-step='1'] .pBadge {
+  background: #ffac8f;
+  box-shadow: 0 3px 0 #d78263;
+}
+.pKids[data-p-step='2'] .pBadge {
+  background: #ace5c1;
+  box-shadow: 0 3px 0 #58b58c;
+}
+.w1.puppet.pKids .pTask h2 {
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  font-size: clamp(24px, 2.1vw, 36px);
+  color: var(--pNavy);
+  line-height: 1.3;
+}
+.pTask p {
+  font-size: 17px;
+  color: #45536a;
+  font-weight: 565;
+  line-height: 1.5;
+}
+.pTry {
+  display: grid;
+  gap: 9px;
+  margin: 6px 0 9px;
+  width: 100%;
+}
+.pTry > span {
+  color: #6a5c4a;
+  font-size: 14px;
+  font-weight: 640;
+}
+.pTry > div,
+.pExports {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.w1.puppet.pKids .pTask .wbutton {
+  min-height: 52px;
+  border: 1px solid #d1d6d6;
+  box-shadow: 0 3px 0 #d0c8b8;
+  color: var(--pNavy);
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 715;
+  line-height: 1.3;
+  gap: 8px;
+  padding: 10px;
+}
+.w1.puppet.pKids .pTask .wbutton:hover {
+  background: #fff3c6;
+}
+.pTask .wicon {
+  stroke-width: 2.3;
+}
+.pTry .wicon {
+  color: #167665;
+}
+.w1.puppet.pKids .pTask .pNext {
+  background: #165d54;
+  border: 0;
+  box-shadow: 0 4px 0 #0d3936;
+  color: #fffdf1;
+  width: 100%;
+  font-size: 19px;
+  min-height: 57px;
+}
+.w1.puppet.pKids .pTask .pNext:hover {
+  background: #1e7267;
+}
+.w1.puppet.pKids .pTask .pNext[data-w='pStep'] {
+  flex-direction: row-reverse;
+  gap: 15px;
+}
+.w1.puppet.pKids .pTask .pCoral {
+  background: #ffbe98;
+  box-shadow: 0 3px 0 #cc895a;
+  border: 0;
+  flex: 1;
+}
+.pButtons,
+.pFinal,
+.pCaption {
+  width: 100%;
+}
+.pFinal {
+  display: grid;
+  gap: 13px;
+  margin-top: 8px;
+}
+.pCaption {
+  text-align: left;
+  font-size: 15px;
+  color: #45536a;
+  font-weight: 590;
+}
+.pCaption input {
+  font-size: 18px;
+  border: 1.5px solid #cecfc6;
+  padding: 14px;
+  width: 100%;
+  height: auto;
+  font-weight: 650;
+  line-height: 1.5;
+  margin-top: 7px;
+  background: white;
+  color: #172747;
+}
+.w1.puppet.shooting .pDesk,
+.w1.puppet.shooting .pDeck,
+.w1.puppet.shooting .pScenes {
+  opacity: 0.56;
+}
+.w1.puppet .pBook {
+  width: min(95vw, 540px);
+}
+.pPlayers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.pPlayers button,
+.pPlayers i {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  line-height: 1.45;
+}
+.pPlayers button {
+  background: #fbf3e3;
+  min-width: 0;
+  padding: 9px 5px;
+  border-radius: 16px;
+  font-weight: 710;
+}
+.pPlayers button:last-child {
+  background: #def3e7;
+  color: #106456;
+}
+.pPlayers canvas,
+.pPlayers i {
+  width: 100%;
+  aspect-ratio: 238/166;
+}
+.pWhole {
+  margin: 22px 0 0;
+  font-weight: 650;
+}
+.pWhole input {
+  width: 23px;
+  height: 23px;
+  accent-color: #086e5d;
+}
+.pExports {
+  margin-bottom: 20px;
+}
+.pExports button {
+  min-height: 55px;
+}
+.w1.puppet .pDraw {
+  width: min(96vw, 790px);
+}
+.pDraw .wbody {
+  background: #f4f1e7;
+  padding: 12px;
+}
+.pPaint {
+  justify-content: center;
+  gap: clamp(3px, 1vw, 12px);
+}
+.pPaint button {
+  height: 42px;
+  min-width: 0;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+}
+.pPaint button:before {
+  content: '';
+  width: min(83%, 34px);
+  aspect-ratio: 1;
+  background: var(--paint);
+  border-radius: 50%;
+  position: absolute;
+  z-index: -1;
+  box-shadow: 0 1px 2px #36463643;
+}
+.pPaint button[aria-pressed='true']:before {
+  box-shadow:
+    0 0 0 2px white,
+    0 0 0 4px #25344c;
+}
+.pPage {
+  width: 100%;
+  margin: 12px 0;
+  display: grid;
+  place-items: center;
+}
+.pPage canvas {
+  touch-action: none;
+  background: #fff;
+  border-radius: 12px;
+  max-width: 100%;
+  max-height: calc(100dvh - 317px);
+  box-shadow: 0 3px 11px #2a46321c;
+  cursor: crosshair;
+}
+.pSize {
+  justify-content: space-between;
+  max-width: 540px;
+  margin: auto;
+}
+.pSize label {
+  font-weight: 650;
+  gap: 8px;
+}
+.pSize input {
+  min-width: 0;
+  width: clamp(70px, 27vw, 217px);
+  accent-color: #087369;
+}
+.w1.puppet.pKids.wstage {
+  --pHead: 0px;
+}
+.w1.puppet.pKids.wfocus .puppetdesk {
+  padding: 0;
+  margin: auto;
+  display: grid;
+  align-items: center;
+  max-width: none;
+  width: 100vw;
+  min-height: var(--extent);
+  grid-template-columns: minmax(0, 1fr);
+}
+.w1.puppet.pKids.wfocus .stagegrid {
+  display: block;
+}
+.w1.puppet.pKids.wfocus :is(.pDesk, .pDeck, .pScenes) {
+  display: none;
+}
+.w1.puppet.pKids.wfocus .playarea {
+  width: min(100%, calc((var(--extent) - 6px) * 1.777778));
+  min-width: 0;
+}
+.w1.puppet.pKids.wfocus .proscenium {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 1140px), (min-width: 800px) and (max-height: 800px) {
+  .w1.puppet.pKids:not(.wstage) {
+    --pHead: 60px;
+  }
+  .w1.puppet.pKids .puppetdesk {
+    padding: 14px 0 20px;
+    min-height: calc(var(--pAvail) - var(--pHead) - 2px);
+  }
+  .w1.puppet.pKids .stagegrid {
+    gap: 15px;
+    grid-template-columns: minmax(0, 1fr) 306px;
+  }
+  .pTask {
+    padding: 18px 16px 22px;
+    gap: 10px;
+  }
+  .pTry {
+    margin: 1px 0 6px;
+  }
+  .pBadge {
+    width: 58px;
+    height: 58px;
+  }
+  .pBadge svg {
+    width: 29px;
+    height: 29px;
+  }
+  .w1.puppet.pKids .pTask .wbutton {
+    min-height: 46px;
+  }
+  .pSteps button {
+    font-size: 14px;
+    gap: 5px;
+    padding: 13px 1px;
+  }
+  .pScenes {
+    margin-bottom: 14px;
+  }
+  .pScenes nav {
+    gap: 9px;
+  }
+  .pScenes nav button {
+    padding: 6px 10px 6px 6px;
+    gap: 9px;
+    border-radius: 16px;
+  }
+  .pScenes canvas {
+    width: 78px;
+  }
+  .pScenes b {
+    font-size: 16px;
+  }
+  .pDeck {
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .w1.puppet.pKids .pDeck .wbutton {
+    font-size: 16px;
+  }
+}
+@media (max-width: 980px) {
+  .w1.puppet:not(.pKids) .pSwitch .wbutton {
+    padding-inline: 5px;
+  }
+  .w1.puppet:not(.pKids) .pSwitch .wbutton span {
+    display: none;
+  }
+  .w1.puppet:not(.pKids) .pSwitch .wbutton {
+    padding: 0;
+    min-width: 38px;
+  }
+}
+@media (max-width: 920px) and (orientation: portrait), (max-width: 790px) and (min-height: 540px) {
+  .w1.puppet.pKids .puppetdesk {
+    max-width: none;
+    width: min(94vw, 776px);
+    justify-content: flex-start;
+  }
+  .w1.puppet.pKids .stagegrid {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 15px;
+  }
+  .pTask {
+    gap: 10px;
+    padding: 17px 20px 23px;
+  }
+  .pTask .pBadge,
+  .pBreak {
+    display: none;
+  }
+  .w1.puppet.pKids .pTask h2 {
+    font-size: 24px;
+  }
+  .pTry {
+    max-width: 654px;
+    gap: 8px;
+    margin: 3px 0 8px;
+  }
+  .pTry > div {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pTry > span {
+    font-size: 14px;
+  }
+  .w1.puppet.pKids .pTask .wbutton {
+    min-height: 50px;
+    font-size: 17px;
+  }
+  .w1.puppet.pKids .pNext,
+  .pCaption,
+  .pButtons,
+  .pFinal {
+    max-width: 590px;
+  }
+  .w1.puppet.pKids .pFinal .pNext {
+    max-width: none;
+  }
+  .pFinal {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pFinal .pNext {
+    grid-column: 1/-1;
+  }
+  .pScenes nav button {
+    gap: 8px;
+  }
+  .pScenes canvas {
+    width: 67px;
+  }
+  .w1.puppet.pKids .pGold.wbutton {
+    padding: 8px 15px;
+    min-height: 45px;
+    height: 45px;
+  }
+  .pDeck {
+    justify-content: center;
+    gap: 16px;
+  }
+}
+@media (max-width: 715px) {
+  .w1.puppet.pKids:not(.wstage) {
+    --pHead: 55px;
+  }
+  .w1.puppet.pKids .mast .mastrow {
+    width: 97vw;
+    gap: 2px;
+  }
+  .w1.puppet .pSwitch {
+    gap: 1px;
+  }
+  .w1.puppet .mast .pSwitch .wbutton,
+  .w1.puppet .mast .pSwitch .wbutton[data-w='pFile'] {
+    padding: 0 8px;
+    min-height: 40px;
+    width: 40px;
+    min-width: 40px;
+    gap: 0;
+  }
+  .w1.puppet .pSwitch .wbutton span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(100%);
+  }
+  .w1.puppet:not(.pKids) .pSwitch .wbutton {
+    padding: 0;
+    min-width: 34px;
+    width: 34px;
+  }
+  .w1.puppet.pKids .puppetdesk {
+    width: 95vw;
+    min-height: 0;
+    padding: 10px 0 16px;
+  }
+  .pScenes {
+    margin-bottom: 9px;
+    gap: 5px;
+  }
+  .pScenes nav {
+    flex: 1;
+    gap: 5px;
+    padding: 2px 0;
+  }
+  .pScenes nav button {
+    flex: 1 0 66px;
+    padding: 4px 3px 6px;
+    flex-direction: column;
+    gap: 3px;
+    text-align: center;
+    border-radius: 12px;
+    line-height: 1.1;
+    position: relative;
+    max-width: 120px;
+  }
+  .pScenes nav button > svg {
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    background: #142749b8;
+    color: white;
+    padding: 2px;
+    border-radius: 8px;
+  }
+  .w1.puppet.pKids .pScenes small {
+    display: none;
+  }
+  .pScenes canvas {
+    width: 100%;
+    max-width: 98px;
+    min-width: 0;
+    border-radius: 7px;
+  }
+  .pScenes b {
+    font-size: 14px;
+    letter-spacing: -0.03em;
+  }
+  .w1.puppet.pKids .pScenes .pGold.wbutton {
+    font-size: 14px;
+    padding: 5px 9px;
+    flex-direction: column;
+    gap: 5px;
+    height: 63px;
+    box-shadow: 0 3px 0 #b67537;
+  }
+  .w1.puppet.pKids .stagegrid {
+    gap: 11px;
+  }
+  .w1.puppet.pKids .proscenium {
+    border-width: 2px;
+    border-radius: 15px;
+    box-shadow:
+      0 4px 0 #071531,
+      0 7px 22px #06112d73;
+  }
+  .pDeck {
+    margin-top: 9px;
+    gap: 7px;
+    padding: 0;
+    min-height: 45px;
+    justify-content: space-around;
+  }
+  .w1.puppet.pKids .pDeck .wbutton {
+    font-size: 15px;
+    padding: 9px 7px;
+    gap: 6px;
+  }
+  .w1.puppet.pKids .pDeck .pLight {
+    padding-inline: 13px;
+  }
+  .pDesk {
+    border-radius: 21px;
+  }
+  .pSteps {
+    padding: 6px 6px 0;
+  }
+  .pSteps button {
+    min-height: 45px;
+    font-size: 15px;
+    gap: 5px;
+    padding: 9px 2px;
+  }
+  .pTask {
+    gap: 6px;
+    padding: 15px 15px 20px;
+  }
+  .w1.puppet.pKids .pTask h2 {
+    font-size: 23px;
+  }
+  .pTask p {
+    font-size: 15px;
+  }
+  .pTry {
+    gap: 8px;
+    margin: 3px 0 10px;
+  }
+  .pTry > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .pTry > span {
+    font-size: 13px;
+  }
+  .w1.puppet.pKids .pTask .wbutton {
+    min-height: 46px;
+    font-size: 16px;
+  }
+  .w1.puppet.pKids .pButtons {
+    margin: 8px 0 12px;
+  }
+  .pCaption input {
+    font-size: 16px;
+  }
+  .w1.puppet.pKids #stopper,
+  .w1.puppet.pKids #recordBadge {
+    min-height: 36px;
+    font-size: 14px;
+    padding: 7px 12px;
+    top: 8px;
+  }
+  .w1.puppet .pBook .pExports .wbutton {
+    padding: 9px 5px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 392px) {
+  .w1.puppet.pKids .mast .mastrow {
+    gap: 0;
+  }
+  .w1.puppet.pKids .mastrow .mastname h1 {
+    font-size: 15px;
+  }
+  .w1.puppet .mast .pSwitch .wbutton {
+    min-width: 36px;
+    width: 36px;
+  }
+  .w1.puppet.pKids .pDeck .wbutton {
+    padding: 9px 6px;
+    gap: 5px;
+    font-size: 14px;
+  }
+  .pDeck .wicon {
+    width: 18px;
+    height: 18px;
+  }
+  .pScenes b {
+    font-size: 13px;
+  }
+  .w1.puppet.pKids .pScenes .pGold.wbutton {
+    font-size: 13px;
+    padding: 5px 6px;
+  }
+  .w1.puppet.pKids .pTask .wbutton {
+    font-size: 15px;
+  }
+}
+@media (max-width: 373px) {
+  .w1.puppet.pKids .pTask h2 {
+    font-size: 20px;
+  }
+  .w1.puppet.pKids .pDeck .wbutton {
+    padding: 8px 5px;
+  }
+  .w1.puppet:not(.pKids) .mast .mastname > h1 {
+    font-size: 12px;
+  }
+  .w1.puppet:not(.pKids) .mast .mastrow .pSwitch .wbutton {
+    width: 29px;
+    min-width: 29px;
+  }
+  .pSteps button {
+    font-size: 14px;
+    gap: 3px;
+  }
+  .pTask {
+    padding: 12px 9px 16px;
+  }
+  .pSteps button i {
+    width: 21px;
+    height: 21px;
+  }
+  .pFinal {
+    gap: 8px;
+  }
+  .w1.puppet.pKids .pTask .wbutton {
+    padding: 8px 6px;
+    font-size: 14px;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .w1.puppet.pKids:not(.wstage) {
+    --pHead: 48px;
+  }
+  .w1.puppet.pKids .mast .mastrow {
+    padding-block: 3px;
+    min-height: var(--pHead);
+  }
+  .w1.puppet.pKids .stagegrid {
+    grid-template-columns: minmax(0, 1fr) clamp(218px, 32vw, 299px);
+    gap: 12px;
+  }
+  .w1.puppet.pKids .puppetdesk {
+    padding: 6px 0;
+    width: 97vw;
+    min-height: 0;
+    max-width: 100%;
+  }
+  .pScenes {
+    margin-bottom: 4px;
+  }
+  .pScenes nav {
+    gap: 5px;
+    align-items: center;
+    padding: 0;
+  }
+  .pScenes nav button {
+    padding: 3px 9px;
+    gap: 5px;
+    font-size: 13px;
+    flex-direction: row;
+    border-radius: 10px;
+    height: 39px;
+    white-space: nowrap;
+    max-width: none;
+  }
+  .pScenes nav :is(small, canvas) {
+    display: none !important;
+  }
+  .pScenes nav b {
+    font-size: 14px;
+  }
+  .w1.puppet.pKids .pScenes .pGold.wbutton {
+    flex-direction: row;
+    height: 37px;
+    min-height: 37px;
+    font-size: 14px;
+    padding: 6px 14px;
+    border-radius: 12px;
+    box-shadow: none;
+  }
+  .pDesk {
+    border-radius: 15px;
+  }
+  .pTask {
+    gap: 6px;
+    padding: 9px 10px 15px;
+  }
+  .pTask .pBadge,
+  .pTask .pTry > span,
+  .pBreak,
+  .pSteps i {
+    display: none;
+  }
+  .w1.puppet.pKids .pTask h2 {
+    font-size: 17px;
+  }
+  .pTask p {
+    font-size: 13px;
+  }
+  .pSteps {
+    padding-top: 3px;
+  }
+  .pSteps button {
+    min-height: 37px;
+    font-size: 13px;
+    padding: 6px 0;
+  }
+  .pTry,
+  .pFinal {
+    gap: 7px;
+    margin: 0 0 5px;
+  }
+  .pTry > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .w1.puppet.pKids .pTask .wbutton,
+  .w1.puppet.pKids .pDeck .wbutton {
+    font-size: 14px;
+    min-height: 38px;
+    padding: 6px 3px;
+    gap: 4px;
+  }
+  .pTry button svg {
+    width: 17px;
+  }
+  .pDeck {
+    margin-top: 8px;
+    min-height: 40px;
+    gap: 14px;
+  }
+  .w1.puppet.pKids .playarea {
+    margin: auto;
+    max-width: min(100%, calc((var(--pAvail) - var(--pHead) - 120px) * 1.7777));
+    min-width: min(100%, 285px);
+    width: 100%;
+  }
+  .pCaption input {
+    font-size: 16px;
+    padding: 8px;
+  }
+  .pCaption span {
+    display: none;
+  }
+  .pPage canvas {
+    max-height: 56dvh;
+  }
+}
