@@ -1118,6 +1118,7 @@
 }
 .w1.puppet.pKids .pTask .wbutton:hover {
   background: #fff3c6;
+  color: var(--pNavy);
 }
 .pTask .wicon {
   stroke-width: 2.3;
@@ -1136,6 +1137,7 @@
 }
 .w1.puppet.pKids .pTask .pNext:hover {
   background: #1e7267;
+  color: #fffdf1;
 }
 .w1.puppet.pKids .pTask .pNext[data-w='pStep'] {
   flex-direction: row-reverse;

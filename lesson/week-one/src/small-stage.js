@@ -97,6 +97,7 @@ export function playroom(api) {
     return true
   }
   function update() {
+    scenes.dataset.exercise='P0'+Math.min(3,api.here().index+1)
     if (!simple) return
     const { shot: s, index: i, t, who, busy, ready, count } = api.here()
     if (!ready || busy) return
@@ -142,7 +143,7 @@ export function playroom(api) {
  ${btn('pStep', '看短片', 'ArrowRight', 'pNext', 2)}`
     else
       body.innerHTML = `<div class="pBadge">${icon('Popcorn', 35)}</div><h2>開場了！</h2><p>${count} 幕，合共 ${shots.reduce((u, x) => u + x.duration, 0)} 秒。</p>
- <div class="pFinal">${btn('pAll', '從頭播放', 'Play', 'pNext') + btn('pScene', i === count - 1 ? '返回第一幕' : '製作下一幕', 'Clapperboard', '', i === count - 1 ? 0 : i + 1) + btn('pFile', '儲存故事', 'Download', 'pLight')}</div>`
+ <div class="pFinal">${btn('pAll', '從頭播放', 'Play', 'pNext') + btn('pWatchTest','猜心情','Drama','pLight') + btn('pScene', i === count - 1 ? '返回第一幕' : '製作下一幕', 'Clapperboard', '', i === count - 1 ? 0 : i + 1) + btn('pFile', '儲存故事', 'Download', 'pLight')}</div>`
     if (step === 1) {
       const inp = $('#pCaption', doc)
       inp.addEventListener('input', () => {
@@ -317,14 +318,14 @@ export function playroom(api) {
         ['export', '下載全片', 'Film'],
         ['scene', '只下載本幕', 'Clapperboard'],
         ['still', '下載劇照', 'ImageDown'],
-        ['save', '儲存工作檔', 'Save'],
+        ['save', '儲存故事作品檔', 'Save'],
         ['load', '打開故事', 'FolderOpen'],
         ['reset', '還原示例故事', 'RotateCcw'],
       ]
         .map(([k, n, ic]) => btn('pDo', n, ic, k === 'export' ? 'fill' : '', k))
         .join(
           '',
-        )}</div><p class="wminor">工作檔包含圖畫、動作、對白和聲音。分享前請先徵得同意。離開前請儲存，作品不會自動儲存。</p>`,
+        )}</div><p class="wminor">故事作品檔包含圖畫、動作、對白和聲音。分享前請先徵得同意。離開前請儲存，作品不會自動儲存。</p>`,
       'pBook',
     )
     on(

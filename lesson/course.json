@@ -12,6 +12,8 @@
         "week-one/src/local-studio.css",
         "week-one/src/board.css",
         "week-one/src/puppet.css",
+        "week-one/src/movie.css",
+        "week-one/src/puppet-experiment.css",
         "room/host.css"
       ],
       "constants": "main.json"

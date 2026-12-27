@@ -1,0 +1,3195 @@
+/* DD365 005 — the movie editor shares the stage's art, header and classroom controls. */
+.w1.puppet.mvEdit {
+  --mv-bg: #101626;
+  --mv-card: #202a40;
+  --mv-deep: #151e31;
+  --mv-line: #354159;
+  --mv-text: #f9f8f4;
+  --mv-mute: #bec9dc;
+  --mv-sun: #ffda81;
+  --mv-berry: #ff7081;
+  --mv-sea: #92ebcf;
+  --mv-head: 68px;
+  --mv-time: clamp(294px, 35dvh, 368px);
+  --mv-gap: 10px;
+  --mv-height: var(--extent, 100dvh);
+  background: var(--mv-bg);
+  padding-bottom: 0;
+}
+.w1.puppet.mvEdit #app {
+  min-height: 0;
+  background: var(--mv-bg);
+  color: var(--mv-text);
+  height: var(--mv-height);
+  display: flex;
+  flex-direction: column;
+}
+.w1.puppet.mvEdit #app > main {
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.w1.puppet.mvEdit .mast {
+  position: static;
+  background: #1b2438;
+  border-bottom: 1px solid var(--mv-line);
+  flex: none;
+  box-shadow: none;
+  padding: 0;
+}
+.w1.puppet.mvEdit .mast .mastrow {
+  display: flex;
+  flex-wrap: nowrap;
+  min-height: var(--mv-head);
+  width: 100%;
+  max-width: none;
+  padding: 9px 18px;
+  gap: 12px;
+  align-items: center;
+}
+.w1.puppet.mvEdit .mast .mastname {
+  flex: none;
+  margin: 0;
+  min-width: 0;
+}
+.w1.puppet.mvEdit .mast .mastname h1 {
+  font-size: 19px;
+  color: var(--mv-text);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.w1.puppet.mvEdit .mast .mastname span {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: #a6b9d7;
+}
+.w1.puppet.mvEdit .mast .logo {
+  height: 36px;
+  width: 36px;
+  min-width: 36px;
+  flex: none;
+}
+.w1.puppet.mvEdit .mast :is(.pSwitch, #tools, [data-do='files'], [data-do='help']) {
+  display: none !important;
+}
+.w1.puppet.mvEdit .mast .wstrip {
+  display: flex;
+  position: static;
+  gap: 1px;
+  padding: 0 0 0 9px;
+  margin: 0;
+  border-left: 1px solid #445066;
+  align-items: center;
+}
+.w1.puppet.mvEdit .mast .wstrip .wbutton {
+  width: 36px;
+  min-height: 40px;
+  height: 40px;
+}
+.mvCommands {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+.mvTitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 40px;
+  gap: 5px;
+  color: var(--mv-mute);
+}
+.mvTitle input {
+  field-sizing: content;
+  color: var(--mv-text);
+  min-width: 70px;
+  max-width: min(80%, 330px);
+  text-align: center;
+  font-weight: 690;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  line-height: 1.3;
+  background: none;
+  padding: 8px;
+}
+.mvTitle input:is(:hover, :focus) {
+  background: #101625;
+  border-color: #445471;
+}
+.mvDirty [data-m='save']::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mv-sun);
+  position: absolute;
+  top: 5px;
+  right: 5px;
+}
+.mvCommands [data-m='save'] {
+  position: relative;
+}
+.w1 .mvReturn {
+  background: #374765;
+  color: #fff;
+  border: 1px solid #627595;
+  gap: 6px;
+  padding: 9px 14px;
+  white-space: nowrap;
+}
+.w1 .mvReturn svg {
+  color: #ffdc7d;
+}
+.mvStudio {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 68px clamp(240px, 19.6vw, 324px) minmax(0, 1fr) clamp(245px, 19.5vw, 334px);
+  grid-template-rows: minmax(0, 1fr) var(--mv-time);
+  grid-template-areas: 'tabs assets viewer inspector' 'time time time time';
+  gap: var(--mv-gap);
+  padding: var(--mv-gap) var(--mv-gap) calc(var(--mv-gap) + env(safe-area-inset-bottom));
+  color: var(--mv-text);
+  color-scheme: dark;
+  isolation: isolate;
+  font-size: 15px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mvStudio * {
+  scrollbar-width: thin;
+  scrollbar-color: #51617c transparent;
+}
+.mvStudio > * {
+  min-height: 0;
+  min-width: 0;
+}
+.mvStudio :is(input, textarea) {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.w1 .mvEditBar h2,
+.w1 .mvStudio h2 {
+  font-size: 17px;
+  letter-spacing: 0.01em;
+  color: var(--mv-text);
+}
+.w1 .mvStudio h3 {
+  font-size: 14px;
+  color: var(--mv-mute);
+  letter-spacing: 0.025em;
+  margin-top: 4px;
+}
+.w1 :is(.mvStudio, .mvCommands) button {
+  font-size: 14px;
+  color: var(--mv-text);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 8px 11px;
+  line-height: 1.23;
+  min-height: 40px;
+  gap: 6px;
+  box-shadow: none;
+  white-space: nowrap;
+  font-weight: 640;
+  flex: none;
+  background: transparent;
+  transition:
+    background-color 0.12s,
+    border-color 0.12s,
+    color 0.12s;
+}
+.w1 :is(.mvStudio, .mvCommands) button.mvSoft {
+  background: #303d57;
+}
+.w1 :is(.mvStudio, .mvCommands) button.mvAccent,
+.w1 .mvDialog button.mvAccent {
+  background: var(--mv-sun);
+  color: #1b2033;
+  border-color: transparent;
+  padding-inline: 16px;
+}
+.w1 :is(.mvStudio, .mvCommands) button.mvIcon {
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+}
+.mvIcon span,
+.mvInks button span {
+  display: none;
+}
+.w1 :is(.mvStudio, .mvCommands) button:disabled {
+  opacity: 0.39;
+}
+.w1 :is(.mvStudio, .mvCommands) :is(button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--mv-sun);
+  outline-offset: -2px;
+}
+.w1 .mvStudio button[aria-pressed='true']:not(.mvClip, [data-hue]) {
+  background: #514531;
+  color: var(--mv-sun);
+  border-color: #af9156;
+}
+.w1 .mvStudio .mvSmallOnly {
+  display: none;
+}
+.w1 .mvStudio :is(input[type='range'], input[type='checkbox']),
+.w1 .mvSketch :is(input[type='range'], input[type='checkbox']) {
+  accent-color: #fabc4e;
+  cursor: pointer;
+}
+.w1 .mvStudio input[type='range'] {
+  width: 100%;
+  min-width: 0;
+  min-height: 26px;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+  appearance: auto;
+  background: transparent;
+  border: 0;
+}
+.w1 .mvStudio input[type='range']::-webkit-slider-thumb {
+  background: #ffda81;
+  box-shadow: none;
+  border: 0;
+}
+.mvStudio[aria-busy='true']::after {
+  content: '正在準備…';
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: #101626ba;
+  font-weight: 650;
+  color: var(--mv-sun);
+  font-size: 20px;
+}
+.mvStudio.mvImporting::before {
+  content: attr(data-drop-help);
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 18px;
+  white-space: nowrap;
+  z-index: 20;
+  border: 2px solid var(--mv-sea);
+  color: white;
+  background: #12213bf5;
+  box-shadow: 0 4px 18px #0006;
+  border-radius: 24px;
+  font-weight: 750;
+  font-size: 17px;
+  pointer-events: none;
+}
+
+/* Materials */
+.mvTabs,
+.mvShelf,
+.mvInspector,
+.mvTimeline,
+.mvViewer {
+  background: var(--mv-card);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.mvTabs {
+  grid-area: tabs;
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  background: #1b2438;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.w1 .mvStudio .mvTab {
+  padding: 6px 2px;
+  gap: 5px;
+  min-height: 52px;
+  height: clamp(54px, 7.2dvh, 78px);
+  flex-direction: column;
+  font-size: 13px;
+  color: #cbdaef;
+}
+.w1 .mvStudio .mvTab svg {
+  width: 22px;
+  height: 22px;
+}
+.w1 .mvStudio .mvTab[aria-pressed='true']:not(.mvClip, [data-hue]) {
+  background: var(--mv-sun);
+  color: #21273e;
+  border-color: transparent;
+}
+.mvShelf {
+  grid-area: assets;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 10px;
+  gap: 10px;
+}
+.mvShelf > :not(.mvAssets),
+.mvInspector > * {
+  flex: none;
+}
+.mvPaneHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mvPaneHead small {
+  margin-left: 5px;
+  border-radius: 6px;
+  color: #c2d1eb;
+  background: #36435c;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+.mvGroups {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  justify-content: space-between;
+}
+.w1 .mvStudio .mvGroups button {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 1px;
+  font-size: 13px;
+  min-height: 35px;
+  color: var(--mv-mute);
+  border-radius: 7px;
+}
+.mvAssets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  align-content: start;
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  flex: 1;
+  padding: 1px;
+}
+.mvAssets[data-shelf='sets'],
+.mvAssets[data-shelf='files'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.mvAssets:is([data-shelf='music'], [data-shelf='fx'], [data-shelf='type']) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.w1 .mvStudio .mvAsset {
+  background: #2d3953;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 3px 7px;
+  cursor: grab;
+  min-width: 0;
+  touch-action: none;
+  overflow: hidden;
+}
+.w1 .mvStudio .mvAsset:active {
+  cursor: grabbing;
+}
+.mvAsset > span,
+.mvSound strong,
+.mvSelected h2,
+.mvRowHead span,
+.mvClip strong {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mvAsset > span {
+  font-size: 12px;
+}
+.mvAsset canvas {
+  width: 100%;
+  aspect-ratio: 1.08;
+  object-fit: contain;
+  border-radius: 6px;
+  pointer-events: none;
+}
+[data-shelf='sets'] .mvAsset canvas,
+[data-shelf='files'] .mvAsset canvas {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+[data-shelf='type'] .mvAsset canvas {
+  height: 66px;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.w1 .mvStudio [data-shelf='sets'] .mvAsset {
+  padding: 3px 3px 8px;
+}
+.mvTip,
+.mvFoot,
+.mvDropzone {
+  grid-column: 1/-1;
+  color: var(--mv-mute);
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 0;
+}
+.mvFoot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mvDropzone {
+  margin-top: 8px;
+  padding: 28px 14px;
+  border: 2px dashed #536987;
+  border-radius: 12px;
+  text-align: center;
+}
+.mvDropzone p {
+  margin-top: 9px;
+}
+.mvBgs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  grid-column: 1/-1;
+  margin-block: 4px;
+}
+.w1 .mvStudio .mvColor {
+  background: var(--hue);
+  padding: 0;
+  min-height: 36px;
+  touch-action: none;
+  cursor: grab;
+}
+.mvSearch {
+  display: grid;
+  gap: 7px;
+}
+.mvSearch label {
+  position: relative;
+}
+.mvSearch .wicon {
+  position: absolute;
+  top: 12px;
+  left: 10px;
+  color: #c0ccdf;
+}
+.mvSearch :is(input, select),
+.mvMessage textarea {
+  color: white;
+  background: #151c2d;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #40506c;
+  border-radius: 9px;
+  min-height: 40px;
+  padding: 7px 9px;
+  font-size: 15px;
+}
+.mvSearch input {
+  padding-left: 34px;
+}
+.mvSearch input::placeholder {
+  color: #a9b9d4;
+}
+.mvSound {
+  display: flex;
+  padding: 6px 6px 6px 8px;
+  align-items: center;
+  gap: 6px;
+  background: #2d3953;
+  border-radius: 11px;
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.w1 .mvStudio .mvSound [data-m='listen'] {
+  width: 35px;
+  height: 35px;
+  min-height: 35px;
+  padding: 0;
+  background: #19233b;
+  border-radius: 50%;
+  color: var(--mv-sea);
+}
+.w1 .mvStudio .mvSound .mvAsset {
+  flex: 1;
+  flex-direction: row;
+  justify-content: space-between;
+  text-align: left;
+  gap: 4px;
+  padding: 4px;
+  min-height: 45px;
+}
+.mvSound strong {
+  font-size: 14px;
+}
+.mvSound small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--mv-mute);
+  font-weight: 450;
+}
+.mvSound .mvAsset svg {
+  color: var(--mv-sea);
+}
+.mvAssetGrip {
+  display: none;
+}
+.mvSound .mvAssetGrip {
+  display: grid;
+  place-items: center;
+}
+@media (any-pointer: coarse), (max-width: 990px) {
+  .w1 .mvStudio .mvCanScroll .mvAsset {
+    touch-action: pan-y;
+    position: relative;
+  }
+  .mvCanScroll .mvAssetGrip {
+    touch-action: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    position: absolute;
+    right: 0;
+    top: 0;
+    border-radius: 0 0 0 11px;
+    background: #162039ca;
+  }
+  .mvCanScroll .mvAssetGrip:before {
+    content: '';
+    display: block;
+    width: 12px;
+    height: 18px;
+    background: radial-gradient(circle, #b6cbe5 1.6px, transparent 1.8px) center / 6px 6px;
+  }
+  .mvCanScroll .mvSound .mvAssetGrip {
+    background: none;
+    position: static;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    flex: none;
+    border-radius: 7px;
+    width: 47px;
+    height: 38px;
+    color: var(--mv-sea);
+  }
+}
+.mvGhost,
+.mvDragLabel {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  background: #ffda81;
+  color: #121a2d;
+  box-shadow: 0 5px 24px #0a0c285c;
+  max-width: 146px;
+  padding: 9px 13px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  border-radius: 10px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.mvGhost:not(.mvHover) {
+  opacity: 0.73;
+}
+.mvGhost.mvHover {
+  background: #94ebcf;
+}
+.mvDraggingAsset .mvShelf {
+  pointer-events: none;
+}
+
+/* Composition and playback */
+.mvViewer {
+  grid-area: viewer;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 55px;
+  overflow: hidden;
+  background: #1b2438;
+}
+.mvBack {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  background: #0b111f;
+  overflow: hidden;
+}
+.mvPage {
+  position: relative;
+  width: min(100cqw, 177.77778cqh);
+  aspect-ratio: 16/9;
+  touch-action: none;
+  isolation: isolate;
+}
+.mvCanvas,
+.mvGuide {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.mvCanvas {
+  cursor: grab;
+}
+.mvCanvas:active {
+  cursor: grabbing;
+}
+.mvGuide,
+.mvSelection {
+  pointer-events: none;
+}
+.mvPage.tracing .mvCanvas {
+  cursor: crosshair;
+}
+.mvPage.mvTarget {
+  outline: 4px dashed var(--mv-sea);
+  outline-offset: -5px;
+}
+.mvFirstScene:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  background: #182239;
+  gap: clamp(6px, 6cqh, 19px);
+  font-size: clamp(17px, 4cqw, 27px);
+}
+.mvFirstScene > div {
+  display: flex;
+  gap: 6px;
+}
+.mvDraggingAsset .mvFirstScene {
+  pointer-events: none;
+  opacity: 0.3;
+}
+@container (max-width:340px) {
+  .w1 .mvStudio .mvFirstScene .mvBtn {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+}
+.mvSelection {
+  position: absolute;
+  outline: 2px dashed #fff;
+  box-shadow:
+    0 0 0 1px #121019aa,
+    0 0 18px #0a0f2733;
+  border-radius: 3px;
+}
+.mvSelection i {
+  position: absolute;
+  background: white;
+  width: 10px;
+  height: 10px;
+  top: -5px;
+  left: -5px;
+  border-radius: 2px;
+  border: 1px solid #625143;
+}
+.mvSelection i:nth-child(2) {
+  top: auto;
+  bottom: -5px;
+}
+.mvSelection i:nth-child(3) {
+  left: auto;
+  right: -5px;
+}
+.w1 .mvStudio .mvGrip {
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  padding: 0;
+  position: absolute;
+  bottom: -15px;
+  right: -15px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 3px 7px #0c0c254d;
+  background: var(--mv-sun);
+  color: #181b30;
+  touch-action: none;
+  cursor: nwse-resize;
+  pointer-events: auto;
+}
+.w1 .mvStudio .mvGrip[data-grip='turn'] {
+  top: -17px;
+  right: 50%;
+  margin-right: -15px;
+  background: #fff;
+  cursor: grab;
+}
+.mvGrip:before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+.mvPlayer,
+.mvTime,
+.mvDrawingHint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mvPlayer {
+  padding: 4px 12px;
+}
+.mvTime {
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  white-space: nowrap;
+  color: #adbedb;
+  letter-spacing: -0.03em;
+  margin-inline: 7px;
+}
+.mvTime b {
+  color: white;
+}
+.mvEasy .mvTime {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.w1 .mvStudio .mvMainPlay {
+  background: var(--mv-sun);
+  color: #19223a;
+  border-radius: 50%;
+}
+.mvMainPlay svg,
+.mvSound [data-m='listen'] svg {
+  fill: currentColor;
+}
+.mvDrawingHint {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #131e36f2;
+  color: #fff3c8;
+  box-shadow: 0 6px 24px #10172b3d;
+  border-radius: 40px;
+  padding: 2px 3px 2px 16px;
+  white-space: nowrap;
+  font-size: 14px;
+  pointer-events: none;
+}
+.mvDrawingHint button {
+  pointer-events: auto;
+}
+.mvCinema .mvViewer,
+.wfocus .mvStudio .mvViewer {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  border-radius: 0;
+  background: #0b111f;
+}
+.mvCinema .mvCanvas {
+  cursor: pointer;
+}
+
+/* Selection controls */
+.mvInspector {
+  grid-area: inspector;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px;
+  gap: 10px;
+}
+.mvSelected {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--mv-line);
+}
+.mvPortrait {
+  display: grid;
+  place-items: center;
+  background: #35415b;
+  color: #ffdc85;
+  flex: none;
+  border-radius: 11px;
+  overflow: hidden;
+  width: 48px;
+  height: 46px;
+}
+.mvSelected > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.mvSelected small {
+  color: var(--mv-mute);
+  font-size: 13px;
+  font-weight: 500;
+}
+.mvSelected h2 {
+  line-height: 1.5;
+}
+.mvTwo,
+.mvMotions,
+.mvTextFormats,
+.mvList,
+.mvTimes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.mvMotions,
+.mvTextFormats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.w1 .mvStudio :is(.mvMotions, .mvTwo, .mvTextFormats) button {
+  background: #303d57;
+  padding: 6px 2px;
+  min-width: 0;
+  flex: 1;
+}
+.w1 .mvStudio .mvMotions button {
+  flex-direction: column;
+  min-height: 58px;
+  gap: 4px;
+  font-size: 13px;
+}
+.w1 .mvStudio .mvTextFormats button {
+  white-space: normal;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.w1 .mvStudio .mvPath {
+  background: #324961;
+  color: #acf1dc;
+}
+.mvRange {
+  display: grid;
+  gap: 1px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.mvRange span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mvRange output {
+  font-weight: 600;
+  color: #ffe3a4;
+  font-size: 13px;
+}
+.mvMessage {
+  display: grid;
+  gap: 6px;
+  color: var(--mv-mute);
+  font-size: 14px;
+}
+.mvMessage textarea {
+  resize: vertical;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.mvExtra {
+  display: grid;
+  gap: 9px;
+}
+.mvMeter {
+  width: 100%;
+  border-radius: 7px;
+  background: #97e7cc;
+  max-height: 90px;
+}
+.mvInks {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+}
+.w1 .mvInks button[data-hue] {
+  min-height: 0;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 1/1;
+  width: 100%;
+  padding: 0;
+  border: 1px solid #80899a7d;
+  border-radius: 50%;
+  background: var(--hue);
+  box-shadow: 0 0 0 1px #0d0f3150;
+}
+.w1 .mvInks button[data-hue][aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px #172039,
+    0 0 0 4px #ffda6e;
+}
+
+/* Timeline: dividers and thumbnail strips share the ruler's exact origin. */
+.mvTimeline {
+  grid-area: time;
+  display: grid;
+  grid-template-rows: 50px minmax(0, 1fr);
+  --side: 118px;
+  --rowH: clamp(39px, 5.2dvh, 54px);
+}
+.mvEditBar,
+.mvEditActions,
+.mvEditBar h2,
+.mvZoom {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.mvEditBar {
+  padding: 3px 13px;
+  border-bottom: 1px solid var(--mv-line);
+  gap: 11px;
+}
+.mvEditBar h2 {
+  width: calc(var(--side) - 10px);
+  gap: 8px;
+  white-space: nowrap;
+}
+.mvEditBar h2 svg {
+  color: var(--mv-sun);
+}
+.mvZoom {
+  margin-left: auto;
+}
+.w1 .mvStudio .mvZoom input {
+  width: clamp(72px, 8vw, 154px);
+}
+.mvScroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  min-height: 0;
+  min-width: 0;
+  background: #151d30;
+  position: relative;
+}
+.mvGrid {
+  position: relative;
+  min-height: 100%;
+  padding-bottom: 4px;
+}
+.mvTicker,
+.mvRow {
+  display: grid;
+  grid-template-areas: 'stack';
+  grid-template-columns: 100%;
+  position: relative;
+}
+.mvTicker > *,
+.mvRow > * {
+  grid-area: stack;
+}
+.mvTicker {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  height: 31px;
+  background: #1d273d;
+}
+.mvRuler,
+.mvLane {
+  margin-left: var(--side);
+  position: relative;
+  min-width: 0;
+  background-size: var(--marks) 100%;
+  background-image: linear-gradient(90deg, #42506a66 1px, transparent 1px);
+}
+.mvRuler {
+  cursor: col-resize;
+  color: #b3c0d5;
+  touch-action: none;
+  background-image: linear-gradient(to right, #47546b 1px, transparent 1px);
+  background-position: left bottom;
+  background-repeat: repeat-x;
+  background-size: var(--beats) 5px;
+}
+.mvRuler span {
+  position: absolute;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+  top: 7px;
+  padding-left: 5px;
+  height: 24px;
+  border-left: 1px solid #526078;
+}
+.mvRow {
+  height: var(--rowH);
+  border-top: 1px solid #303b51;
+}
+.mvRow[data-group='scene'] {
+  height: calc(var(--rowH) + 8px);
+}
+.mvRow:nth-child(odd) {
+  background: #1a2337;
+}
+.mvRow.mvTarget .mvLane {
+  background-color: #7ef7ce24;
+}
+.mvRow.mvTarget .mvTrack {
+  box-shadow: inset 4px 0 #84eac7;
+}
+.mvLane {
+  cursor: crosshair;
+  touch-action: pan-x pan-y;
+}
+.mvTrack,
+.w1 .mvStudio .mvCorner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #202a40;
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  width: var(--side);
+  border-right: 1px solid #354159;
+  padding: 0 4px 0 11px;
+}
+.w1 .mvStudio .mvCorner {
+  border-radius: 0;
+  justify-content: flex-start;
+  color: #c8d8f1;
+  font-size: 13px;
+  min-height: 30px;
+  gap: 6px;
+}
+.w1 .mvStudio .mvCorner svg {
+  width: 16px;
+}
+.w1 .mvStudio .mvRowHead {
+  flex: 1;
+  padding: 2px 0;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  font-size: 13px;
+  justify-content: flex-start;
+  cursor: grab;
+  touch-action: none;
+}
+.w1 .mvStudio .mvTrack .mvIcon {
+  color: #a9bacf;
+  width: 31px;
+  height: 100%;
+  min-height: 0;
+}
+.mvTrack .mvIcon svg {
+  width: 16px;
+  height: 16px;
+}
+.mvRow[data-group='layer'] .mvRowHead svg {
+  color: #8dd9ff;
+}
+.mvRow[data-row='text'] .mvRowHead svg {
+  color: #ffd588;
+}
+.mvRow[data-group='sound'] .mvRowHead svg {
+  color: var(--mv-sea);
+}
+.mvRow[data-row='fx'] .mvRowHead svg {
+  color: #dbb2ff;
+}
+.mvRow.isOff .mvLane,
+.mvRow.isOff .mvRowHead {
+  opacity: 0.34;
+}
+.mvEmpty {
+  position: sticky;
+  left: calc(var(--side) + 15px);
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  font-size: 13px;
+  color: #98aac4;
+  pointer-events: none;
+}
+.w1 .mvStudio .mvClip {
+  --clip: #8acbfb;
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  min-height: 0;
+  min-width: 0;
+  padding: 0 12px 0 6px;
+  gap: 6px;
+  display: flex;
+  justify-content: flex-start;
+  background: var(--clip);
+  border: 0;
+  border-radius: 7px;
+  overflow: hidden;
+  color: #13233b;
+  touch-action: none;
+  cursor: grab;
+  font-size: 13px;
+  line-height: 1.2;
+}
+.w1 .mvStudio .mvC-text {
+  --clip: #ffd28d;
+}
+.w1 .mvStudio .mvC-fx {
+  --clip: #d2b8ff;
+}
+.w1 .mvStudio .mvC-music {
+  --clip: #85debe;
+}
+.w1 .mvStudio .mvC-scene {
+  --clip: #567eab;
+  align-items: center;
+  color: #fff;
+}
+.mvClip strong {
+  position: relative;
+  display: block;
+  font-weight: 680;
+  min-width: 0;
+}
+.mvClip strong svg {
+  margin-right: 4px;
+}
+.mvClip small {
+  margin-left: auto;
+  position: relative;
+  font-size: 12px;
+  font-weight: 560;
+}
+.mvStamp {
+  display: block;
+  height: 93%;
+  width: auto;
+  max-width: 34%;
+  object-fit: contain;
+  flex: none;
+}
+.mvFrames,
+.mvWave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mvWave {
+  opacity: 0.27;
+}
+.mvC-scene strong,
+.mvC-scene small {
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: #0e162ad6;
+}
+.mvClip.compact small,
+.mvClip.tight svg,
+.mvClip.tight:not(.short) .mvStamp,
+.mvClip.short :is(strong, small),
+.mvClip.tiny :is(.mvStamp, .wicon) {
+  display: none;
+}
+.w1 .mvStudio .mvClip.tight {
+  padding-inline: 5px;
+  gap: 2px;
+}
+.mvC-scene.tight strong {
+  padding-inline: 4px;
+}
+.mvClip.tight[aria-pressed='true']:not(.short) strong {
+  margin-right: 9px;
+}
+.w1 .mvStudio .mvClip.short {
+  justify-content: center;
+  padding-inline: 1px;
+}
+.mvClip.short .mvStamp {
+  max-width: 92%;
+}
+.w1 .mvStudio .mvClip[aria-pressed='true'] {
+  outline: 2px solid #fff6de;
+  box-shadow: 0 0 0 4px #101729;
+  z-index: 1;
+}
+.w1 .mvStudio .mvClip:focus-visible {
+  outline-color: #fff;
+}
+.w1 .mvStudio .mvClip.mvFloating {
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: 2;
+  cursor: grabbing;
+  outline: 2px solid var(--mv-sea);
+  background-color: var(--clip);
+}
+.mvTrim {
+  pointer-events: auto !important;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: min(13px, 30%);
+  background: #fff9e4;
+  display: grid;
+  place-content: center;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.mvTrim[data-edge='left'] {
+  left: 0;
+}
+.mvTrim[data-edge='right'] {
+  right: 0;
+}
+.mvTrim:before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 15px;
+  border-radius: 3px;
+  background: #25314d;
+}
+.w1 .mvStudio .mvClip.short[aria-pressed='true'] {
+  overflow: visible;
+}
+.mvClip.short .mvTrim {
+  width: 17px;
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px #11192d;
+}
+.mvClip.short .mvTrim[data-edge='left'] {
+  left: -18px;
+}
+.mvClip.short .mvTrim[data-edge='right'] {
+  right: -18px;
+}
+.w1 .mvStudio .atOrigin .mvClip.short[aria-pressed='true'] {
+  z-index: 4;
+}
+.mvGrid .mvTicker {
+  z-index: 6;
+}
+.mvGrid .mvIndicator {
+  z-index: 7;
+}
+.mvClip.tiny[aria-pressed='false']:before {
+  content: '';
+  position: absolute;
+  inset: 0 -5px;
+}
+.w1 .mvStudio .mvClip.tiny[aria-pressed='false'] {
+  overflow: visible;
+}
+.mvClip[aria-pressed='true']:not(.short) strong {
+  margin-left: 9px;
+}
+.mvClip[aria-pressed='true']:not(.short) small {
+  margin-right: 6px;
+}
+.mvIndicator,
+.mvDropLine {
+  position: absolute;
+  left: var(--side);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  z-index: 5;
+  pointer-events: none;
+  background: #ff7182;
+  box-shadow: 0 0 2px #451125;
+}
+.mvIndicator b {
+  position: absolute;
+  top: 1px;
+  left: -7px;
+  display: block;
+  width: 16px;
+  height: 20px;
+  clip-path: polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%);
+  background: #ff7182;
+  border-radius: 4px;
+}
+.mvDropLine {
+  background: var(--mv-sea);
+  width: 3px;
+}
+.mvTimeline:has(.mvFloating) .mvIndicator {
+  opacity: 0.5;
+}
+
+/* Drawing paper, file actions and export previews */
+.w1 .mvDialog.wpanel {
+  width: min(530px, calc(100vw - 24px));
+}
+.w1 :is(.mvDialog, .mvSketch, .mvExport) .wbody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.w1 :is(.mvDialog, .mvSketch, .mvExport) .wbody > * {
+  min-width: 0;
+}
+.w1 .mvDialog .mvList {
+  gap: 10px;
+}
+.w1 .mvExamples.wpanel {
+  width: min(570px, calc(100vw - 18px));
+}
+.w1 .mvExamples .wbody {
+  gap: 11px;
+}
+.w1 .mvExamples .mvExample {
+  display: grid;
+  grid-template-columns: 38% minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+  background: #f3f6fa;
+  color: #192a44;
+  border: 1px solid #d5dfea;
+  padding: 8px;
+  border-radius: 14px;
+  line-height: 1.4;
+  white-space: normal;
+}
+.w1 .mvExamples .mvExample:is(:focus-visible, :hover) {
+  background: #fff4d4;
+  border-color: #bc8222;
+}
+.mvExample canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+}
+.mvExample small {
+  color: #376052;
+  font-size: 13px;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+.mvExample b {
+  font-size: 17px;
+}
+.mvExample span span {
+  display: block;
+  color: #455570;
+  margin-top: 5px;
+  font-weight: 500;
+  font-size: 14px;
+}
+@media (max-width: 420px) {
+  .w1 .mvExamples .wbody {
+    padding: 10px;
+  }
+  .w1 .mvExamples .mvExample {
+    gap: 9px;
+    padding: 6px;
+  }
+  .mvExample b {
+    font-size: 15px;
+  }
+  .mvExample small {
+    font-size: 12px;
+    margin-left: 5px;
+  }
+  .mvExample span span {
+    font-size: 13px;
+  }
+}
+.w1 .mvList .mvBtn {
+  background: #f1f5f8;
+  color: #1c3049;
+  border-color: #d7e0e9;
+  padding: 12px 8px;
+  gap: 8px;
+  min-height: 52px;
+  border-radius: 12px;
+}
+.w1 .mvName,
+.mvTimes label {
+  display: grid;
+  gap: 5px;
+  font-weight: 660;
+  font-size: 14px;
+}
+.w1 .mvName input,
+.mvTimes input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 9px;
+  padding: 8px 11px;
+  color: var(--w-ink);
+  background: #f7f8fa;
+  border: 1px solid #b6c4d5;
+  font-size: 16px;
+}
+.mvTimes input:disabled {
+  opacity: 0.65;
+}
+.mvDialog [role='alert'] {
+  color: #ac2535;
+}
+.mvDialog [role='alert']:empty {
+  display: none;
+}
+.mvClipName {
+  overflow-wrap: anywhere;
+}
+.mvGuideList {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  gap: 19px;
+}
+.mvGuideList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+.mvGuideList li > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 14px;
+  background: #fff0c8;
+  color: #6d4217;
+}
+.mvGuideList li:nth-child(even) > span {
+  color: #125444;
+  background: #c9f4e8;
+}
+.mvGuideList li p {
+  color: #45556c;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-top: 4px;
+}
+.w1 .mvSketch.wpanel {
+  width: min(790px, 98vw);
+}
+.w1 .mvSketch .wbody {
+  gap: 12px;
+}
+.mvPens,
+.mvPenOptions,
+.mvSketch .mvInks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.w1 .mvPens button {
+  padding: 0;
+  min-height: 44px;
+  width: 48px;
+  background: #eef3f6;
+  border: 1px solid #dbe4ec;
+}
+.w1 .mvPens button[aria-pressed='true'] {
+  background: #192b43;
+  color: #ffdf88;
+}
+.mvPaper {
+  position: relative;
+  max-height: 50dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-content: center;
+  background: #d7dde5;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.mvPaper canvas {
+  width: min(100%, 68.571dvh);
+  margin: auto;
+  touch-action: none;
+  cursor: crosshair;
+  aspect-ratio: 96/70;
+  background: conic-gradient(#f5f5f5 90deg, #fff 0 180deg, #f5f5f5 0 270deg, #fff 0) 0 0/28px 28px;
+}
+.w1 .mvSketch .mvInks button[data-hue] {
+  width: 32px;
+  max-width: 8%;
+  min-width: 0;
+}
+.mvPenOptions {
+  justify-content: space-evenly;
+  font-size: 14px;
+}
+.mvPenOptions label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.mvPenOptions input[type='range'] {
+  min-width: 0;
+  width: min(41vw, 188px);
+}
+.mvPenOptions input[type='checkbox'] {
+  height: 20px;
+  width: 20px;
+}
+.mvOutput {
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: #0b111e;
+}
+.mvOutput :is(video, canvas) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.mvExport progress {
+  width: 100%;
+  accent-color: #128e7d;
+}
+.mvExport [role='status'] {
+  font-weight: 680;
+  font-size: 16px;
+}
+@media (hover: hover) {
+  .w1 :is(.mvStudio, .mvCommands) .mvBtn:not([aria-pressed='true'], :disabled):hover {
+    background: #435575;
+    color: white;
+  }
+  .w1 :is(.mvCommands, .mvStudio) button:is(.mvAccent, .mvMainPlay):not(:disabled):hover {
+    background: #ffe6a5;
+    color: #1d2640;
+  }
+  .w1 .mvStudio :is(.mvAsset, .mvSound, .mvColor, .mvGrip):hover {
+    border-color: #f6d692;
+    box-shadow: inset 0 0 0 1px #f6d692;
+  }
+  .w1 .mvStudio .mvClip:hover {
+    filter: brightness(1.06);
+    box-shadow: inset 0 0 0 2px #fff9e4;
+  }
+  .w1 .mvStudio :is(.mvRowHead, .mvTrack .mvBtn):hover {
+    color: #ffda81;
+  }
+}
+
+@media (max-width: 1170px) {
+  .w1.puppet.mvEdit {
+    --mv-gap: 7px;
+  }
+  .mvStudio {
+    grid-template-columns: 63px 217px minmax(0, 1fr) 218px;
+  }
+  .mvShelf,
+  .mvInspector {
+    padding: 11px;
+    gap: 8px;
+  }
+  .w1.puppet.mvEdit .mast .mastrow {
+    gap: 8px;
+    padding: 7px 10px;
+  }
+  .w1.puppet.mvEdit .mast .mvCommands .mvBtn {
+    padding-inline: 8px;
+  }
+  .mvPlayer {
+    gap: 1px;
+    padding: 3px 7px;
+  }
+  .mvTime {
+    font-size: 12px;
+    margin-inline: 5px;
+  }
+  .mvCommands {
+    gap: 3px;
+  }
+  .w1 .mvStudio .mvMotions button {
+    min-height: 52px;
+  }
+}
+@media (min-width: 991px) and (max-height: 790px) {
+  .w1.puppet.mvEdit {
+    --mv-head: 57px;
+    --mv-time: clamp(210px, 36dvh, 281px);
+    --mv-gap: 7px;
+  }
+  .w1.puppet.mvEdit .mast .mastrow {
+    padding-block: 5px;
+  }
+  .mvTimeline {
+    --rowH: 37px;
+    grid-template-rows: 45px minmax(0, 1fr);
+  }
+  .mvInspector,
+  .mvShelf {
+    padding-block: 10px;
+    gap: 7px;
+  }
+  .w1 .mvStudio .mvTab {
+    min-height: 47px;
+    height: 6.8dvh;
+    gap: 3px;
+  }
+  .mvViewer {
+    grid-template-rows: minmax(0, 1fr) 48px;
+  }
+  .mvTabs {
+    gap: 3px;
+  }
+}
+@media (max-width: 990px) {
+  .w1.puppet.mvEdit {
+    --mv-head: 58px;
+    --mv-gap: 7px;
+  }
+  .w1.puppet.mvEdit .mast .mastrow {
+    padding: 5px 10px;
+    gap: 6px;
+  }
+  .w1.puppet.mvEdit .mast .mastname h1 {
+    font-size: 16px;
+  }
+  .w1.puppet.mvEdit .mast .logo {
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+  }
+  .w1 .mvStudio .mvSmallOnly {
+    display: flex;
+  }
+  .w1 .mvCommands .mvLegacy,
+  .w1 .mvCommands [data-m='help'] {
+    display: none;
+  }
+  .w1 .mvCommands {
+    gap: 2px;
+  }
+  .w1 .mvStudio .mvBtn {
+    font-size: 14px;
+  }
+  .mvStudio {
+    grid-template-areas: 'viewer' 'tabs' 'time';
+    grid-template-columns: 100%;
+    grid-template-rows: minmax(0, min(calc(56.25vw + 48px), 52%)) 62px minmax(0, 1fr);
+  }
+  .mvViewer {
+    grid-template-rows: minmax(0, 1fr) 48px;
+  }
+  .mvTabs {
+    flex-direction: row;
+    gap: 3px;
+    padding: 3px 5px;
+    justify-content: space-between;
+    background: var(--mv-card);
+    border-radius: 12px;
+  }
+  .w1 .mvStudio .mvTab {
+    height: 100%;
+    min-height: 0;
+    flex: 1;
+    font-size: 13px;
+    gap: 2px;
+    min-width: 0;
+  }
+  .w1 .mvStudio:not([data-pane='assets']) .mvTab[aria-pressed='true']:not(.mvClip, [data-hue]) {
+    background: transparent;
+    border-color: transparent;
+    color: #cfddf1;
+  }
+  .mvStudio :is(.mvShelf, .mvInspector) {
+    display: none;
+    grid-area: time;
+    z-index: 10;
+    position: relative;
+    align-self: stretch;
+    background: #26334d;
+    padding: 10px 16px 13px;
+    box-shadow:
+      0 0 0 1px #4c607e,
+      0 -7px 20px #080e212b;
+  }
+  .mvStudio[data-pane='assets'] .mvShelf,
+  .mvStudio[data-pane='edit'] .mvInspector {
+    display: flex;
+  }
+  .mvStudio.mvDraggingAsset .mvShelf {
+    visibility: hidden;
+  }
+  .mvAssets[data-shelf='props'] {
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  }
+  .mvAssets[data-shelf='sets'],
+  .mvAssets[data-shelf='files'],
+  .mvAssets[data-shelf='type'] {
+    grid-template-columns: repeat(auto-fill, minmax(139px, 1fr));
+  }
+  .mvAssets[data-shelf='music'],
+  .mvAssets[data-shelf='fx'] {
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  }
+  .mvAssets[data-shelf='music'] .mvSound,
+  .mvAssets[data-shelf='fx'] .mvSound {
+    grid-column: auto;
+  }
+  .mvShelf .mvFoot {
+    display: none;
+  }
+  .mvTabs,
+  .mvShelf,
+  .mvInspector {
+    overscroll-behavior: contain;
+  }
+  .mvPaneHead,
+  .mvSelected {
+    min-height: 41px;
+  }
+  .mvInspector .mvSelected {
+    position: sticky;
+    top: -10px;
+    background: #26334d;
+    z-index: 3;
+    border-bottom-color: #465572;
+    padding: 6px 0;
+  }
+  .mvInspector .mvMessage textarea,
+  .mvSearch :is(input, select) {
+    font-size: 16px;
+  }
+  .mvInspector .mvInks {
+    max-width: 365px;
+    gap: 7px;
+  }
+  .mvSearch {
+    grid-template-columns: minmax(0, 3fr) minmax(110px, 2fr);
+  }
+  .mvEditActions {
+    gap: 2px;
+  }
+  .mvEditBar h2 {
+    display: none;
+  }
+  .w1 .mvStudio .mvEditActions .mvBtn {
+    padding: 7px;
+  }
+  .w1 .mvStudio .mvEditActions .mvSmallOnly {
+    background: #394a66;
+    color: #ffdf98;
+  }
+  .mvTimeline {
+    --side: 102px;
+    --rowH: 45px;
+  }
+  .w1 .mvStudio .mvTrack {
+    padding-inline: 7px 3px;
+  }
+  .mvInks {
+    gap: 5px;
+  }
+}
+@media (max-width: 730px) {
+  .w1.puppet.mvEdit {
+    --mv-head: 53px;
+    --mv-gap: 5px;
+  }
+  .w1.puppet.mvEdit .mast .mastrow {
+    padding: 5px 7px;
+  }
+  .w1.puppet.mvEdit .mast .mastname h1 {
+    font-size: 15px;
+  }
+  .w1.puppet.mvEdit .mast .mastname span {
+    font-size: 10px;
+  }
+  .w1.puppet.mvEdit .mast .wstrip {
+    padding-left: 3px;
+  }
+  .mvTitle {
+    display: none;
+  }
+  .mvCommands [data-m='save'] {
+    margin-left: auto;
+  }
+  .w1.puppet.mvEdit .mast .mvCommands .mvBtn {
+    gap: 4px;
+  }
+  .mvStudio {
+    grid-template-rows: minmax(0, min(calc(56.25vw + 46px), 47%)) 56px minmax(0, 1fr);
+  }
+  .mvViewer {
+    grid-template-rows: minmax(0, 1fr) 46px;
+  }
+  .mvTime {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .mvTimeline {
+    --side: 87px;
+    grid-template-rows: 46px minmax(0, 1fr);
+  }
+  .mvEditBar {
+    padding: 2px 5px;
+    gap: 2px;
+  }
+  .mvZoom {
+    gap: 1px;
+  }
+  .w1 .mvStudio .mvZoom input {
+    display: none;
+  }
+  .w1 .mvStudio .mvZoom .mvIcon {
+    width: 36px;
+  }
+  .mvTrack .mvRowHead svg {
+    display: none;
+  }
+  .w1 .mvStudio .mvRowHead span {
+    width: 100%;
+  }
+  .mvZoom [data-m='snap'] {
+    display: none;
+  }
+  .w1 .mvStudio .mvAssets .mvAsset:active {
+    transform: none;
+  }
+  .mvGuideList li {
+    gap: 8px;
+  }
+  .w1 .mvList .mvBtn {
+    font-size: 14px;
+    min-height: 48px;
+    white-space: normal;
+  }
+  .mvStudio :is(.mvShelf, .mvInspector) {
+    padding: 5px 11px 10px;
+    gap: 7px;
+  }
+  .mvStudio .mvShelf:has([data-shelf='files']) {
+    display: none;
+  }
+  .mvStudio[data-pane='assets'] .mvShelf:has([data-shelf='files']) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+  }
+  .mvShelf :is(.mvPaneHead, .mvTip, .mvAssets) {
+    grid-column: 1/-1;
+  }
+  .w1 .mvStudio .mvGroups button {
+    font-size: 14px;
+  }
+  .w1 .mvStudio .mvMotions .mvBtn {
+    min-height: 48px;
+    padding-block: 4px;
+    flex-direction: row;
+    font-size: 13px;
+  }
+  .mvPens {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .w1 .mvPens button {
+    height: 40px;
+    min-height: 40px;
+    min-width: 0;
+    width: 100%;
+  }
+  .mvSketch .mvInks {
+    gap: 5px;
+  }
+  .w1 .mvSketch .wbody {
+    padding: 10px;
+  }
+  .w1 .mvSketch .wfoot .wbutton {
+    padding: 8px;
+    font-size: 14px;
+  }
+  .w1 .mvSketch .wfoot .only {
+    padding: 3px;
+    width: 39px;
+  }
+  .w1.puppet .pSwitch .mvReturn span {
+    display: none;
+  }
+  .w1.puppet .pSwitch .mvReturn {
+    width: 38px;
+    min-height: 40px;
+    padding: 0;
+  }
+}
+@media (max-width: 570px) {
+  .w1.puppet.mvEdit .mast :is(.logo, .mastname) {
+    display: none;
+  }
+  .w1.puppet.mvEdit .mast .mvCommands {
+    gap: 3px;
+  }
+  .w1.puppet.mvEdit .mast .mvCommands [data-m='file'] span,
+  .w1.puppet.mvEdit .mast .mvCommands [data-m='save'] span {
+    display: none;
+  }
+  .w1.puppet.mvEdit .mast .mvCommands .mvBtn {
+    min-width: 38px;
+  }
+  .w1.puppet.mvEdit .mast .wstrip .wbutton {
+    height: 40px;
+    min-height: 40px;
+  }
+  .w1 .mvStudio .mvEditActions .mvBtn:not(.mvSmallOnly) {
+    flex-direction: column;
+    gap: 1px;
+    padding: 2px;
+    font-size: 11px;
+    min-width: 39px;
+    min-height: 41px;
+  }
+  .mvTimeline {
+    --side: 80px;
+    --rowH: 44px;
+  }
+  .w1 .mvStudio .mvCorner {
+    padding-left: 5px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .mvStudio .mvPlayer .mvIcon {
+    width: 37px;
+    height: 37px;
+    min-height: 37px;
+  }
+  .mvPlayer {
+    padding-inline: 4px;
+    gap: 2px;
+  }
+  .mvStudio .mvSlider {
+    margin-inline: 4px;
+  }
+  .mvTime span {
+    display: none;
+  }
+  .w1 .mvStudio .mvGrip {
+    height: 26px;
+    width: 26px;
+    bottom: -13px;
+    right: -13px;
+  }
+  .mvTabs,
+  .mvViewer,
+  .mvTimeline {
+    border-radius: 11px;
+  }
+  .w1 .mvStudio .mvClip {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .mvStudio .mvClip small {
+    display: none;
+  }
+  .mvClip[aria-pressed='true']:not(.short) strong {
+    margin-left: 8px;
+  }
+  .mvMotions .wicon {
+    width: 16px;
+  }
+  .mvEditActions {
+    flex: 1;
+    justify-content: space-between;
+  }
+  .w1 .mvStudio .mvEditActions .mvSmallOnly {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  .w1 .mvStudio .mvZoom .mvIcon {
+    width: 34px;
+  }
+  .mvInks {
+    margin: 4px 2px;
+  }
+}
+/* Keep the original puppet desk's return, file and help controls reachable. */
+@media (max-width: 449px) {
+  .w1.puppet:not(.pKids, .mvEdit) .mast .mastname {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .w1.puppet:not(.pKids, .mvEdit) .mast .mastrow {
+    width: 97vw;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .w1.puppet:not(.pKids, .mvEdit) .mast .pSwitch {
+    margin-left: 0;
+  }
+}
+@media (max-width: 364px) {
+  .w1 .mvSketch .wfoot {
+    gap: 5px;
+    padding-inline: 7px;
+  }
+  .w1 .mvSketch .wfoot .wbutton:not(.only) {
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  .w1 .mvStudio .mvZoom [data-m='fit'],
+  .w1.puppet.mvEdit .mast .mvCommands [data-m='export'] svg {
+    display: none;
+  }
+  .w1.puppet.mvEdit .mast .mastrow {
+    gap: 1px;
+    padding-inline: 4px;
+  }
+  .w1.puppet.mvEdit .mast .mvCommands .mvBtn {
+    min-width: 36px;
+    width: 36px;
+  }
+  .w1.puppet.mvEdit .mast .mvCommands [data-m='export'] {
+    width: 49px;
+    padding-inline: 4px;
+  }
+  .w1.puppet.mvEdit .mast .wstrip .wbutton {
+    width: 33px;
+  }
+  .w1 .mvStudio .mvTab {
+    font-size: 12px;
+  }
+  .mvStudio .mvAssets[data-shelf='props'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .w1 .mvList .mvBtn {
+    font-size: 13px;
+    padding-inline: 3px;
+    gap: 4px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) and (max-width: 990px) {
+  .w1.puppet.mvEdit {
+    --mv-head: 44px;
+    --mv-gap: 4px;
+  }
+  .w1.puppet.mvEdit .mast .mastrow {
+    padding-block: 1px;
+  }
+  .mvStudio {
+    grid-template-areas: 'viewer tabs' 'viewer time';
+    grid-template-columns: 43% minmax(0, 1fr);
+    grid-template-rows: 49px minmax(0, 1fr);
+  }
+  .mvStudio .mvPlayer .mvIcon {
+    width: 34px;
+    min-height: 34px;
+    height: 34px;
+  }
+  .mvPlayer {
+    padding-inline: 2px;
+  }
+  .mvTime span,
+  .mvZoom [data-m='snap'],
+  .mvStudio .mvEditActions .mvBtn:not(.mvSmallOnly) span,
+  .mvStudio .mvZoom input {
+    display: none;
+  }
+  .w1 .mvStudio .mvTab {
+    font-size: 12px;
+  }
+  .w1 .mvStudio .mvTab .wicon {
+    width: 19px;
+    height: 19px;
+  }
+  .w1 .mvStudio .mvEditActions .mvBtn {
+    padding: 5px;
+    min-width: 31px;
+  }
+  .w1 .mvStudio .mvZoom .mvIcon {
+    width: 32px;
+  }
+  .mvEditActions {
+    gap: 0;
+  }
+  .mvEditBar {
+    padding-inline: 3px;
+  }
+  .mvTimeline {
+    --side: 80px;
+    --rowH: 39px;
+    grid-template-rows: 43px minmax(0, 1fr);
+  }
+  .mvStudio .mvInspector,
+  .mvStudio .mvShelf {
+    padding: 5px 10px;
+  }
+  .mvStudio .mvAssets {
+    grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+  }
+}
+.w1.puppet.mvEdit.wstage .mvStudio {
+  padding-bottom: calc(var(--rail) + 5px);
+}
+.w1.puppet.mvEdit.wstage.wfocus .mvViewer {
+  bottom: var(--rail);
+}
+@media print {
+  .mvStudio,
+  .mvCommands {
+    display: none !important;
+  }
+}
+
+.mvAssets {
+  grid-auto-rows: max-content;
+}
+.mvAsset canvas {
+  flex: none;
+}
+.w1 .mvStudio .mvClip small {
+  color: inherit;
+}
+.w1 .mvStudio .mvC-scene small {
+  color: white;
+}
+.mvTimeline {
+  container-type: size;
+}
+@media (min-width: 991px) {
+  .mvInspector .mvInspectorActions {
+    display: none;
+  }
+  .mvTimeline .mvScroll {
+    --rowH: clamp(34px, calc((100cqh - 93px) / 5), 59px);
+  }
+  .w1 .mvStudio .mvTab {
+    height: clamp(49px, calc((100% - 24px) / 7), 76px);
+  }
+  .mvInspector:last-child {
+    padding-bottom: 14px;
+  }
+}
+@media (max-width: 990px) and (orientation: portrait) {
+  .mvTimeline .mvScroll {
+    --rowH: clamp(43px, calc((100cqh - 92px) / 5), 65px);
+  }
+  .w1 .mvStudio .mvAsset canvas {
+    height: auto;
+  }
+}
+@media (min-width: 991px) and (max-height: 790px) {
+  .mvTimeline .mvScroll {
+    --rowH: clamp(33px, calc((100cqh - 88px) / 5), 42px);
+  }
+  .w1 .mvStudio .mvTab {
+    min-height: 44px;
+  }
+}
+
+/* The four-second storyboard and the free timeline edit one movie. */
+.mvMode {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 3px;
+  background: #111a2d;
+  border-radius: 12px;
+  align-items: center;
+}
+.w1 .mvStudio .mvMode .mvBtn {
+  min-height: 34px;
+  padding: 5px 11px;
+  border-radius: 9px;
+  color: #c9d5ea;
+}
+.w1 .mvStudio .mvMode .mvBtn[aria-pressed='true']:not(.mvClip, [data-hue]) {
+  background: var(--mv-sun);
+  border-color: transparent;
+  color: #17243a;
+}
+.w1 .mvStudio:not(.mvEasy) :is(.mvForEasy, .mvBoard),
+.w1 .mvStudio.mvEasy :is(.mvScroll, .mvZoom, [data-m='split'], [data-m='when']) {
+  display: none;
+}
+.mvEasy .mvEditBar h2 {
+  width: auto;
+  font-size: 15px;
+  margin-left: 6px;
+}
+.mvEasy .mvEditActions {
+  margin-left: auto;
+  gap: 7px;
+}
+.w1 .mvEasy .mvEditActions .mvBtn {
+  min-height: 37px;
+}
+.w1 .mvEasy .mvEditActions [data-m='playBlock'] {
+  color: var(--mv-sea);
+  background: #233e4c;
+}
+.w1 .mvEasy .mvEditActions [data-m='playBlock'] svg {
+  fill: currentColor;
+}
+.w1 .mvEasy .mvEditActions [data-m='append'] {
+  background: #ffdb84;
+}
+.mvEasy .mvTimeline {
+  --cell-size: 122px;
+  --row-gap: 5px;
+  --head-size: 36px;
+  --mv-bar: 51px;
+  --side: 116px;
+  grid-template-rows: var(--mv-bar) minmax(0, 1fr);
+}
+.mvBoard {
+  grid-row: 2;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #141e32;
+  padding: 0 8px 6px 0;
+  min-width: 0;
+  min-height: 0;
+  scroll-padding: var(--head-size) 8px 6px var(--side);
+  --block-height: clamp(
+    36px,
+    calc((100cqh - var(--mv-bar) - var(--head-size) - 10px - var(--row-gap) * 5) / 5),
+    72px
+  );
+}
+.mvBlockBand {
+  display: grid;
+  position: relative;
+  width: 100%;
+  min-width: calc(var(--side) + var(--count) * (var(--cell-size) + 6px));
+  grid-template-columns: var(--side) repeat(var(--count), minmax(0, 1fr));
+  gap: 6px;
+  height: var(--block-height);
+  margin-bottom: var(--row-gap);
+}
+.mvBlockBand:last-child {
+  margin-bottom: 0;
+}
+.mvBlockBand[data-row='scene'] {
+  height: calc(var(--block-height) + 4px);
+}
+.mvBlockBand.isOff > * {
+  opacity: 0.44;
+}
+.mvBlockHeader {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  height: var(--head-size);
+  padding-block: 3px 0;
+  background: #141e32;
+}
+.mvCornerLabel,
+.w1 .mvEasy .mvBlockBand .mvBlockLabel {
+  min-height: 0;
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 7px;
+  padding: 0 6px 0 16px;
+  font-size: 14px;
+  font-weight: 660;
+  background: #1c2840;
+  color: #e7effd;
+  border-radius: 0 7px 7px 0;
+  justify-content: flex-start;
+  box-shadow: -6px 0 0 #1c2840;
+}
+.mvBlockLabel span {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.mvCornerLabel {
+  font-size: 13px;
+  color: #ffdd91;
+  white-space: nowrap;
+  background: #141e32;
+  box-shadow: none;
+}
+.mvBlockLabel svg {
+  color: #9bd9ff;
+  flex: none;
+}
+[data-row='fx'] .mvBlockLabel svg {
+  color: #d3b1ff;
+}
+[data-row='music'] .mvBlockLabel svg {
+  color: #93f0ca;
+}
+[data-row='text'] .mvBlockLabel svg {
+  color: #ffd790;
+}
+.w1 .mvEasy .mvBlockBand .mvBlockTitle {
+  background: #263550;
+  color: #cddaf2;
+  gap: 8px;
+  padding: 0 4px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  border-radius: 8px;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-x pan-y;
+}
+.mvBlockTitle b {
+  border-radius: 50%;
+  color: #192842;
+  font-weight: 860;
+  background: #b9cce9;
+  width: 21px;
+  height: 21px;
+  line-height: 21px;
+  flex: none;
+}
+.w1 .mvEasy .mvBlockBand .mvBlockTitle.mvHere {
+  color: #ffe2a1;
+  background: #51442e;
+}
+.mvBlockTitle.mvHere b {
+  background: #ffda81;
+}
+.mvBlockTitle.mvHere::after {
+  content: '';
+  position: absolute;
+  background: #ffcd5e;
+  height: 3px;
+  bottom: 0;
+  border-radius: 3px;
+  left: 0;
+  width: var(--played, 0%);
+}
+.w1 .mvEasy .mvBlockBand .mvBlankCell {
+  min-height: 0;
+  padding: 0;
+  color: #9cafce;
+  background: #1b2941;
+  border: 1px dashed #465976;
+  border-radius: 9px;
+  touch-action: pan-x pan-y;
+}
+.w1 .mvEasy .mvBlockBand .mvBlankCell.mvHere {
+  color: #ffda81;
+  border-color: #9c8258;
+}
+.w1 .mvEasy .mvBoard .mvBlock {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  padding: 2px 9px;
+  justify-content: center;
+  border-radius: 9px;
+  font-size: 14px;
+  gap: 9px;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y;
+}
+.w1 .mvEasy .mvBoard .mvBlock.mvC-scene {
+  justify-content: flex-start;
+  background: #233553;
+  color: white;
+  padding-inline: 12px;
+}
+.mvBlock.mvC-scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+  z-index: -1;
+}
+.mvBlock.mvC-scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0b162ad4, #10182725 70%);
+  z-index: -1;
+}
+.mvBlock.mvC-scene strong {
+  background: transparent;
+  padding: 0;
+  text-shadow: 0 1px 3px #000b;
+}
+.w1 .mvEasy .mvBlockBand .mvBlock strong {
+  font-size: inherit;
+  line-height: 1.35;
+  margin: 0;
+}
+.mvBlock.mvC-prop canvas {
+  width: auto;
+  height: 100%;
+  flex: none;
+  max-width: 48%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.w1 .mvEasy:not(.mvPlaying) .mvBoard .mvBlock[aria-pressed='true']:not(.mvLanding) {
+  box-shadow:
+    inset 0 0 0 2px #fffded,
+    0 0 0 2px #ffcb56;
+  outline: none;
+}
+.w1 .mvEasy.mvPlaying .mvBoard .mvBlock[aria-pressed='true'] {
+  outline: none;
+  box-shadow: none;
+}
+.w1 .mvEasy .mvBoard button:focus-visible {
+  outline: 3px solid #ffda81;
+  outline-offset: -3px;
+}
+.w1 .mvEasy .mvBoard button.mvLanding {
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    0 0 0 2px #70eccb;
+}
+.w1 .mvEasy .mvBoard .mvBlock.mvFloating {
+  opacity: 0.55;
+}
+.w1 .mvEasy .mvBlockBand [data-slot]:hover,
+.w1 .mvEasy .mvBoard .mvBlockLabel:hover {
+  box-shadow: inset 0 0 0 2px #fff6dc;
+}
+
+/* Each recording has its own illustration in both editors. */
+.mvSoundArt {
+  display: block;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  background: white;
+  border-radius: 9px;
+  pointer-events: none;
+}
+.mvClip .mvSoundArt {
+  width: auto;
+  max-width: 37%;
+  height: 85%;
+  aspect-ratio: 1;
+  position: relative;
+  z-index: 0;
+  border-radius: 5px;
+}
+.mvClip:not(.mvBlock)[aria-pressed='true']:not(.short) .mvSoundArt {
+  margin-left: 10px;
+}
+.mvClip.short .mvSoundArt {
+  max-width: 92%;
+}
+.mvClip.mvBlock .mvSoundArt {
+  height: 96%;
+}
+.mvGhost .mvSoundArt {
+  width: 33px;
+  height: 33px;
+}
+.mvPortrait .mvSoundArt {
+  width: 100%;
+  height: 100%;
+}
+.w1 .mvEasy .mvScoreActions .mvBtn {
+  font-size: 13px;
+  gap: 4px;
+  padding-inline: 4px;
+}
+.w1 .mvEasy .mvScoreActions .mvAccent {
+  background: #ffdb84;
+  color: #1b2033;
+}
+@media (min-width: 991px) and (max-width: 1320px) {
+  .mvEasy .mvScoreActions {
+    grid-template-columns: 1fr;
+  }
+}
+.mvSound .mvAsset > span {
+  flex: 1;
+}
+.w1 .mvStudio:not(.mvEasy) .mvSound .mvAsset {
+  padding: 2px;
+  gap: 7px;
+}
+.mvStudio:not(.mvEasy) .mvSound small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mvEasy .mvShelf:has(.mvSound, [data-shelf='fx'], [data-shelf='music']) {
+  gap: 7px;
+}
+.mvEasy .mvShelf .mvPaneHead {
+  gap: 5px;
+}
+.mvEasy .mvPaneHead h2 {
+  margin-right: auto;
+}
+.w1 .mvEasy .mvShelf .mvPaneHead .mvSoft {
+  min-height: 35px;
+  padding: 3px 8px;
+  gap: 4px;
+  font-size: 13px;
+}
+.mvEasy .mvSearch {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px;
+}
+.mvEasy .mvSearch select {
+  width: 94px;
+  padding-inline: 5px;
+  font-size: 14px;
+}
+.mvEasy .mvSearch input {
+  padding-right: 3px;
+  font-size: 14px;
+}
+.mvEasy .mvListenTip {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #d7e1f3;
+}
+.mvListenTip svg,
+.mvListenTip b {
+  color: var(--mv-sun);
+}
+.mvEasy .mvAssets:is([data-shelf='music'], [data-shelf='fx']) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-content: start;
+  grid-auto-rows: max-content;
+}
+.mvEasy .mvAssets:is([data-shelf='music'], [data-shelf='fx']) .mvSound {
+  grid-column: auto;
+  position: relative;
+  display: block;
+  padding: 0;
+  border-radius: 14px;
+  background: #334360;
+  overflow: hidden;
+}
+.mvEasy .mvAssets .mvSound:has([data-m='listen'][aria-pressed='true']) {
+  box-shadow: inset 0 0 0 2px #ffda81;
+}
+.w1 .mvEasy .mvAssets:is([data-shelf='music'], [data-shelf='fx']) .mvSound .mvAsset {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  padding: 8px 3px 43px;
+  background: none;
+  border-radius: 14px;
+  justify-content: flex-start;
+  text-align: center;
+  gap: 4px;
+  position: relative;
+}
+.mvEasy .mvAssets:not([data-shelf='files']) .mvSoundArt {
+  width: min(85%, 76px);
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 13px;
+}
+.mvEasy .mvAssets:not([data-shelf='files']) .mvSound small {
+  display: none;
+}
+.mvEasy .mvAssets:not([data-shelf='files']) .mvSound strong {
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: normal;
+}
+.w1 .mvEasy .mvAssets:not([data-shelf='files']) .mvSound :is([data-m='listen'], .mvAssetGrip) {
+  place-items: center;
+  display: grid;
+  position: absolute;
+  width: calc(50% - 8px);
+  height: 33px;
+  min-height: 33px;
+  min-width: 0;
+  bottom: 6px;
+  top: auto;
+  padding: 0;
+  gap: 0;
+  border: 0;
+  border-radius: 9px;
+  z-index: 1;
+}
+.w1 .mvEasy .mvAssets:not([data-shelf='files']) .mvSound [data-m='listen'] {
+  left: 6px;
+  color: #b6f6e2;
+  background: #1a2c45;
+}
+.w1 .mvEasy .mvAssets:not([data-shelf='files']) .mvSound [data-m='listen'][aria-pressed='true'] {
+  color: #253045;
+  background: var(--mv-sun);
+}
+.w1 .mvEasy .mvAssets:not([data-shelf='files']) .mvSound .mvAssetGrip {
+  right: 5px;
+  background: #95e8d0;
+  touch-action: none;
+}
+.w1 .mvEasy .mvAssets:not([data-shelf='files']) .mvAssetGrip svg {
+  color: #172945;
+  stroke-width: 2.6;
+  width: 20px;
+  height: 20px;
+}
+.mvEasy .mvAssets:not([data-shelf='files']) .mvSound .mvAssetGrip::before {
+  display: none;
+}
+@media (min-width: 991px) and (max-height: 790px) {
+  .mvStudio.mvEasy {
+    --mv-time: clamp(258px, 39dvh, 301px);
+  }
+  .mvEasy .mvTimeline {
+    --mv-bar: 46px;
+    --head-size: 32px;
+    --row-gap: 4px;
+  }
+  .mvEasy .mvBoard {
+    --block-height: max(31px, calc((100cqh - 108px) / 5));
+  }
+  .mvEasy .mvAssets:not([data-shelf='files']) .mvSoundArt {
+    width: min(78%, 60px);
+  }
+}
+@media (max-width: 1170px) {
+  .w1 .mvStudio .mvMode .mvBtn {
+    padding-inline: 8px;
+  }
+  .mvMode .mvBtn svg {
+    display: none;
+  }
+  .mvEditBar h2 {
+    display: none;
+  }
+  .mvStudio:not(.mvEasy) .mvSoundArt {
+    width: 32px;
+    height: 32px;
+  }
+  .mvStudio:not(.mvEasy) .mvClip .mvSoundArt {
+    height: 80%;
+    width: auto;
+  }
+  .mvEasy .mvSearch select {
+    width: 79px;
+  }
+}
+@media (min-width: 991px) and (max-width: 1210px) {
+  .mvEasy .mvPaneHead small {
+    font-size: 11px;
+    margin-left: 0;
+    padding-inline: 4px;
+  }
+  .w1 .mvEasy .mvShelf .mvPaneHead .mvSoft {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  .mvEasy .mvAssets:not([data-shelf='files']) .mvSound strong {
+    font-size: 12px;
+  }
+  .mvStudio:not(.mvEasy) .mvSound .mvAssetGrip {
+    display: none;
+  }
+  .mvStudio:not(.mvEasy) .mvSound strong {
+    font-size: 12px;
+  }
+}
+@media (max-width: 990px) {
+  .mvEasy .mvTimeline {
+    --side: 100px;
+    --cell-size: 104px;
+    --mv-bar: 48px;
+  }
+  .mvStudio.mvEasy {
+    grid-template-rows: minmax(0, min(calc(56.25vw + 48px), 54%, max(210px, 100% - 384px))) 58px minmax(0, 1fr);
+  }
+  .mvEasy .mvAssets:is([data-shelf='music'], [data-shelf='fx']) {
+    grid-template-columns: repeat(auto-fill, minmax(106px, 1fr));
+  }
+  .mvEasy .mvShelf:has([data-shelf='music'], [data-shelf='fx']) .mvPaneHead {
+    gap: 10px;
+  }
+  .mvEasy .mvPaneHead .mvSoft {
+    margin-left: auto;
+  }
+  .mvEasy .mvSearch select {
+    width: 110px;
+    font-size: 15px;
+  }
+  .mvEasy .mvEditActions {
+    flex: initial;
+    gap: 3px;
+  }
+  .mvEasy .mvEditActions [data-m='append'] {
+    padding-inline: 11px;
+  }
+  .mvEasy .mvListenTip {
+    font-size: 13px;
+  }
+  .w1 .mvStudio .mvEditBar .mvBtn {
+    font-size: 13px;
+  }
+  .mvMode {
+    gap: 0;
+  }
+  .mvStudio .mvEditBar {
+    gap: 5px;
+    padding-inline: 7px;
+  }
+  .mvZoom {
+    gap: 1px;
+  }
+  .w1 .mvStudio .mvZoom input {
+    width: 60px;
+  }
+  .w1 .mvStudio .mvZoom .mvBtn {
+    width: 34px;
+  }
+}
+@media (min-width: 571px) and (max-width: 990px) {
+  .mvEasy[data-pane='assets'] .mvShelf:has([data-shelf='music'], [data-shelf='fx']) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 7px 14px;
+  }
+  .mvEasy .mvShelf:has([data-shelf='music'], [data-shelf='fx']) .mvPaneHead {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .mvEasy .mvShelf .mvSearch {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .mvEasy .mvListenTip {
+    display: none;
+  }
+  .mvEasy .mvShelf .mvAssets {
+    grid-column: 1/-1;
+  }
+  .mvEasy .mvShelf .mvAssets:is([data-shelf='music'], [data-shelf='fx']) {
+    grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+  }
+}
+@media (max-width: 730px) {
+  .mvEasy .mvTimeline {
+    --side: 80px;
+  }
+  .mvCornerLabel {
+    font-size: 12px;
+    padding-left: 7px;
+  }
+  .mvCornerLabel svg,
+  .mvStudio .mvZoom input {
+    display: none;
+  }
+  .w1 .mvEasy .mvBlockBand .mvBlockLabel {
+    font-size: 13px;
+    gap: 4px;
+    padding-left: 9px;
+  }
+  .w1 .mvStudio .mvEditBar .mvBtn {
+    padding-inline: 4px;
+  }
+  .w1 .mvStudio .mvEditBar .mvMode .mvBtn {
+    min-width: 41px;
+  }
+  .mvStudio:not(.mvEasy) .mvEditActions .mvBtn:not(.mvSmallOnly) {
+    flex-direction: column;
+  }
+  .w1 .mvStudio:not(.mvEasy) .mvEditBar .mvEditActions .mvBtn:not(.mvSmallOnly) {
+    min-height: 0;
+    min-width: 36px;
+    font-size: 11px;
+    padding: 1px;
+    gap: 1px;
+  }
+  .mvEditActions {
+    gap: 1px;
+  }
+}
+@media (max-width: 570px) {
+  .mvStudio.mvEasy {
+    grid-template-rows: minmax(0, min(calc(56.25vw + 46px), 46%)) 55px minmax(0, 1fr);
+  }
+  .mvEasy .mvTimeline {
+    --side: 62px;
+    --cell-size: 86px;
+    --mv-bar: 48px;
+    --row-gap: 5px;
+  }
+  .mvCornerLabel {
+    padding: 0;
+    justify-content: center;
+    font-size: 11px;
+  }
+  .mvBoard {
+    padding-right: 5px;
+  }
+  .mvBlockBand {
+    gap: 5px;
+  }
+  .w1 .mvEasy .mvBlockBand .mvBlockLabel {
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    font-size: 11px;
+    padding-inline: 0;
+  }
+  .mvBlockLabel svg {
+    height: 16px;
+  }
+  .w1 .mvEasy .mvBlockBand .mvBlockTitle {
+    font-size: 11px;
+    gap: 4px;
+    padding: 0;
+  }
+  .mvBlockTitle b {
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+  }
+  .w1 .mvEasy .mvBoard .mvBlock {
+    font-size: 12px;
+    padding-inline: 4px;
+    gap: 3px;
+  }
+  .mvBlock.mvC-prop canvas {
+    max-width: 44%;
+  }
+  .w1 .mvEasy .mvBoard .mvBlock.mvC-scene {
+    padding-inline: 5px;
+    justify-content: center;
+  }
+  .mvBlock.mvC-scene strong {
+    background: #0b162ac4;
+    padding: 3px;
+  }
+  .mvBlock.mvC-music strong,
+  .mvBlock.mvC-fx strong {
+    display: none;
+  }
+  .mvBlock.mvClip .mvSoundArt {
+    max-width: 85%;
+    height: 100%;
+  }
+  .mvEasy .mvBlock.mvC-prop strong {
+    font-size: 11px;
+  }
+  .w1 .mvStudio .mvEditBar {
+    padding-inline: 4px;
+    gap: 3px;
+  }
+  .w1 .mvStudio .mvEditBar .mvMode .mvBtn {
+    min-width: 38px;
+    min-height: 35px;
+    padding: 3px;
+    font-size: 12px;
+  }
+  .w1 .mvStudio .mvEditBar .mvEditActions {
+    justify-content: space-around;
+    flex: 1;
+  }
+  .w1 .mvStudio .mvEditBar .mvEditActions .mvBtn {
+    min-width: 36px;
+  }
+  .w1 .mvEasy .mvEditBar .mvEditActions .mvBtn {
+    font-size: 11px;
+    padding: 2px 4px;
+    gap: 1px;
+    flex-direction: column;
+    min-height: 40px;
+  }
+  .w1 .mvStudio .mvEditBar .mvZoom .mvBtn {
+    width: 29px;
+    padding: 0;
+  }
+  .mvEasy .mvAssets:is([data-shelf='music'], [data-shelf='fx']) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .mvEasy .mvAssets:not([data-shelf='files']) .mvSoundArt {
+    width: min(85%, 64px);
+  }
+  .mvEasy .mvSearch input {
+    font-size: 16px;
+  }
+  .mvEasy .mvAssets:not([data-shelf='files']) .mvSound strong {
+    font-size: 12px;
+  }
+  .w1 .mvStudio .mvMode {
+    padding: 2px;
+  }
+}
+@media (max-width: 425px) {
+  .mvStudio:not(.mvEasy) .mvZoom [data-m='fit'] {
+    display: none;
+  }
+  .mvStudio:not(.mvEasy) .mvEditActions [data-m='edit'] span {
+    display: none;
+  }
+  .w1 .mvStudio:not(.mvEasy) .mvEditBar .mvEditActions .mvBtn {
+    min-width: 31px;
+  }
+}
+@media (max-width: 364px) {
+  .mvStudio:not(.mvEasy) .mvZoom {
+    display: none;
+  }
+  .mvEasy .mvTimeline {
+    --side: 54px;
+    --cell-size: 77px;
+  }
+  .w1 .mvEasy .mvEditBar .mvEditActions .mvBtn {
+    padding-inline: 2px;
+    min-width: 31px;
+  }
+  .w1 .mvEasy .mvEditBar .mvEditActions [data-m='duplicate'] {
+    display: none;
+  }
+  .mvEasy .mvAssets:is([data-shelf='music'], [data-shelf='fx']) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) and (max-width: 990px) {
+  .mvStudio.mvEasy {
+    grid-template-rows: 49px minmax(0, 1fr);
+  }
+  .mvEasy .mvTimeline {
+    --side: 64px;
+    --cell-size: 90px;
+    --head-size: 31px;
+    --mv-bar: 44px;
+    --row-gap: 4px;
+  }
+  .mvEasy .mvBoard {
+    --block-height: clamp(28px, calc((100cqh - 105px) / 5), 58px);
+  }
+  .mvEasy .mvCornerLabel {
+    font-size: 11px;
+    padding-inline: 4px;
+  }
+  .mvEasy .mvBlockLabel svg,
+  .mvEasy .mvCornerLabel svg {
+    display: none;
+  }
+  .w1 .mvEasy .mvEditActions .mvBtn {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  .w1 .mvStudio .mvEditBar .mvMode .mvBtn {
+    min-width: 32px;
+    padding-inline: 2px;
+    font-size: 12px;
+  }
+  .mvEasy .mvShelf .mvSearch select {
+    width: 85px;
+  }
+  .mvEasy .mvShelf .mvSearch {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .mvEasy .mvShelf .mvPaneHead small {
+    display: none;
+  }
+  .w1 .mvEasy .mvShelf .mvPaneHead .mvSoft span {
+    display: none;
+  }
+  .w1 .mvEasy .mvShelf .mvPaneHead {
+    gap: 3px;
+  }
+  .w1 .mvEasy .mvShelf .mvPaneHead h2 {
+    font-size: 14px;
+  }
+  .mvEasy .mvShelf .mvSearch input {
+    padding-left: 8px;
+  }
+  .mvEasy .mvShelf .mvSearch svg {
+    display: none;
+  }
+}
+@media (min-width: 750px) and (max-width: 990px) and (min-height: 541px) {
+  .mvEasy[data-pane='assets'] .mvShelf:has([data-shelf='music'], [data-shelf='fx']) {
+    grid-template-columns: auto auto minmax(246px, 1fr) auto auto;
+    align-items: center;
+  }
+  .mvEasy .mvShelf:has([data-shelf='music'], [data-shelf='fx']) .mvPaneHead {
+    display: contents;
+  }
+  .mvEasy .mvShelf .mvPaneHead h2 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .mvEasy .mvShelf .mvPaneHead .mvSoft {
+    grid-column: 4;
+    grid-row: 1;
+  }
+  .mvEasy .mvShelf .mvPaneHead .mvSmallOnly {
+    grid-column: 5;
+    grid-row: 1;
+  }
+  .mvEasy .mvShelf .mvSearch {
+    grid-column: 3;
+  }
+  .mvEasy .mvListenTip {
+    display: flex;
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .mvEasy .mvShelf .mvAssets {
+    align-self: stretch;
+  }
+}
+@media (min-width: 571px) and (max-width: 990px) and (min-height: 541px) and (max-height: 705px) {
+  .mvStudio.mvEasy {
+    grid-template-rows: minmax(0, min(calc(56.25vw + 48px), 54%, max(160px, 100% - 324px))) 58px minmax(0, 1fr);
+  }
+  .mvEasy .mvTimeline {
+    --row-gap: 3px;
+    --head-size: 30px;
+    --mv-bar: 44px;
+  }
+  .mvEasy .mvBoard {
+    --block-height: clamp(27px, calc((100cqh - 100px) / 5), 43px);
+  }
+}
+@media (max-width: 570px) and (max-height: 705px) and (orientation: portrait) {
+  .mvStudio.mvEasy {
+    grid-template-rows: minmax(0, min(calc(56.25vw + 46px), max(150px, 100% - 324px))) 49px minmax(0, 1fr);
+  }
+  .mvEasy .mvTimeline {
+    --row-gap: 3px;
+    --head-size: 30px;
+  }
+  .mvEasy .mvBoard {
+    --block-height: clamp(29px, calc((100cqh - 104px) / 5), 43px);
+  }
+  .mvEasy .mvListenTip {
+    display: none;
+  }
+}
+@media (max-width: 680px) and (orientation: landscape) and (max-height: 540px) {
+  .mvEasy .mvTimeline {
+    --side: 54px;
+    --cell-size: 76px;
+  }
+  .mvEasy .mvCornerLabel {
+    padding-inline: 1px;
+  }
+  .mvEasy .mvBlock.mvC-music strong,
+  .mvEasy .mvBlock.mvC-fx strong {
+    display: none;
+  }
+  .w1 .mvEasy .mvBoard .mvBlock {
+    font-size: 11px;
+    padding-inline: 3px;
+    gap: 3px;
+  }
+  .w1 .mvEasy .mvBlockBand .mvBlockTitle {
+    font-size: 11px;
+    gap: 3px;
+    padding: 0;
+  }
+  .mvEasy .mvBlockTitle b {
+    width: 17px;
+    height: 17px;
+    line-height: 17px;
+  }
+}
+@media (max-height: 360px) and (orientation: landscape) and (max-width: 990px) {
+  .mvEasy .mvTimeline {
+    --head-size: 26px;
+    --mv-bar: 39px;
+    --row-gap: 2px;
+  }
+  .mvEasy .mvBoard {
+    --block-height: clamp(26px, calc((100cqh - 85px) / 5), 38px);
+  }
+  .w1 .mvEasy .mvEditBar .mvEditActions .mvBtn {
+    min-height: 33px;
+  }
+  .mvEasy .mvEditBar [data-m='edit'] span {
+    display: none;
+  }
+}
+@media (max-width: 570px) and (max-height: 705px) {
+  .mvEasy .mvShelf:has([data-shelf='music'], [data-shelf='fx']) {
+    gap: 5px;
+    padding: 6px 8px;
+  }
+  .mvEasy .mvListenTip {
+    display: none;
+  }
+  .mvEasy .mvAssets:is([data-shelf='music'], [data-shelf='fx']) {
+    grid-template-columns: 1fr;
+  }
+  .w1 .mvEasy .mvAssets:is([data-shelf='music'], [data-shelf='fx']) .mvSound .mvAsset {
+    flex-direction: row;
+    gap: 10px;
+    padding: 5px 104px 5px 6px;
+    text-align: left;
+  }
+  .mvEasy .mvAssets:not([data-shelf='files']) .mvSoundArt {
+    width: 50px;
+    flex-shrink: 0;
+  }
+  .w1 .mvEasy .mvAssets:not([data-shelf='files']) .mvSound :is([data-m='listen'], .mvAssetGrip) {
+    height: 43px;
+    width: 43px;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+  .w1 .mvEasy .mvAssets:not([data-shelf='files']) .mvSound [data-m='listen'] {
+    left: auto;
+    right: 54px;
+  }
+}

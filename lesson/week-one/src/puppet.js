@@ -1,9 +1,12 @@
+// icons: VolumeX
 import { $, $$, on, btn, icon, tell, pngFile } from './dom.js'
 import { getActor } from '../../first-five/src/stage.js'
 import { stageFrame } from './playhouse.js'
 import { director, compareTakes } from './camera-room.js'
 import { demoGlass, editPass, lensName } from './dolly.js'
 import { playroom } from './small-stage.js'
+import { mountMovie } from './movie/app.js'
+import { addScreenTest } from './puppet-experiment.js'
 export function extend(lab) {
   const api = lab.booth(),
     refs = new Map()
@@ -110,10 +113,14 @@ export function extend(lab) {
     },
     edit: (...args) => trace && editPass(...args),
   })
+  const movie = mountMovie(api)
+  addScreenTest(api)
   function launch() {
     if (!api.here().ready) return
     const code = location.hash.slice(1).toUpperCase()
-    if (/^P0[1-3]$/.test(code)) api.choose(+code[2] - 1)
+    const original = /^P0[1-3]$/.test(code)
+    movie.show(!original)
+    if (original) api.choose(+code[2] - 1)
   }
   window.addEventListener('hashchange', launch)
   if (!api.here().ready) {
@@ -125,5 +132,11 @@ export function extend(lab) {
     })
     o.observe($('#app'), { attributes: true, attributeFilter: ['inert'] })
   } else launch()
-  return { getCode: () => (api.here().index < 3 ? 'P0' + (api.here().index + 1) : ''), leave: () => api.stop() }
+  return {
+    getCode: () => (api.here().index < 3 ? 'P0' + (api.here().index + 1) : ''),
+    leave: () => {
+      movie.stop()
+      api.stop()
+    },
+  }
 }

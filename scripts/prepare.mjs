@@ -4,6 +4,7 @@ import { build, transform } from 'esbuild'
 import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, readdirSync, rmSync } from 'node:fs'
 import { resolve, relative, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { art } from './art.mjs'
 import nextEnv from '@next/env'
 const { loadEnvConfig } = nextEnv
 
@@ -24,6 +25,20 @@ if (!views.length || views[0].key!=='main') throw Error('A main activity is requ
 const known = new Set()
 const output = 'public/work'
 mkdirSync(output, {recursive:true})
+// Only ship tracks paired with library metadata. Do not embed the whole bank in the editor.
+const movie = 'lesson/week-one/art/movie'
+const sounds = output + '/sounds'
+mkdirSync(sounds, {recursive:true})
+const recordings = new Set()
+for (const track of JSON.parse(read(movie + '/library.json'))) {
+  if (!/^[FM]\d\d[ab]$/.test(track.id) || recordings.has(track.id)) throw Error('Bad recording ID')
+  recordings.add(track.id)
+  const file = '/' + track.id + '.mp3'
+  cpSync(movie + file, sounds + file)
+}
+for (const file of readdirSync(sounds)) {
+  if (/^[FM]\d\d[ab]\.mp3$/.test(file) && !recordings.has(file.slice(0,-4))) rmSync(sounds + '/' + file)
+}
 const options = {target:['safari16.4','chrome112','firefox116'], minify:true, charset:'utf8',legalComments:'inline'}
 // Set the identity-safe path at build time just as Next sets it in its browser bundle.
 for (const view of views) {
@@ -35,6 +50,7 @@ for (const view of views) {
   const definitions = {...settings, 'process.env.NEXT_PUBLIC_BASE_PATH':base, 'process.env.NEXT_PUBLIC_365_SLUG':product.slug}
   const result = await build({
     ...options, platform:'browser',format:'iife',bundle:true,write:false,
+    plugins:[art(base)],
     entryPoints:[localFile(entry)],
     loader:{'.deflate':'base64','.webp':'dataurl','.jpg':'dataurl','.png':'dataurl','.mp3':'base64'},
     define:Object.fromEntries(Object.entries(definitions).map(([name,value])=>[name,JSON.stringify(value)])),
