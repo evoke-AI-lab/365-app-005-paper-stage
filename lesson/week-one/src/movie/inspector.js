@@ -1,6 +1,7 @@
 import { $, $$, icon, tell, panel, btn, esc } from '../dom.js'
 import { button, events, activeAttr, kindIcon, clockName } from './ui.js'
 import { swatches } from './drawing.js'
+import { showLimit } from '../../../first-five/src/puppet-fields.js'
 import { thumb, cards } from './renderer.js'
 import { waveform } from './media.js'
 import { soundPicture } from './sound-art.js'
@@ -15,6 +16,7 @@ import {
   atTime,
   isScene,
   isAudio,
+  item,
   sec,
   moveRow,
   lane,
@@ -81,7 +83,7 @@ const rowText = (c) =>
             : isAudio(c)
               ? '聲音'
               : '貼紙'
-export function inspector(s, host) {
+export function inspector(s, host, updateDirty) {
   let before = null,
     showMore = false,
     lastId
@@ -104,7 +106,7 @@ export function inspector(s, host) {
     }
     if (c.kind === 'text') {
       contents +=
-        '<label class="mvMessage"><span>文字內容</span><textarea maxlength="110" rows="2" aria-label="文字內容">' +
+        '<label class="mvMessage"><span class="pFieldName">文字內容</span><textarea maxlength="110" rows="2" aria-label="文字內容">' +
         esc(c.text) +
         '</textarea></label>' +
         '<div class="mvTextFormats">' +
@@ -244,8 +246,9 @@ export function inspector(s, host) {
       button('closePane', '完成', 'Check', s.p.easy ? 'mvSoft mvSmallOnly' : 'mvIcon mvSmallOnly') +
       '</div>' +
       contents
-    const portrait = $('.mvPortrait canvas', host)
-    if (portrait) thumb(portrait, c, s.media)
+    const text = $('.mvMessage textarea', host)
+    if (text) showLimit(text, 'movieLineLimit')
+    repaint()
     const audio = $('.mvMeter', host)
     if (audio && s.media.metadata(c.art)?.peaks)
       waveform(audio, s.media.metadata(c.art).peaks, c.cut / c.source, c.len / c.source)
@@ -255,6 +258,12 @@ export function inspector(s, host) {
     if (before || s.locked) return
     s.stop()
     before = s.snapshot()
+  }
+  // Protect the live preview without making every keystroke an undo step.
+  function hasPendingText() {
+    if (!before) return false
+    const c = s.selected()
+    return c?.kind === 'text' && c.text !== item(before.p, c.id)?.text
   }
   function finishEdit() {
     if (!before) return
@@ -271,6 +280,7 @@ export function inspector(s, host) {
     startEdit()
     if (input.matches('textarea')) {
       c.text = input.value
+      updateDirty()
       $('.mvSelected h2', host).textContent = c.text || '文字'
     }
     if (input.dataset.field) {
@@ -384,7 +394,11 @@ export function inspector(s, host) {
     },
     tell,
   )
-  return { render, finishEdit }
+  function repaint() {
+    const portrait = $('.mvPortrait canvas', host), c = s.selected()
+    if (portrait && c) thumb(portrait, c, s.media)
+  }
+  return { render, repaint, finishEdit, hasPendingText }
 }
 export function compactRows(p) {
   const keep = defaultRows().map((r) => r.id)
@@ -464,12 +478,12 @@ export function timing(s) {
       len = n('len'),
       cut = n('cut')
     const alert = $('[role=alert]', d)
+    if (t < 0) return (alert.textContent = '開始時間不能早於 0 秒。')
+    if (cut < 0) return (alert.textContent = '原檔的開始時間不能早於 0 秒。')
     if (
       $$('input', d).some((x) => !x.value || !Number.isFinite(+x.value)) ||
       len < MIN ||
-      t < 0 ||
-      t + len > LIMIT ||
-      cut < 0
+      t + len > LIMIT
     )
       return (alert.textContent = '最短 0.1 秒，整段影片最長 180 秒。')
     if (hasTime(c) && cut + len > c.source + 0.001)

@@ -21,6 +21,7 @@ export const item = (p, id) => p.clips.find((c) => c.id === id)
 export const inRow = (p, id) => p.clips.filter((c) => c.row === id).sort((a, b) => a.start - b.start)
 export const scenes = (p) => inRow(p, 'scene')
 export const sceneEnd = (p) => Math.max(0, ...scenes(p).map(end))
+export const visualEnd = (p) => Math.max(0, ...p.clips.filter((c) => !isAudio(c) && !lane(p, c.row)?.off).map(end))
 export const active = (p, t) =>
   p.rows
     .filter((r) => !r.off)
@@ -134,12 +135,20 @@ export function audioClip(a, t, duration = a.duration) {
 const overlaps = (a, b) => a.start < end(b) && end(a) > b.start
 const room = (p, id, c) => !p.clips.some((b) => b.id !== c.id && b.row === id && overlaps(b, c))
 export function addRow(p, kind, before, name) {
-  if (p.rows.length >= MAX_LAYERS) throw Error('圖層已滿。請刪去空白圖層。')
+  if (p.rows.length >= MAX_LAYERS) {
+    const spare = p.rows.some((row) => !defaultRows().some((fixed) => fixed.id === row.id) && !p.clips.some((clip) => clip.row === row.id))
+    throw Error(spare
+      ? '最多 24 層。請移到沒有重疊的位置，或先刪除空白圖層。'
+      : '24 層都在使用。請把播放線移到沒有重疊的位置，或先移走片段。')
+  }
+  const prefix = name || (kind === 'layer' ? '圖層' : '聲音')
+  let number = name ? 1 : 1 + p.rows.filter((r) => r.kind === kind).length
+  let label = name || prefix + ' ' + number
+  while (p.rows.some((r) => r.name === label)) label = prefix + ' ' + ++number
   const row = {
     id: uid(),
     kind,
-    name:
-      name || (kind === 'layer' ? '圖層' : '聲音') + ' ' + (1 + p.rows.filter((r) => r.kind === kind).length),
+    name: label,
   }
   const slot = p.rows.findIndex((r) => r.id === before)
   p.rows.splice(slot >= 0 ? slot : kind === 'layer' ? 0 : p.rows.length, 0, row)
@@ -217,6 +226,8 @@ export function removeClip(p, c) {
 }
 export function split(p, c, t) {
   t = sec(t)
+  if (c && c.len < 2 * MIN)
+    throw Error('片段太短，至少要有 0.2 秒才能分成兩段。每段最短 0.1 秒。')
   if (!c || t - c.start < MIN - 0.0001 || end(c) - t < MIN - 0.0001)
     throw Error('把播放線移到片段中間，再按「分割」。')
   if (p.clips.length >= MAX_CLIPS) throw Error('片段已滿。請先移除一段。')

@@ -1,5 +1,6 @@
 import { $, tell, panel, esc, dl, pngFile, icon, confirmBox } from '../dom.js'
 import { button, events, relabel } from './ui.js'
+import { showLimit } from '../../../first-five/src/puppet-fields.js'
 import {
   item,
   empty,
@@ -125,7 +126,8 @@ function chooseExample(s) {
   for (const { key, film, at } of options) {
     const el = $('[data-example="' + key + '"]', modal)
     s.stage.render($('canvas', el), film, at)
-    el.onclick = () => {
+    el.onclick = async () => {
+      if (!(await s.canReplace('試玩範例'))) return
       modal.close()
       s.reset(film)
       s.shelf.tab('props')
@@ -137,7 +139,7 @@ function fileDialog(s, actions) {
   s.stop()
   const d = panel(
     '我的電影',
-    '<label class="mvName">影片名稱<input maxlength="60" value="' +
+    '<label class="mvName"><span class="pFieldName">影片名稱</span><input aria-label="影片名稱" maxlength="60" value="' +
       esc(s.p.name) +
       '" placeholder="我的小電影"></label>' +
       '<div class="mvList">' +
@@ -156,6 +158,14 @@ function fileDialog(s, actions) {
     'mvDialog',
   )
   const input = $('input', d)
+  showLimit(input, 'movieNameLimit')
+  if (!s.ready) {
+    input.disabled = true
+    for (const button of d.querySelectorAll('[data-m]:not([data-m=open])')) button.disabled = true
+  }
+  if (!length(s.p)) {
+    for (const button of d.querySelectorAll('[data-m=still],[data-m=export]')) button.disabled = true
+  }
   input.onchange = () => s.rename(input.value)
   input.onkeydown = (e) => {
     if (e.key === 'Enter' && !e.isComposing) {
@@ -179,7 +189,6 @@ function fileDialog(s, actions) {
   )
 }
 import {downloadReceipt} from '../../../first-five/src/download-receipt.js'
-import {confirmBox as confirmImport} from '../dom.js'
 export function mountMovie(api) {
   const movieReceipt=downloadReceipt('movie')
   let lastRevision='0/0'
@@ -215,7 +224,7 @@ export function mountMovie(api) {
   const undo = [],
     redo = []
   let dirty = false,
-    started = false,
+    preparing,
     rev = 0,
     version = 0,
     saved = 0
@@ -226,7 +235,7 @@ export function mountMovie(api) {
   s.paint = s.stage.paint
   s.seek = s.stage.seek
   s.timeline = timeline(s, $('.mvTimeline', host))
-  s.inspector = inspector(s, $('.mvInspector', host))
+  s.inspector = inspector(s, $('.mvInspector', host), updateDirty)
   s.shelf = shelf(s, $('.mvShelf', host))
   s.layerMenu = (id) => layerMenu(s, id)
   $('.mvEditActions', host).insertAdjacentHTML(
@@ -234,6 +243,7 @@ export function mountMovie(api) {
     button('edit', '編輯', 'SlidersHorizontal', 'mvSmallOnly'),
   )
   const title = $('.mvTitle input', bar)
+  const titleLimit = showLimit(title, 'movieTitleLimit')
   s.openPane = (which) => {
     host.dataset.pane = which
     if (which !== 'assets') {
@@ -242,12 +252,19 @@ export function mountMovie(api) {
     }
   }
   const update = () => {
-    for (const [name, enabled] of Object.entries({ undo: undo.length, redo: redo.length, export: length(s.p) }))
-      $('[data-m=' + name + ']', bar).disabled = !enabled
+    for (const [name, enabled] of Object.entries({
+      undo: undo.length, redo: redo.length, export: length(s.p), save: true, bringStory: true,
+    })) $('[data-m=' + name + ']', bar).disabled = !s.ready || s.locked || !enabled
     title.value = s.p.name
-    dirty = version !== saved
-    if(lastRevision!==version+'/'+saved){
-      lastRevision=version+'/'+saved
+    titleLimit()
+    updateDirty()
+  }
+  function updateDirty() {
+    const pending = s.inspector.hasPendingText()
+    dirty = version !== saved || pending
+    const revision = version + '/' + saved + (pending ? '/draft' : '')
+    if (lastRevision !== revision) {
+      lastRevision = revision
       movieReceipt.change(dirty)
     }
     bar.classList.toggle('mvDirty', dirty)
@@ -271,6 +288,13 @@ export function mountMovie(api) {
   s.lock = (v) => {
     s.locked = host.inert = bar.inert = v
     host.setAttribute('aria-busy', v)
+    update()
+  }
+  s.canReplace = async (label, detail = '') => {
+    s.stop()
+    s.inspector.finishEdit()
+    const message = detail + (dirty ? '目前的電影還未儲存。繼續會取代這部電影。想先儲存，請按「取消」。' : '')
+    return !message || confirmBox(label + '？', message, label)
   }
   s.snapshot = () => ({ p: structuredClone(s.p), id: s.id, time: s.time, version })
   s.remember = (before) => {
@@ -361,6 +385,7 @@ export function mountMovie(api) {
     s.big = !s.big
     s.openPane('')
     host.classList.toggle('mvCinema', s.big)
+    for (const child of host.children) if (!child.classList.contains('mvViewer')) child.inert = s.big
     relabel($('[data-m=big]', host), s.big ? '返回剪接室' : '放大預覽', s.big ? 'Shrink' : 'Expand')
     s.paint()
   }
@@ -500,17 +525,13 @@ export function mountMovie(api) {
       s.stop()
       guide(s.p.easy)
     },
-    new: () => {
+    new: async () => {
+      if (!(await s.canReplace('建立空白影片'))) return
       s.reset(s.p.easy ? asBlocks(empty()) : empty())
       s.shelf.tab('sets')
     },
     demo: () => chooseExample(s),
-    bringStory: async () => {
-      if(s.locked||!s.ready)return tell('正在準備素材，請稍候。')
-      s.stop()
-      if(dirty&&!await confirmImport('帶入紙偶故事？','目前的剪接會被取代，可以按「復原」返回。','帶入故事'))return
-      return actions.story()
-    },
+    bringStory: insert.story,
     toLegacy: () => {
       s.stop()
       location.hash = 'P0' + Math.min(3, api.here().index + 1)
@@ -531,6 +552,7 @@ export function mountMovie(api) {
       }else tell('請在「下載項目」核對電影作品檔。')
     },
     still: async () => {
+      if (!length(s.p)) return tell('請先加入場景或角色。')
       s.stop()
       const c = document.createElement('canvas')
       c.width = 1280
@@ -619,21 +641,35 @@ export function mountMovie(api) {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && s.active && !s.locked) s.stop()
   })
-  const load = async () => {
-    if (started) return
-    started = true
+  s.prepare = () => {
+    if (s.ready) return Promise.resolve(true)
+    if (preparing) return preparing
+    preparing = load().finally(() => { preparing = null })
+    return preparing
+  }
+  async function load() {
+    $('.mvRetry', host)?.remove()
     s.lock(true)
     try {
-      await Promise.all([readyArt(), readySounds()])
+      const retry = (run) => run().catch(() => run())
+      const [stageReady] = await Promise.all([api.prepareStage(), retry(readyArt), retry(readySounds)])
+      if (!stageReady) throw Error()
       s.ready = true
       s.shelf.drawShelf()
-      s.lock(false)
       s.refresh()
-    } catch (e) {
-      started = false
+      return true
+    } catch {
+      s.ready = false
+      const note = document.createElement('div')
+      note.className = 'mvRetry'
+      note.setAttribute('role', 'alert')
+      note.innerHTML = '<p>未能載入素材，請再試一次。</p>' + button('retryArt', '重新載入素材', 'RotateCcw', 'mvAccent')
+      $('button', note).onclick = s.prepare
+      host.append(note)
+      return false
+    } finally {
       s.lock(false)
-      console.error(e)
-      tell('未能載入素材。請重新開啟檔案。')
+      if (s.ready && s.active) s.paint()
     }
   }
   function show(value) {
@@ -647,7 +683,17 @@ export function mountMovie(api) {
     }
     api.stop()
     if (s.ready) s.refresh()
-    else load()
+    else s.prepare()
   }
-  return { show, stop: s.stop }
+  function resume() {
+    if (!s.active || !s.ready || s.locked || s.playing) return
+    s.paint()
+    s.timeline.repaint()
+    s.shelf.repaint()
+    s.inspector.repaint()
+  }
+  $('.mvCanvas', host).addEventListener('contextrestored', resume)
+  return { show, stop: s.stop, resume, history: redo => {
+    if (s.active && s.ready && !s.locked) (redo ? actions.redo : actions.undo)()
+  } }
 }

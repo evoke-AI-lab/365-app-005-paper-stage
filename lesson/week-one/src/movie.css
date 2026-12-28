@@ -264,6 +264,16 @@
   box-shadow: none;
   border: 0;
 }
+.mvStudio .mvRetry {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  z-index: 10;
+  background: #101626;
+}
 .mvStudio[aria-busy='true']::after {
   content: '正在準備…';
   position: absolute;
@@ -700,6 +710,9 @@
 }
 .mvSelection {
   position: absolute;
+  /* Leave a move target between the rotation and size controls, even at 13%. */
+  min-width: 72px;
+  min-height: 76px;
   outline: 2px dashed #fff;
   box-shadow:
     0 0 0 1px #121019aa,
@@ -809,6 +822,7 @@
 }
 .mvCinema .mvViewer,
 .wfocus .mvStudio .mvViewer {
+  grid-area: auto;
   position: absolute;
   inset: 0;
   z-index: 15;
@@ -1504,9 +1518,13 @@
 }
 .w1 .mvSketch.wpanel {
   width: min(790px, 98vw);
+  height: min(850px, calc(100dvh - 24px));
+  max-height: calc(100dvh - 12px);
 }
 .w1 .mvSketch .wbody {
-  gap: 12px;
+  flex: 1;
+  grid-template-rows: auto minmax(96px, 1fr) auto auto;
+  gap: clamp(5px, 1.4dvh, 12px);
 }
 .mvPens,
 .mvPenOptions,
@@ -1529,16 +1547,19 @@
 }
 .mvPaper {
   position: relative;
-  max-height: 50dvh;
+  container-type: size;
+  min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   place-content: center;
   background: #d7dde5;
   border-radius: 12px;
   overflow: hidden;
 }
 .mvPaper canvas {
-  width: min(100%, 68.571dvh);
+  width: min(100%, 137.14cqh);
+  height: auto;
   margin: auto;
   touch-action: none;
   cursor: crosshair;
@@ -1567,6 +1588,48 @@
 .mvPenOptions input[type='checkbox'] {
   height: 20px;
   width: 20px;
+}
+/* In a short window the paper gets the entire centre column. Size the
+   canvas against that space so that its edges and the pen point coincide. */
+@media (max-height: 680px) {
+  .w1 dialog.mvSketch.wpanel {
+    height: calc(100dvh - 12px);
+    border-radius: 14px;
+  }
+  .w1 .mvSketch :is(.whead, .wfoot) {
+    padding: 4px 10px;
+  }
+}
+@media (max-height: 680px) and (min-width: 520px) {
+  .w1 .mvSketch.wpanel .wbody {
+    padding: 6px 10px;
+    grid-template-columns: 94px minmax(0, 1fr) 94px;
+    grid-template-rows: minmax(138px, 1fr) auto;
+    gap: 6px;
+  }
+  .w1 .mvSketch :is(.mvPens, .mvInks) {
+    align-self: center;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    place-items: center;
+    gap: 5px;
+  }
+  .w1 .mvSketch .mvPens button {
+    min-height: 0;
+    width: 42px;
+    height: clamp(29px, 10dvh, 44px);
+  }
+  .w1 .mvSketch.wpanel .mvInks button[data-hue] {
+    max-width: none;
+    min-height: 0;
+    height: auto;
+    width: clamp(23px, 7.6dvh, 36px);
+  }
+  .w1 .mvSketch .mvPenOptions {
+    grid-column: 1 / -1;
+    justify-content: center;
+    gap: 20px;
+  }
 }
 .mvOutput {
   border-radius: 14px;
@@ -1600,6 +1663,10 @@
   .w1 .mvStudio :is(.mvAsset, .mvSound, .mvColor, .mvGrip):hover {
     border-color: #f6d692;
     box-shadow: inset 0 0 0 1px #f6d692;
+  }
+  .w1.puppet .mvStudio button.mvAsset:not(:disabled):is(:hover, :focus-visible) {
+    color: #fff;
+    background: #364967;
   }
   .w1 .mvStudio .mvClip:hover {
     filter: brightness(1.06);

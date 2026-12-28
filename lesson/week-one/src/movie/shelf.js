@@ -87,7 +87,7 @@ export function shelf(s, host) {
     const attr =
       'type="button" class="mvAsset" data-asset="' +
       i +
-      '" aria-label="加入' +
+      '" aria-description="加入' +
       label +
       '" title="加入' +
       label +
@@ -154,7 +154,7 @@ export function shelf(s, host) {
     if (!choices.length && fileMode)
       box.innerHTML =
         '<div class="mvDropzone">' + icon('ImagePlus', 30) + '<p>把相片、影片或聲音拖到這裏。</p></div>'
-    for (const el of $$('[data-asset] canvas', box)) thumb(el, choices[el.parentElement.dataset.asset], s.media)
+    repaint()
     if (section === 'sets') {
       const swatches = colors.map((v) => {
         const i = choices.push({ kind: 'color', color: v, name: '純色背景' }) - 1
@@ -346,7 +346,14 @@ export function shelf(s, host) {
       b,
     )
   })
+  function repaint() {
+    for (const el of $$('[data-asset] canvas', host)) {
+      const asset = choices[el.parentElement.dataset.asset]
+      if (asset) thumb(el, asset, s.media)
+    }
+  }
   return {
+    repaint,
     tab,
     drawShelf,
     refreshFiles: () => {

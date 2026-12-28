@@ -197,7 +197,7 @@ export async function exportMovie(p, media, render, finished) {
     )
     canvas.replaceWith(v)
     $('progress', d).value = 1
-    status.textContent = '完成！' + ext.toUpperCase() + ' · 1280 × 720 · ' + (blob.size / 1e6).toFixed(1) + ' MB'
+    status.textContent = '影片已製作完成。' + ext.toUpperCase() + ' · 1280 × 720 · ' + (blob.size / 1e6).toFixed(1) + ' MB。請在下載項目核對檔案。'
     $('.wfoot', d).innerHTML = btn('closeMovie', '返回剪接室') + btn('saveMovie', '再下載', 'Download', 'fill')
     $('[data-w=closeMovie]', d).onclick = () => d.close()
     $('[data-w=saveMovie]', d).onclick = () => dl(name, blob)

@@ -154,7 +154,8 @@ export function director(api) {
       const b = $('[data-w=riskFrame]', d),
         text = $('.camTest span', d)
       b.hidden = !risk
-      b.textContent = risk ? '查看 ' + stamp(risk.t) + ' · ' + (risk.out ? '主角越過舞台邊' : '主角部分出框') : ''
+      b.textContent = risk ? '查看 ' + stamp(risk.t) + ' · ' +
+        (risk.absent ? '主角完全出框' : risk.out ? '主角越過舞台邊' : '主角部分出框') : ''
       text.hidden = !!risk
       if (!risk) text.textContent = '抽查未見出框'
     })

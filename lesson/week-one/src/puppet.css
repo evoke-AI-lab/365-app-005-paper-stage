@@ -198,8 +198,22 @@
 .w1.puppet .puppetdesk .clip div {
   color: inherit;
 }
+.w1.puppet #stageRetry {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 10;
+  background: #101626;
+}
 .w1.puppet .puppetdesk .clip div span:first-child {
+  flex: none;
+  width: max-content;
   color: #c7d3de;
+}
+.w1.puppet .puppetdesk .clip div span + span {
+  flex: 1;
+  min-width: 0;
 }
 .w1.puppet .puppetdesk .clip[aria-pressed='true'] div span:first-child {
   color: #ffdc9b;
@@ -1161,9 +1175,34 @@
 }
 .pCaption {
   text-align: left;
+  --stage-sub: #45536a;
   font-size: 15px;
   color: #45536a;
   font-weight: 590;
+}
+.w1.puppet label .pFieldName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 6px;
+}
+.w1.puppet label .pLimit {
+  color: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.w1.puppet label .pLimit.pFull {
+  font-weight: 750;
+}
+.w1.puppet .pCaption .pFieldName,
+.w1.puppet .pCaption .pLimit {
+  color: #45536a;
+}
+.w1.puppet .mvTitle:not(:focus-within) .pLimit {
+  display: none;
 }
 .pCaption input {
   font-size: 18px;

@@ -1,6 +1,7 @@
 import { panel, btn, icon, $, $$, tell } from '../dom.js'
 import { pad, mapPoint } from '../local-studio.js'
 import { clamp } from './model.js'
+import { protectDrawing } from '../../../first-five/src/puppet-draft.js'
 
 export const colors = [
   '#fff9eb',
@@ -174,6 +175,8 @@ export function sketch(start, done) {
   )
   const canvas = $('canvas', d),
     g = canvas.getContext('2d')
+  const initial = steps.slice()
+  protectDrawing(d, () => now || steps.length !== initial.length || steps.some((step, i) => step !== initial[i]))
   const history = pad(canvas.width, canvas.height),
     h = history.getContext('2d')
   function draw() {
@@ -211,8 +214,7 @@ export function sketch(start, done) {
     }
     if (w === 'skAdd') {
       if (!drawingImage(steps)) return tell('先在畫紙上畫一筆。')
-      d.close()
-      done(steps)
+      if (done(steps) !== false) d.close()
     }
     if (w) update()
   })

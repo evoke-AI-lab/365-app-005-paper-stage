@@ -162,7 +162,9 @@ export function timeline(s, host) {
       (c.start * scale + 1.5) +
       'px;width:' +
       w +
-      'px" aria-label="' +
+      'px" ' +
+      (w < 53 ? 'aria-label' : 'aria-description') +
+      '="' +
       esc(title) +
       '" title="' +
       esc(title) +
@@ -265,7 +267,7 @@ export function timeline(s, host) {
         )
       })
       .join('')
-    for (const b of $$('[data-clip]', rows)) clipArt(b, item(p, b.dataset.clip))
+    repaint()
     view.scrollLeft = x
     view.scrollTop = y
     $('.mvZoom [data-m=out]', host).disabled = zoom <= 1
@@ -477,5 +479,12 @@ export function timeline(s, host) {
     },
     tell,
   )
-  return { render, clock, reveal, point, clearDrop, setZoom }
+  function repaint() {
+    if (s.p.easy) return blocks.repaint()
+    for (const b of $$('[data-clip]', rows)) {
+      const c = item(s.p, b.dataset.clip)
+      if (c) clipArt(b, c)
+    }
+  }
+  return { render, repaint, clock, reveal, point, clearDrop, setZoom }
 }

@@ -1,11 +1,12 @@
 // icons: Clapperboard WandSparkles Drama PencilLine RotateCcw PawPrint MousePointerClick Rabbit Film Palette MessageCircleMore PersonStanding ChevronsRight Popcorn Footprints Spline
 import { btn, icon, $, $$, on, tell, panel, esc, clamp, confirmBox } from './dom.js'
 import { getActor, labels } from '../../first-five/src/stage.js'
+import { showLimit } from '../../first-five/src/puppet-fields.js'
 import { frameAt, pickup } from '../../first-five/src/timeline.js'
 import { stageFrame } from './playhouse.js'
 import { mapPoint, takeVoice } from './local-studio.js'
 import { animateTrail, goTo, paths, pathRule } from './trail.js'
-import { characterBook, nick } from './puppet-art.js'
+import { characterBook, nick, repaintBook } from './puppet-art.js'
 
 const choices = [
   ['leap', '跳高', 'Rabbit'],
@@ -96,6 +97,12 @@ export function playroom(api) {
     }
     return true
   }
+  function paintScenes(shots) {
+    $$('canvas', scenes).forEach((el, j) => {
+      const q = shots[j]
+      if (q) stageFrame(el, q, pickup(q, q.duration * 0.5), -1, 1, false, q.duration * 0.5)
+    })
+  }
   function update() {
     scenes.dataset.exercise='P0'+Math.min(3,api.here().index+1)
     if (!simple) return
@@ -110,10 +117,7 @@ export function playroom(api) {
     const shots = api.viewShots()
     scenes.innerHTML = `<nav aria-label="選一幕">${shots.map((q, j) => `<button type="button" data-w="pScene" data-v="${j}" aria-label="第 ${j + 1} 幕 ${esc(shotName(q, j))}" aria-pressed="${j === i}"><canvas width="142" height="80"></canvas><span><small>第 ${j + 1} 幕</small><b>${esc(shotName(q, j))}</b></span>${q.audio ? icon('Volume2', 16) : ''}</button>`).join('')}</nav>
  ${btn('pAll', '播放全片', 'Play', 'pGold')}`
-    $$('canvas', scenes).forEach((el, j) => {
-      const q = shots[j]
-      stageFrame(el, q, pickup(q, q.duration * 0.5), -1, 1, false, q.duration * 0.5)
-    })
+    paintScenes(shots)
     const nav = $('nav', scenes),
       current = $('[aria-pressed=true]', nav)
     if (current.offsetLeft + current.clientWidth > nav.clientWidth)
@@ -137,7 +141,7 @@ export function playroom(api) {
     else if (step === 1)
       body.innerHTML = `<div class="pBadge">${icon('Mic', 34)}</div>
  <h2>${s.audio ? '聽聽自己的聲音' : '主角想說甚麼？'}</h2>
- <label class="pCaption"><span>可以改寫對白</span><input type="text" aria-label="本幕對白" id="pCaption" maxlength="${Math.max(30, s.line.length)}" value="${esc(s.line)}" autocomplete="off" placeholder="試說一句…"></label>
+ <label class="pCaption"><span class="pFieldName">可以改寫對白</span><input type="text" aria-label="可以改寫對白" id="pCaption" maxlength="${Math.max(30, s.line.length)}" value="${esc(s.line)}" autocomplete="off" placeholder="試說一句…"></label>
  <p>${s.audio ? '按「播放本幕」重聽。' : '大聲讀出來，或錄下自己的聲音。'}</p>
  <div class="pButtons">${btn('pVoice', (s.audio ? '再錄' : '錄音') + ' · ' + s.duration + ' 秒', 'Mic', 'pCoral') + (s.audio ? btn('pMute', '移除錄音', 'Trash2', 'only') : '')}</div>
  ${btn('pStep', '看短片', 'ArrowRight', 'pNext', 2)}`
@@ -146,6 +150,7 @@ export function playroom(api) {
  <div class="pFinal">${btn('pAll', '從頭播放', 'Play', 'pNext') + btn('pWatchTest','猜心情','Drama','pLight') + btn('pScene', i === count - 1 ? '返回第一幕' : '製作下一幕', 'Clapperboard', '', i === count - 1 ? 0 : i + 1) + btn('pFile', '儲存故事', 'Download', 'pLight')}</div>`
     if (step === 1) {
       const inp = $('#pCaption', doc)
+      showLimit(inp, 'storyLineLimit')
       inp.addEventListener('input', () => {
         if (!api.here().busy) stageFrame(c, { ...s, line: inp.value }, pickup(s, t), -1, 1, true, t, false, null)
       })
@@ -408,6 +413,16 @@ export function playroom(api) {
   )
   return {
     paint,
+    resume() {
+      if (!simple || draw) return
+      paintScenes(api.viewShots())
+      repaintBook(api.available())
+      const inp = $('#pCaption', doc)
+      const {shot, t} = api.here()
+      if (inp && inp.value !== shot.line) {
+        stageFrame(c, { ...shot, line: inp.value }, pickup(shot, t), -1, 1, true, t, false, null)
+      }
+    },
     update: () => {
       if (!editing) update()
     },

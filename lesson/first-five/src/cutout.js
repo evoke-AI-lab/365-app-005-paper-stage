@@ -1,4 +1,5 @@
 import { $, $$, canvas, point, dialog, onActions, btn, clamp, ensure, photo, pick } from './ui.js'
+import { protectDrawing } from './puppet-draft.js'
 import { dataRect, removeGround } from './paper.js'
 import { lasso } from './stage.js'
 function scalePoint(e, el) {
@@ -29,6 +30,14 @@ export function blankDrawing(next) {
   let color = '#282534',
     prev = null,
     hist = []
+  function hasInk() {
+    const pixels = g.getImageData(0, 0, el.width, el.height).data
+    for (let i = 0; i < pixels.length; i += 4) {
+      if (pixels[i] < 250 || pixels[i + 1] < 250 || pixels[i + 2] < 250) return true
+    }
+    return false
+  }
+  protectDrawing(d, hasInk)
   $$('[data-paint]', d).forEach(
     (b) =>
       (b.onclick = () => {
@@ -57,8 +66,10 @@ export function blankDrawing(next) {
         if (hist.length) g.putImageData(hist.pop(), 0, 0)
       },
       painted: () => {
-        d.close()
-        next(el)
+        ensure(hasInk(), '畫紙還是空白的。請先用彩色畫筆畫出主角。')
+        $('.fault', d)?.remove()
+        // Cancel in the cutting room returns to this exact drawing.
+        next(el, () => d.close())
       },
     },
     d,
@@ -68,7 +79,7 @@ export async function importDrawing(next, camera = false) {
   const f = await pick(undefined, camera)
   if (f) next(await photo(f, 960))
 }
-export function cutout(src, done) {
+export function cutout(src, done, finishDrawing) {
   const w = src.width,
     h = src.height
   const raw = src.getContext('2d').getImageData(0, 0, w, h)
@@ -150,6 +161,7 @@ export function cutout(src, done) {
     display()
   }
   let undo = []
+  protectDrawing(d, () => cut || undo.length || tolerance !== 50, '剪裁修改')
   el.onpointerdown = (e) => {
     if (!e.isPrimary) return
     const p = scalePoint(e, el)
@@ -265,6 +277,7 @@ export function cutout(src, done) {
         }
         await done(actor)
         d.close()
+        finishDrawing?.()
       },
     },
     d,

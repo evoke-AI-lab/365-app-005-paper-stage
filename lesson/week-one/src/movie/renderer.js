@@ -44,7 +44,7 @@ export const cards = [
 ].map(([style, name, text, color]) => ({ kind: 'text', name, text, color, style }))
 
 export async function readyArt() {
-  const [im, sky] = await Promise.all([photoOf(postcards), photoOf(airplane), readySheets])
+  const [im, sky] = await Promise.all([photoOf(postcards), photoOf(airplane), readySheets()])
   sets.set('sky', sky)
   for (const [i, id] of ['city', 'hill', 'reading'].entries()) {
     const h = Math.floor(im.height / 3),
@@ -66,11 +66,14 @@ export function fit(g, image, x, y, w, h, mode = 'fit') {
   g.drawImage(image, x + (w - ix * s) / 2, y + (h - iy * s) / 2, ix * s, iy * s)
   g.restore()
 }
+const captionLayouts = new WeakMap()
 function textInfo(g, c) {
   const style = c.style
   const font = style === 'title' ? 88 : style === 'sub' ? 49 : 55
   const max = style === 'title' ? 1190 : style === 'sub' ? 1150 : 870
   g.font = '800 ' + font + 'px ' + face
+  const saved = captionLayouts.get(c)
+  if (saved && saved.text === c.text && saved.style === style) return saved
   let lines = []
   for (const line of c.text.split('\n')) {
     let str = ''
@@ -87,20 +90,42 @@ function textInfo(g, c) {
   const step = font * 1.23,
     boxH = step * lines.length + 28
   const scale = Math.min(1, 640 / boxH)
-  return { step, lines, boxW, boxH, scale }
+  const layout = { text: c.text, style, step, lines, boxW, boxH, scale }
+  captionLayouts.set(c, layout)
+  return layout
+}
+// Derive the on-screen position without changing a saved clip. Preview, hit
+// testing, selection, PNG and movie frames all use the same safe rectangle.
+export function screenPose(c, t) {
+  const p = pose(c, t)
+  if (c.kind !== 'text') return p
+  const [w, h] = dims(c)
+  const angle = p.rot * Math.PI / 180
+  const cos = Math.abs(Math.cos(angle)), sin = Math.abs(Math.sin(angle))
+  const halfH = h / 2 + (c.style === 'talk' ? 36 * textInfo(ruler, c).scale : 0)
+  const dx = cos * w / 2 + sin * halfH, dy = sin * w / 2 + cos * halfH
+  p.z = Math.min(p.z, 624 / dx, 344 / dy)
+  const mx = 16 + dx * p.z, my = 16 + dy * p.z
+  p.x = clamp(p.x, mx, 1280 - mx)
+  p.y = clamp(p.y, my, 720 - my)
+  return p
 }
 function caption(g, c) {
   const { step, lines, boxW: w, boxH: h, scale } = textInfo(g, c)
   const talk = c.style === 'talk',
     title = c.style === 'title',
     sub = c.style === 'sub'
+  // Use a contrasting backing even when a child chooses dark blue on a subtitle.
+  const rgb = parseInt(c.color.slice(1), 16)
+  const linear = (v) => v <= 10 ? v / 3294.6 : ((v / 255 + 0.055) / 1.055) ** 2.4
+  const light = 0.2126 * linear(rgb >> 16) + 0.7152 * linear((rgb >> 8) & 255) + 0.0722 * linear(rgb & 255) > 0.22
   g.scale(scale, scale)
   g.save()
   g.shadowColor = '#080e24a8'
   g.shadowOffsetY = 6
   g.shadowBlur = 12
   if (!title) {
-    g.fillStyle = talk ? '#fffef6' : sub ? '#0f172dec' : '#ffdd85'
+    g.fillStyle = light ? '#0f172df5' : talk || sub ? '#fffef6' : '#ffdd85'
     g.beginPath()
     g.roundRect(-w / 2, -h / 2, w, h, talk ? 38 : sub ? 22 : 6)
     if (talk) {
@@ -115,7 +140,7 @@ function caption(g, c) {
   g.textBaseline = 'middle'
   g.lineJoin = 'round'
   g.lineWidth = title ? 14 : 4
-  g.strokeStyle = title ? '#171f36' : sub ? '#131c33' : '#fff9eb'
+  g.strokeStyle = light ? '#10182e' : '#fffef6'
   g.fillStyle = c.color
   lines.forEach((line, i) => {
     const v = (i - (lines.length - 1) / 2) * step + 2
@@ -130,7 +155,8 @@ function art(c, media, poster = false) {
     if (!drawings.has(c.drawing)) drawings.set(c.drawing, drawingImage(c.drawing))
     return drawings.get(c.drawing)
   }
-  return poster ? media?.metadata(c.art)?.poster : media?.imageFor(c)
+  // Library items carry their own ID. Timeline clips refer to it as art.
+  return poster ? media?.metadata(c.art ?? c.id)?.poster : media?.imageFor(c)
 }
 const ruler = pad(1).getContext('2d')
 export function dims(c, media) {
@@ -156,7 +182,7 @@ export function localPoint(p, x, y) {
   return [(u * Math.cos(a) + v * Math.sin(a)) / z, (v * Math.cos(a) - u * Math.sin(a)) / z]
 }
 export function hit(c, t, x, y, media) {
-  const [a, b] = localPoint(pose(c, t), x, y),
+  const [a, b] = localPoint(screenPose(c, t), x, y),
     [w, h] = dims(c, media)
   return Math.abs(a) < w / 2 + 12 && Math.abs(b) < h / 2 + 12
 }
@@ -269,7 +295,7 @@ export function movieRenderer(media) {
         g.restore()
       }
     }
-    for (const c of active(p, t).reverse()) if (!isAudio(c) && !isScene(c)) layer(g, c, pose(c, t), media)
+    for (const c of active(p, t).reverse()) if (!isAudio(c) && !isScene(c)) layer(g, c, screenPose(c, t), media)
     g.restore()
   }
 }

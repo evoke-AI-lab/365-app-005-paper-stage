@@ -134,7 +134,7 @@ export function storyboard(s, view) {
           (i) =>
             '<button type="button" class="mvBlockTitle" data-slot="' +
             i +
-            '" aria-label="第 ' +
+            '" aria-description="第 ' +
             (i + 1) +
             ' 格，' +
             i * BLOCK +
@@ -180,9 +180,7 @@ export function storyboard(s, view) {
           )
         })
         .join('')
-    for (const b of $$('[data-clip] canvas', view)) {
-      thumb(b, item(p, b.parentElement.dataset.clip), s.media)
-    }
+    repaint()
     view.scrollLeft = left
     view.scrollTop = top
     target = active = -1
@@ -297,5 +295,11 @@ export function storyboard(s, view) {
       view,
     )
   })
-  return { render, clock, reveal, point, clearDrop: () => mark(-1) }
+  function repaint() {
+    for (const b of $$('[data-clip] canvas', view)) {
+      const c = item(s.p, b.parentElement.dataset.clip)
+      if (c) thumb(b, c, s.media)
+    }
+  }
+  return { render, repaint, clock, reveal, point, clearDrop: () => mark(-1) }
 }
