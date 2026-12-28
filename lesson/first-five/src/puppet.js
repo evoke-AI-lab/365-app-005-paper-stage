@@ -42,10 +42,11 @@ import {
   resize,
   changeActor,
 } from './timeline.js'
-import { loadStage, prepActors, getActor, hitPose, jointAngle, renderStage as studioRender, sets, labels } from './stage.js'
+import { loadStage, restorePuppets, prepActors, getActor, hitPose, jointAngle, renderStage as studioRender, sets, labels } from './stage.js'
 import { speech, prepareAudio, playingAudio, recorder, audioContext, waveform } from './sound.js'
 import { storyPrompt, storyLines, themes } from './story.js'
 import { cutout, importDrawing, blankDrawing } from './cutout.js'
+import { showLimit } from './puppet-fields.js'
 // icons: Move3d Scissors Eraser Camera UserRoundPlus Mic MicOff AudioLines Volume2 Video Film Captions Square Circle Dot Clapperboard Images RotateCw FlipHorizontal2 GripHorizontal Sparkles Paintbrush Music2 ArrowUp ArrowDown CirclePlus UserRound CheckCircle2 Ellipsis PencilLine
 const instructions = tips([
   [
@@ -85,8 +86,8 @@ frame({
  <div class="spread storyhead"><div class="line"><h2 id="sceneName">電車夜遊</h2><span id="take" class="pill"></span></div>
  <div class="line">${btn('undo', '復原', 'Undo2', 'sq flat')}${btn('screen', '全幕預覽', 'Expand', 'sq flat')}${btn('watch', '播放全片', 'Play', 'tint')}</div></div>
  <div class="stagegrid"><div class="playarea">
- <div class="proscenium"><canvas id="stage" width="1280" height="720" aria-label="操偶舞台，拖動身體或者關節" tabindex="0"></canvas><div id="recordBadge" hidden></div>
- <button id="stopper" data-do="stop" hidden>${ic('Square', 16)} <span>停止</span></button></div>
+ <div class="proscenium"><canvas id="stage" width="1280" height="720" aria-label="操偶舞台，拖動身體或者關節" tabindex="0"></canvas><div id="recordBadge" role="timer" hidden></div>
+ <button id="stopper" data-do="stop" aria-describedby="recordBadge" hidden>${ic('Square', 16)} <span>停止</span></button></div>
  <div class="transport"><div class="line">${btn('one', '播放本幕', 'Play', 'sq flat')}<span id="clock"></span><input aria-label="時間線" id="clockRange" type="range" min="0" max="4" value="2" step=".01"><span id="endTime">4s</span></div><p class="tapHint">拖動身體可移位，拉動黃點可轉動關節。</p>
  <div class="stagehint">${ic('Move3d', 17)}<span>拖動身體可移位，拉動黃點可轉動關節。</span></div></div></div>
  <aside class="panel direction">
@@ -99,7 +100,7 @@ frame({
    .join('')}</div>
  <div class="actorbox"><button type="button" class="actorchoice" data-do="cast"><canvas id="portrait" width="100" height="74"></canvas><span id="actorname"></span>${ic('ChevronDown', 16)}</button>${btn('edit', '調整紙偶', 'Settings2', 'sq')}</div>
  ${btn('action', '錄動作', 'Video', 'wide tint')}
- <div class="rule"></div><label class="field">字幕<textarea id="line" rows="2" maxlength="30" placeholder="輸入一句對白…"></textarea></label>
+ <div class="rule"></div><label class="field"><span class="pFieldName">字幕</span><textarea id="line" aria-label="字幕" rows="2" maxlength="30" placeholder="輸入一句對白…"></textarea></label>
  <div class="voicebar"><canvas id="wave" width="260" height="55" hidden></canvas><span id="voiceinfo"></span>${btn('voiceOptions', '聲音選項', 'MoreHorizontal', 'sq flat')}</div>
  <button class="wide primary" data-do="voice" id="recordVoice"></button>
  </aside>
@@ -112,6 +113,7 @@ function renderStage(c, s, p, active = -1, grip = 1, caption = true, time = 0) {
   if (projection) return projection.paint(c, s, p, active, grip, caption, time)
   return studioRender(c, s, p, active, grip, caption)
 }
+const lineLimit = showLimit($('#line'), 'stageLineLimit')
 const canvasEl = $('#stage'),
   g = canvasEl.getContext('2d')
 let film = demo(),
@@ -187,18 +189,22 @@ function paintWho() {
   $('#actorname').textContent =
     safeLabel(id) + (tracks().length > 1 ? ' · ' + (who + 1) + '/' + tracks().length : '')
 }
+function paintReel() {
+  $$('#reel .clip canvas').forEach((c, i) => {
+    const s = film.shots[i]
+    if (s) renderStage(c, s, pickup(s, s.duration * 0.5), -1, 1, false, s.duration * 0.5)
+  })
+}
 function renderReel() {
   const r = $('#reel')
   r.innerHTML =
     film.shots
       .map(
         (s, i) =>
-          `<button type="button" data-do="scene" aria-label="第 ${i + 1} 幕" data-shot="${i}" class="clip" aria-pressed="${i === index}"><canvas width="300" height="169"></canvas><i>${i + 1}</i><div><span>${s.audio ? ic('AudioLines', 15) : ic('Captions', 15)}${s.duration}s</span><span>${esc(s.line || labels[s.bg])}</span></div></button>`,
+          `<button type="button" data-do="scene" aria-description="第 ${i + 1} 幕，${s.duration} 秒${s.audio ? '，有錄音' : ''}" data-shot="${i}" class="clip" aria-pressed="${i === index}"><canvas width="300" height="169" aria-hidden="true"></canvas><i>${i + 1}</i><div><span>${s.audio ? ic('AudioLines', 15) : ic('Captions', 15)}${s.duration}s</span><span>${esc(s.line || labels[s.bg])}</span></div></button>`,
       )
       .join('') + btn('newScene', '加一幕', 'Plus', 'newclip', film.shots.length >= 16 ? 'disabled' : '')
-  $$('.clip canvas', r).forEach((c, i) =>
-    renderStage(c, film.shots[i], pickup(film.shots[i], film.shots[i].duration * 0.5), -1, 1, false, film.shots[i].duration * 0.5),
-  )
+  paintReel()
   const a = $('[data-shot="' + index + '"]', r)
   if (a.offsetLeft + a.offsetWidth > r.scrollLeft + r.clientWidth || a.offsetLeft < r.scrollLeft)
     r.scrollLeft = a.offsetLeft - 5
@@ -213,6 +219,7 @@ function refresh() {
   $('#sceneName').textContent = labels[s.bg]
   $('#take').textContent = '第 ' + (index + 1) + ' 幕'
   $('#line').value = s.line
+  lineLimit()
   $('#clockRange').max = s.duration
   $('#endTime').textContent = s.duration + 's'
   $('#duration').innerHTML = ic('Film', 16) + s.duration + ' 秒' + ic('ChevronDown', 14)
@@ -322,17 +329,27 @@ $('#line').onblur = () => {
   }
   captionStart = null
 }
+let returnAfterTake
 function working(kind, label, stop) {
+  const taking = kind === 'permission' || kind === 'mic' || kind === 'action'
+  if (taking && !busy) returnAfterTake = kind === 'action' ? $('[data-do=action]') : $('#recordVoice')
   busy = kind
   const lock = !!kind
   for (const el of $$('.mast,.storyhead,.direction,.timeline,.transport')) el.inert = lock
   const badge = $('#recordBadge')
   badge.hidden = !lock
   badge.textContent = label
-  $('#stopper').hidden = !lock
-  $('#stopper span').textContent = kind === 'export' ? '取消' : '停止'
+  const stopper = $('#stopper')
+  stopper.hidden = !lock
+  $('span', stopper).textContent = kind === 'export' || kind === 'permission' ? '取消' : '停止'
   stopNow = stop || null
   document.body.classList.toggle('shooting', lock)
+  document.body.classList.toggle('taking', taking)
+  if (taking) stopper.focus({ preventScroll: true })
+  else if (returnAfterTake) {
+    returnAfterTake.focus({ preventScroll: true })
+    returnAfterTake = null
+  }
 }
 function off() {
   active.clear()
@@ -368,9 +385,29 @@ function timer(total, callback, mode, tag) {
     tick(first)
   })
 }
+// Returning to the editor must not rebuild form controls, blur a live
+// caption, change the playhead or add an undo entry.
+let paintOnReturn = 0
+function resumeStage() {
+  if (paintOnReturn || document.hidden || !ready) return
+  paintOnReturn = requestAnimationFrame(() => {
+    paintOnReturn = 0
+    if (document.hidden || busy || live) return
+    restorePuppets()
+    if (!document.body.classList.contains('mvEdit')) {
+      render()
+      paintWho()
+      paintReel()
+    }
+    projection?.resume?.()
+  })
+}
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) stopNow?.(true)
+  else resumeStage()
 })
+window.addEventListener('pageshow', e => { if (e.persisted) resumeStage() })
+canvasEl.addEventListener('contextrestored', resumeStage)
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (stopNow) stopNow(true)
@@ -435,8 +472,8 @@ async function playback(all, output = false) {
       finish = null
       if (!cancelled) {
         ensure(data.size > 750, '本次未能錄到影片。請試用更新版瀏覽器。')
-        download('紙偶故事-' + dated() + (data.type.includes('mp4') ? '.mp4' : '.webm'), data)
-        say('影片已匯出，請開檔核對畫面和聲音。')
+        download('紙偶故事-' + (all ? '全片' : '第' + (index + 1) + '幕') + '-' + dated() + (data.type.includes('mp4') ? '.mp4' : '.webm'), data)
+        say('影片已製作。請在下載項目中開檔，核對畫面和聲音。')
       } else say('已取消匯出。')
     }
   } finally {
@@ -496,7 +533,7 @@ async function voice() {
     ensure(navigator.mediaDevices?.getUserMedia, '請在本機網址或 HTTPS 啟用麥克風，也可從「聲音選項」匯入錄音。')
     audioContext()
     let cancel = false
-    working('loading', '等待啟用麥克風', () => {
+    working('permission', '等待啟用麥克風', () => {
       cancel = true
       say('請在瀏覽器取消麥克風權限要求。')
     })
@@ -713,7 +750,7 @@ function library(usage = 'add') {
       },
       d,
     )
-    const next = (c) => cutout(c, (actor) => fromDrawing(actor, target))
+    const next = (c, finishDrawing) => cutout(c, (actor) => fromDrawing(actor, target), finishDrawing)
     onActions(
       {
         draw: () => {
@@ -876,7 +913,8 @@ function script() {
  ${local ? btn('generate', '用本機 Qwen 4 構思三句對白', 'Sparkles', 'tint') + '<small>只會把主題編號交給這部 Mac，在本機生成對白。資源不足時會略過此步驟。</small>' : ''}
  <p class="fine">可以將以下要求複製到自己的 AI 工具，再在下方貼上 JSON。無須提交畫作、聲音或學生資料。</p>
  <textarea readonly id="promptText" aria-label="故事要求" rows="3"></textarea>
- <textarea id="storyJSON" aria-label="貼上故事 JSON" placeholder='{"lines":["第一句…","第二句…","第三句…"]}' maxlength="1500" rows="2"></textarea>
+ <p class="fine" id="storyLength">每句建議 4 至 24 字，匯入時每句須有 4 至 30 字。</p>
+ <textarea id="storyJSON" aria-label="貼上故事 JSON" aria-describedby="storyLength" placeholder='{"lines":["第一句…","第二句…","第三句…"]}' maxlength="1500" rows="2"></textarea>
  ${btn('readStory', '預覽三句對白', 'Eye')}
  <p id="storyStatus" role="status"></p></div></details>`,
     { foot: btn('another', '換一個', 'RefreshCcw') + btn('useLines', '套用字幕', 'Check', 'primary') },
@@ -1004,21 +1042,42 @@ shortcuts({
     if (!busy && ready) undo(redo).catch(fault)
   },
 })
-$('#app').inert = true
-loadStage()
-  .then(() => {
+// Both editors use the same puppets. Expose one readiness promise so the
+// movie toolbar can mount immediately without painting half-loaded art.
+let preparingStage
+function prepareStage() {
+  if (ready) return Promise.resolve(true)
+  if (preparingStage) return preparingStage
+  $('#stageRetry')?.remove()
+  $('#app').inert = true
+  preparingStage = loadStage().catch(() => loadStage()).then(() => {
     ready = true
-    $('#app').inert = false
     refresh()
-  })
-  .catch((e) => {
-    fault(e)
+    return true
+  }).catch(() => {
+    ready = false
+    say('未能載入場景，請再試一次。')
+    const retry = document.createElement('div')
+    retry.id = 'stageRetry'
+    retry.setAttribute('role', 'alert')
+    retry.innerHTML = btn('retryStage', '重新載入場景', 'RotateCcw')
+    $('.playarea').append(retry)
+    $('button', retry).onclick = async () => {
+      if (await prepareStage()) projection?.stageReady?.()
+    }
+    return false
+  }).finally(() => {
+    preparingStage = null
     $('#app').inert = false
   })
+  return preparingStage
+}
+prepareStage()
 
 // The director works against the same film as the original timeline, voice recorder, undo and exports.
 export function booth() {
   return {
+    prepareStage,
     here: () => ({ shot: shot(), t, who, index, busy, focus, ready, count: film.shots.length }),
     attach(hooks) {
       projection = hooks

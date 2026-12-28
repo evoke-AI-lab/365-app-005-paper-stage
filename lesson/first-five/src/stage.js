@@ -13,6 +13,17 @@ export async function loadStage() {
   figs.set('fish', handmade(false))
   figs.set('robot', handmade(true))
 }
+// A restored 2D canvas can have a valid context but an empty backing store.
+// These two bodies always have an opaque centre. Never regenerate user art.
+export function restorePuppets() {
+  for (const id of ['fish', 'robot']) {
+    const body = figs.get(id)?.body
+    const g = body?.getContext('2d')
+    if (!g || g.isContextLost?.() || !g.getImageData(480, 360, 1, 1).data[3]) {
+      figs.set(id, handmade(id === 'robot'))
+    }
+  }
+}
 function handmade(robot) {
   let seed = 29817
   const rand = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296

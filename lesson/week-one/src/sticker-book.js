@@ -53,8 +53,10 @@ const cells = [
   [592, 969, 329, 247],
   [940, 948, 282, 279],
 ]
-export const readySheets = Promise.all([hk, pets, hobbies].map(photoOf)).then((v) => (plates = v))
 let plates = []
+export async function readySheets() {
+  if (!plates.length) plates = await Promise.all([hk, pets, hobbies].map(photoOf))
+}
 const colors = [
   '#f64647',
   '#1163aa',

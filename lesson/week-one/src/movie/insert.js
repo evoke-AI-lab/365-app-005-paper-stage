@@ -11,7 +11,10 @@ import {
   audioClip,
   lane,
   atTime,
+  canOverlay,
+  pose,
   sceneEnd,
+  visualEnd,
   length,
   addRow,
   empty,
@@ -29,6 +32,26 @@ import { maxBytes, unpack } from './project.js'
 import { library } from './sounds.js'
 import { sketch } from './drawing.js'
 import { titles } from './renderer.js'
+
+// Keep the centre of each tap-added puppet reachable, even after a few layers.
+// A drag has an explicit destination and must always land where the child chose.
+function openSpot(p, time) {
+  const occupied = p.clips.filter(c => canOverlay(c) && c.kind !== 'text' &&
+    !lane(p, c.row).off && atTime(c, time)).map(c => pose(c, time))
+  if (!occupied.length) return {}
+  let best = -Infinity, spot
+  for (const y of [355, 200, 480]) {
+    for (const x of [980, 300, 640, 815, 465, 1090, 190]) {
+      const gap = Math.min(...occupied.map(q => Math.hypot(q.x - x, q.y - y)))
+      if (gap >= 315) return { x, y }
+      if (gap > best) {
+        best = gap
+        spot = { x, y }
+      }
+    }
+  }
+  return spot
+}
 
 // Tap to change the backdrop. Dropping on the picture track inserts a whole
 // scene, moving its neighbours and their attached captions with it.
@@ -64,14 +87,7 @@ function insert(s, a, where) {
     }
     if (a.kind === 'drawing') attrs.drawing = a.drawing
     if (where?.over && !background) Object.assign(attrs, { x: where.x, y: where.y })
-    else if (!background && a.kind !== 'text' && inBlock(p, 'prop', start)) {
-      // Give a new friend space beside the character already in the shot.
-      const count = p.clips.filter(
-        (b) => b.start === start && lane(p, b.row).kind === 'layer' && b.kind !== 'text',
-      ).length
-      attrs.x = count % 2 ? 976 : 294
-      attrs.y = count < 3 ? 374 : 210
-    }
+    else if (!background && a.kind !== 'text' && !isAudio(a)) Object.assign(attrs, openSpot(p, start + BLOCK / 2))
     const track = background ? 'scene' : a.kind === 'text' ? 'text' : 'prop'
     const c = isAudio(a) ? audioClip(a, start, BLOCK) : clip(a.kind, a.name, track, start, BLOCK, attrs)
     if (extra) c.row = row.id
@@ -108,9 +124,13 @@ function insert(s, a, where) {
   const begin = a.kind === 'music' && !where ? 0 : t
   let duration = a.duration || 3
   if (!a.duration && shot && end(shot) - begin >= 0.4) duration = Math.min(4, end(shot) - begin)
+  if (isAudio(a)) {
+    // A new sound should not create black frames after the last picture.
+    // Keep the complete original in the media pool for subsequent trims.
+    const last = visualEnd(p)
+    if (last) duration = Math.min(duration, last - begin)
+  }
   if (a.kind === 'music') {
-    const pictureEnd = Math.max(0, ...p.clips.filter((b) => !isAudio(b)).map(end))
-    if (pictureEnd - begin >= 0.2) duration = Math.min(duration, pictureEnd - begin)
     // A tap changes the score. A drop can mix two beds or place a later cue.
     if (!where) p.clips = p.clips.filter((b) => b.kind !== 'music' || b.row !== 'music' || b.start !== 0)
   }
@@ -124,12 +144,14 @@ function insert(s, a, where) {
     })
   if (a.kind === 'drawing') attrs.drawing = a.drawing
   if (where?.over) Object.assign(attrs, { x: where.x, y: where.y })
+  else if (!text && !isAudio(a)) Object.assign(attrs, openSpot(p, begin))
   const c = isAudio(a)
     ? audioClip(a, begin, duration)
     : clip(a.kind, a.name, text ? 'text' : 'prop', begin, duration, attrs)
   place(p, c, begin, row?.id)
   s.id = c.id
   s.time = begin
+  if (isAudio(a) && duration < a.duration) return '聲音會在最後一個畫面結束。原檔已保留。'
 }
 async function fromStage(s, shots) {
   const p = empty('我的紙偶故事'),
@@ -194,26 +216,31 @@ export function insertions(s, api) {
     el?.select()
   }
   s.add = (a, where) => {
-    if (!s.commit(() => insert(s, a, where))) return
+    let notice
+    if (!s.commit(() => { notice = insert(s, a, where) })) return false
     s.timeline.reveal(s.id)
     s.openPane('')
     if (a.kind === 'text') s.editText()
     else if (s.p.easy && a.kind === 'music' && s.compact()) s.openPane('edit')
+    else if (notice) tell(notice)
     else if (s.compact() && !s.p.easy) tell('已加入' + a.name + '。按「編輯」修改片段。')
+    return true
   }
   s.draw = (c) => {
     s.stop()
     sketch(c?.drawing, (drawing) => {
       if (c)
-        s.commit(() => {
+        return s.commit(() => {
           c.drawing = drawing
         })
-      else s.add({ name: '我的圖畫', kind: 'drawing', drawing })
+      return s.add({ name: '我的圖畫', kind: 'drawing', drawing })
     })
   }
   async function load(task) {
-    if (s.locked) return
+    if (!s.ready && !(await s.prepare())) return tell('素材尚未載入。請重新載入素材，再選擇檔案。')
+    if (!s.active || s.locked) return tell('剪接室暫時未能開啟檔案，請稍後再選一次。')
     s.stop()
+    s.inspector.finishEdit()
     s.lock(true)
     try {
       return await task()
@@ -227,12 +254,14 @@ export function insertions(s, api) {
   }
   const open = (file) =>
     load(async () => {
-      const p = await s.media.restore(await unpack(file, library))
+      const project = await unpack(file, library)
+      if (!(await s.canReplace('開啟另一部電影'))) return
+      const p = await s.media.restore(project)
       s.reset(p, true)
       tell('已開啟「' + p.name + '」。')
     })
   async function ingest(files, where, voice = false) {
-    if (files.length === 1 && /\.dd365$/i.test(files[0].name)) return open(files[0])
+    if (files.length === 1 && /\.dd365(?:-\d+)?$/i.test(files[0].name)) return open(files[0])
     await load(async () => {
       if (!files.length) return
       const size =
@@ -242,6 +271,7 @@ export function insertions(s, api) {
         throw Error('素材合共最多 180 MB、240 個檔案。請分開製作。')
       const list = []
       const errors = []
+      let soundNote
       for (const file of files) {
         const name = voice ? '我的旁白' : file.name.replace(/\.[^.]*$/, '')
         try {
@@ -258,7 +288,7 @@ export function insertions(s, api) {
           s.p.files.push(a.id)
           const old = structuredClone(s.p)
           try {
-            insert(s, a, where)
+            soundNote = insert(s, a, where) || soundNote
           } catch (e) {
             s.p = old
             errors.push(e.message)
@@ -267,7 +297,8 @@ export function insertions(s, api) {
         s.remember(before)
         s.openPane('')
       }
-      if (errors.length) tell(errors[0])
+      if (errors.length) tell((list.length ? '已保留可讀取的素材。' : '') + errors[0])
+      else if (soundNote) tell(soundNote)
       else if (s.p.easy && list.some((a) => a.duration > BLOCK))
         tell('已放入開頭 4 秒。想用全段，可在進階模式從「匯入」加入原檔。')
       else if (list.length) tell('已加入時間軸，也可以在「匯入」找到素材。')
@@ -321,10 +352,22 @@ export function insertions(s, api) {
     draw: () => s.draw(),
     import: () => pick(),
     importAudio: () => pick('audio/*'),
-    open: () => filePicker('.dd365', open),
+    // Safari can append a counter after the extension. Let the project
+    // reader validate the contents instead of greying out the newest file.
+    open: () => filePicker('', open),
     story: () =>
       load(async () => {
-        const p = await fromStage(s, api.viewShots())
+        const shots = api.viewShots()
+        const total = shots.reduce((n, shot) => n + shot.duration, 0)
+        const count = shots.reduce((n, shot) => n + Math.ceil(shot.duration / BLOCK), 0)
+        if (total > LIMIT) throw Error('這個故事有 ' + total + ' 秒。請先縮短至 180 秒以內。')
+        if (s.p.easy && count > LIMIT / BLOCK)
+          throw Error('每幕分開排，每格 4 秒。這個故事需要 ' + count + ' 格，最多 45 格。請縮短故事，或切換至進階再帶入。')
+        const detail = s.p.easy && count * BLOCK !== total
+          ? '每幕分開排成 4 秒一格。共 ' + count + ' 格，影片會由 ' + total + ' 秒變為 ' + count * BLOCK + ' 秒。'
+          : ''
+        if (!(await s.canReplace('帶入紙偶故事', detail))) return
+        const p = await fromStage(s, shots)
         s.reset(s.p.easy ? asBlocks(p) : p)
         tell('故事已放入時間軸。鏡頭及關節細節保留在原本的片場。')
       }),

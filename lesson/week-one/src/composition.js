@@ -78,8 +78,11 @@ export function checkFrame(s, lens = s.lens) {
     const [x, y, k] = cameraAt(s, t, lens, box)
     const { x0, x1, y0, y1 } = box
     const excess = Math.max((x - x0) * k - 640, (x1 - x) * k - 640, (y - y0) * k - 360, (y1 - y) * k - 360)
-    if (excess > 4 && (!result || excess > result.excess))
-      result = { t, excess, out: x0 < 0 || y0 < 0 || x1 > 1280 || y1 > 720 }
+    // A missed shot takes priority over a more heavily cropped, visible one.
+    const absent = x1 <= x - 640 / k || x0 >= x + 640 / k || y1 <= y - 360 / k || y0 >= y + 360 / k
+    if (excess > 4 && (!result || (absent !== result.absent ? absent : excess > result.excess))) {
+      result = { t, excess, absent, out: x0 < 0 || y0 < 0 || x1 > 1280 || y1 > 720 }
+    }
   }
   return result
 }

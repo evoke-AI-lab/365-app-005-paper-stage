@@ -26,7 +26,7 @@ export const onGrid = (p) =>
   p.clips.every((c) => c.start % BLOCK === 0 && c.len === BLOCK) && scenes(p).length === blockCount(p)
 
 function checkRoom(count, duration) {
-  if (duration > LIMIT) throw Error('最多可以拍 ' + LIMIT / BLOCK + ' 格。')
+  if (duration > LIMIT) throw Error('需要 ' + Math.ceil(duration / BLOCK) + ' 格，最多可以拍 ' + LIMIT / BLOCK + ' 格。請先縮短片段。')
   if (count > MAX_CLIPS) throw Error('片段已滿。請先移除一段。')
 }
 function plain(start) {

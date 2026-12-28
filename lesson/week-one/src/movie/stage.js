@@ -16,7 +16,7 @@ import {
   sec,
   timeLabel,
 } from './model.js'
-import { dims, hit, movieRenderer } from './renderer.js'
+import { dims, hit, movieRenderer, screenPose } from './renderer.js'
 import { audioContext, schedule, tracks } from './media.js'
 
 export function stage(s, host) {
@@ -123,7 +123,7 @@ export function stage(s, host) {
     g.clearRect(0, 0, 1280, 720)
     const present = canOverlay(c) && !s.playing && !s.locked && active(s.p, t).includes(c) && !s.big
     if (!present) return
-    const p = pose(c, t)
+    const p = screenPose(c, t)
     if (s.path || p.z < 0.03) return
     const [w, h] = dims(c, s.media)
     box.style.left = p.x / 12.8 + '%'
@@ -294,13 +294,19 @@ export function stage(s, host) {
     const [x, y] = mapPoint(e, canvas)
     const list = active(s.p, t)
     const handle = e.target.closest('[data-grip]')?.dataset.grip
-    const c = handle ? s.selected() : list.find((b) => canOverlay(b) && hit(b, t, x, y, s.media))
+    // A selected puppet gets a small move target even when it is behind a
+    // larger character. Elsewhere use the actual stacking order.
+    const chosen = s.selected()
+    const center = canOverlay(chosen) && list.includes(chosen) && screenPose(chosen, t)
+    const moveSelected = center && Math.hypot(x - center.x, y - center.y) * canvas.clientWidth / 1280 <= 18
+    const c = handle || moveSelected ? chosen : list.find((b) => canOverlay(b) && hit(b, t, x, y, s.media))
     if (!c) {
       const bg = list.find(isScene)
       return s.select(bg?.id || '', t, false)
     }
     s.select(c.id, t, false)
-    const start = pose(c, t),
+    const start = screenPose(c, t),
+      raw = pose(c, t),
       original = { x: c.x, y: c.y, z: c.z, rot: c.rot },
       snapshot = s.snapshot()
     const radius = Math.max(1, Math.hypot(y - start.y, x - start.x)),
@@ -321,8 +327,8 @@ export function stage(s, host) {
         const rotation = original.rot + ((Math.atan2(b - start.y, a - start.x) - angle) * 180) / Math.PI
         c.rot = Math.round(((((rotation + 540) % 360) + 360) % 360) - 180)
       } else {
-        c.x = Math.round(clamp(original.x + a - x, original.x + 30 - start.x, original.x + 1250 - start.x))
-        c.y = Math.round(clamp(original.y + b - y, original.y + 30 - start.y, original.y + 690 - start.y))
+        c.x = Math.round(original.x - raw.x + clamp(start.x + a - x, 30, 1250))
+        c.y = Math.round(original.y - raw.y + clamp(start.y + b - y, 30, 690))
       }
       if (!paintId)
         paintId = requestAnimationFrame(() => {

@@ -24,6 +24,7 @@ function screenTest(api) {
   let at=movement(a)
   if(at===null){tell('角色還沒有動作。請先畫一條路線，或選一個動作。');return}
   let hold=1, b=pauseScene(a,at,hold), position=0, frame=0, choice='', reveal=false, applied=false, restart=false
+  let fromStart=false, watched=false
   const version=Math.random()<.5?'A':'B'
   const pane=x=>`<figure><canvas aria-label="演出 ${x}" width="768" height="432"></canvas><figcaption><b>${x}</b><span></span></figcaption></figure>`
   const d=panel('猜心情',
@@ -38,7 +39,7 @@ function screenTest(api) {
        <div class="ptChoices"><label>何時停下？ <output></output><input type="range" min="0.1" step="0.1" max="${a.duration-0.1}" value="${at}" aria-label="停頓開始時間"></label>
        <div><span>停多久？</span><div>${[.5,1,1.5].map(n=>`<button data-hold="${n}" aria-pressed="${n===1}">${n} 秒</button>`).join('')}</div></div></div>
        <small class="ptHint"></small>
-       <div class="ptActions"><button data-w="pUseTake">把停頓加入故事</button><button data-w="pNote">放入我的回答</button></div>
+       <div class="ptActions"><button data-w="pUseTake">把停頓加入故事</button></div>
      </div>`,'ptTheatre','',()=>{stop();document.removeEventListener('visibilitychange',onVisibility)})
   const play=$('[data-w=pTestPlay]',d), seek=$('.ptRail input',d), when=$('.ptEdit input',d)
   const cast=$$('canvas',d)
@@ -66,6 +67,7 @@ function screenTest(api) {
   function run() {
     if(frame){stop();return}
     if(restart||position>=b.duration)draw(0)
+    if(position===0)fromStart=true
     restart=false
     const start=performance.now()-position*1000
     play.textContent='暫停'
@@ -73,13 +75,16 @@ function screenTest(api) {
     function tick(now){
       if(!d.open)return stop()
       if(now-last>=1000/30){draw((now-start)/1000);last=now}
-      if(position>=b.duration)stop()
+      if(position>=b.duration){
+        if(!reveal&&fromStart)watched=true
+        stop()
+      }
       else frame=requestAnimationFrame(tick)
     }
     frame=requestAnimationFrame(tick)
   }
   play.onclick=run
-  seek.oninput=()=>{restart=false;draw(+seek.value);stop()}
+  seek.oninput=()=>{restart=false;fromStart=false;draw(+seek.value);stop()}
   function change() {
     stop()
     at=+when.value
@@ -94,7 +99,7 @@ function screenTest(api) {
     play.textContent='從頭播放'
     restart=true
   }
-  let originalVote=''
+  let originalVote='', observation=''
   for(const btn of $$('[data-vote]',d))btn.onclick=()=>{
     if(reveal)return
     stop()
@@ -103,7 +108,9 @@ function screenTest(api) {
     reveal=true
     $('.ptVote',d).hidden=true
     $('.ptEdit',d).hidden=false
-    $('.ptEdit p span',d).textContent='觀眾認為'+originalVote+'。當時演出 '+version+' 在第 '+at.toFixed(1)+' 秒停頓了 1 秒。試試改變停頓，再看一次。'
+    $('.ptFirst',d).textContent=watched?'首次觀看':'觀看前預測'
+    observation=(watched?'初次觀看後，觀眾認為':'未看完時的預測：')+originalVote+'。演出 '+version+' 在第 '+at.toFixed(1)+' 秒停頓了 1 秒。'
+    $('.ptEdit p span',d).textContent=observation+'試試改變停頓，再看一次。'
     change()
     when.focus({preventScroll:true})
     $('.ptEdit',d).scrollIntoView({block:'nearest'})
@@ -117,13 +124,6 @@ function screenTest(api) {
     for(const el of $$('[data-hold]',d))el.disabled=true
     apply.textContent='已加入故事'
     change()
-  }
-  $('[data-w=pNote]',d).onclick=()=>{
-    const text='第 '+(index+1)+' 幕・初次觀看時，演出 '+version+' 停頓 1 秒，觀眾認為'+originalVote+'。'+
-      '目前設定為第 '+at.toFixed(1)+' 秒停頓 '+second(hold)+'。'
-    stop()
-    d.close()
-    window.dispatchEvent(new CustomEvent('dd365:add-evidence',{detail:{code:'P0'+Math.min(3,index+1),text}}))
   }
   draw(0)
 }

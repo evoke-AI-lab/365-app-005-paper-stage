@@ -116,7 +116,9 @@ export function mediaStore(repaint) {
     let v
     try {
       if (kind === 'image') {
-        const im = await photoOf(a.url)
+        const im = await photoOf(a.url).catch((error) => {
+          throw Error(error.message === 'size' ? '相片太大，請先縮小圖片。' : '無法讀取圖片，請檢查檔案或改用 PNG 或 JPEG。')
+        })
         const scale = Math.min(1, 2560 / Math.max(im.naturalWidth, im.naturalHeight))
         a.poster = pad(
           Math.max(1, Math.round(im.naturalWidth * scale)),

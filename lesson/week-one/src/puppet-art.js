@@ -3,6 +3,7 @@ import { $, $$, on, panel, esc, tell, btn, icon, clamp } from './dom.js'
 import { pad, brush, mapPoint } from './local-studio.js'
 import { getActor } from '../../first-five/src/stage.js'
 import { removeGround, dataRect } from '../../first-five/src/paper.js'
+import { protectDrawing } from '../../first-five/src/puppet-draft.js'
 export const nick = (id) => (id === 'fish' ? '金魚' : id === 'robot' ? '機械人' : '我的畫')
 const paint = ['#14243a', '#ec4d36', '#faac25', '#148345', '#1b7cd3', '#9546aa', '#fb80ac', '#ffffff']
 function paperDoll(c) {
@@ -44,6 +45,7 @@ export function makeDoll(done) {
     pen = null,
     paths = [],
     committing = false
+  protectDrawing(d, () => pen || paths.length)
   function line(p) {
     const a = p.points
     g.beginPath()
@@ -134,6 +136,7 @@ function portrait(c, id) {
   if (!f) return
   const g = brush(c),
     r = 0.93 * Math.min(c.width / f.body.width, c.height / f.body.height)
+  g.clearRect(0, 0, c.width, c.height)
   const stamp = (l) =>
     g.drawImage(
       l,
@@ -145,6 +148,9 @@ function portrait(c, id) {
   for (const q of f.pieces) stamp(q.layer)
   stamp(f.body)
 }
+export function repaintBook(ids) {
+  $$('.pPlayers canvas').forEach((c, i) => portrait(c, ids[i]))
+}
 export function characterBook(api, done) {
   const ids = api.available()
   const d = panel(
@@ -153,7 +159,7 @@ export function characterBook(api, done) {
  <label class="pWhole"><input type="checkbox" checked> 所有場景都換上這個主角</label>`,
     'pBook',
   )
-  $$('.pPlayers canvas', d).forEach((c, i) => portrait(c, ids[i]))
+  repaintBook(ids)
   const use = async (actor, all) => {
     const ok = await api.adopt(actor, all)
     if (ok) done()

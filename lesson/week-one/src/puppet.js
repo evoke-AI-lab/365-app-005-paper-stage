@@ -104,6 +104,8 @@ export function extend(lab) {
     restore: (f, t) => f.shots.forEach((s, i) => ids.set(s, t[i])),
     paint: stage,
     refresh: update,
+    stageReady: launch,
+    resume: () => document.body.classList.contains('mvEdit') ? movie.resume() : kids.resume(),
     decorate: demoGlass,
     png: pngFile,
     reset: () => {
@@ -114,24 +116,27 @@ export function extend(lab) {
     edit: (...args) => trace && editPass(...args),
   })
   const movie = mountMovie(api)
+  // The classroom toolbar owns its shadow-root key events. The host can
+  // forward a history request while a command button has focus.
+  window.addEventListener('dd365:puppet-history', e => {
+    if ($('dialog[open]') || !api.here().ready || api.here().busy) return
+    e.preventDefault()
+    const redo = e.detail?.redo === true
+    if (document.body.classList.contains('mvEdit')) movie.history(redo)
+    else api.kidUndo(redo)?.catch?.(() => tell('未能復原這次修改，請再試一次。'))
+  })
   addScreenTest(api)
-  function launch() {
-    if (!api.here().ready) return
+  async function launch() {
     const code = location.hash.slice(1).toUpperCase()
     const original = /^P0[1-3]$/.test(code)
+    const returning = document.body.classList.contains('mvEdit') && code === 'P03' && api.here().index >= 3
     movie.show(!original)
-    if (original) api.choose(+code[2] - 1)
+    if (original && !returning && await api.prepareStage() && code === location.hash.slice(1).toUpperCase()) {
+      api.choose(+code[2] - 1)
+    }
   }
   window.addEventListener('hashchange', launch)
-  if (!api.here().ready) {
-    const o = new MutationObserver(() => {
-      if (api.here().ready) {
-        launch()
-        o.disconnect()
-      }
-    })
-    o.observe($('#app'), { attributes: true, attributeFilter: ['inert'] })
-  } else launch()
+  launch()
   return {
     getCode: () => (api.here().index < 3 ? 'P0' + (api.here().index + 1) : ''),
     leave: () => {
