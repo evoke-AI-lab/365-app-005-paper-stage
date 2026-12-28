@@ -21,6 +21,10 @@ const tracks = {
       ],
       [
         [
+          "storyboard",
+          ".mvEasy .mvBoard"
+        ],
+        [
           "time",
           ".mvTimeline"
         ]

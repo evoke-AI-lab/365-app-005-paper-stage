@@ -558,7 +558,7 @@ export const dd365Tutorial = {
       ],
       "rehearse": [
         "播放這一幕",
-        "按「播放本幕」，看看主角在哪裏停下。想改動路線，可回到「畫路線」。"
+        "按「播放本幕」，留意角色在哪裏停下。播放結束後，教學會繼續。"
       ],
       "speak": [
         "讓主角說一句話",
@@ -570,7 +570,7 @@ export const dd365Tutorial = {
       ],
       "film": [
         "連起來看",
-        "按「播放全片」，看看對白和動作是否配合。想改一幕，可以再選該幕。"
+        "按「播放全片」，看看對白與動作是否配合。播放結束後，再選要修改的一幕。"
       ],
       "watchTab": [
         "試播全片",
@@ -622,7 +622,7 @@ export const dd365Tutorial = {
       ],
       "watch": [
         "預覽影片",
-        "按播放鍵，留意片段如何接起來。拖動播放位置便可重看。"
+        "播放影片，看看各個場景怎樣連接。暫停或播放結束後，教學會繼續。"
       ],
       "export": [
         "保留可編輯版本",
@@ -631,6 +631,10 @@ export const dd365Tutorial = {
       "fileMovie": [
         "留起電影作品",
         "按「檔案」儲存可編輯的電影作品。想播放影片，才選擇匯出。"
+      ],
+      "storyboard": [
+        "排好分鏡",
+        "簡易模式每格四秒。點選另一格查看場景，或拖動分鏡改變播放次序。"
       ]
     }
   },
@@ -666,8 +670,8 @@ export const dd365Tutorial = {
         "Choose the first step, then drag from the main puppet to draw a path."
       ],
       "rehearse": [
-        "Rehearse the scene",
-        "Play this scene to see where the puppet stops. Return to the route step to change its path."
+        "Play one scene",
+        "Play this scene and notice where the character stops. The guide returns when playback ends."
       ],
       "speak": [
         "Give the puppet a line",
@@ -678,8 +682,8 @@ export const dd365Tutorial = {
         "Enter a short line, then play this scene to check the subtitle. A microphone is optional."
       ],
       "film": [
-        "Watch the whole film",
-        "Play all the scenes and check the timing of the action and subtitles. Select a scene to revise it."
+        "Watch the full story",
+        "Play the whole story. Do the lines match the action? When it ends, select a scene to edit."
       ],
       "watchTab": [
         "Watch from the start",
@@ -731,7 +735,7 @@ export const dd365Tutorial = {
       ],
       "watch": [
         "Preview the film",
-        "Press Play to see how the clips fit together. Drag the playback slider to revisit a moment."
+        "Play the film to see how the scenes fit together. The guide returns when you pause or the film ends."
       ],
       "export": [
         "Keep an editable film",
@@ -740,6 +744,10 @@ export const dd365Tutorial = {
       "fileMovie": [
         "Save the project",
         "Open Files and save the editable movie. Use export when you need a video."
+      ],
+      "storyboard": [
+        "Arrange the storyboard",
+        "In easy mode each scene lasts four seconds. Select a scene to preview it or drag to reorder the scenes."
       ]
     }
   }
