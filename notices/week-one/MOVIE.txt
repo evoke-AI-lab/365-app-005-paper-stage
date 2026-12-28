@@ -1,0 +1,78 @@
+DD365 003　我的第一部小電影
+Hand-drawn Movie Studio • Quick start
+
+在瀏覽器開啟「手繪紙偶片場」的剪接室。首次使用內置聲音時，請保持網絡連線。
+按黃色 ▶ 看看小金魚能否追上電車。
+
+簡易模式　每格 4 秒
+1　點時間軸上方的 1、2、3，選擇要編輯的一格。三格合共 12 秒。
+2　點「場景」換背景，點「角色」加主角，或用「畫筆」自己畫。
+　　拖動角色可移位，拉動角落可改變大小。按「畫路線」讓它動起來。
+3　點黃色的文字格改寫對白。格內的 ＋ 可以加入新素材。
+4　點「音樂」或「音效」。按小三角形試聽，點圖片或 ＋ 放進這格。
+　　也可以按住 ＋ 拖到另一格。選擇配樂後，按「全片用這首」就能接着播。
+5　按「播放這格」看 4 秒。按「加一格」拍下一幕，或按「複製這格」再修改。
+6　按「儲存」下載可修改的 .dd365 工作檔。「匯出」會製作有聲影片。
+
+拖動第一行的場景，整格的角色、對白和聲音會一起移動。只拖一件東西，
+它會在同一行換位置。位置已有東西，兩者便會互換。按「復原」可以還原。
+
+50 首配樂、100 段音效各有一張圖。A 和 B 是不同錄音，先試聽再選。
+短音效只播一次，剩下的時間留白。短片播完會停在最後一幅畫面。
+在「音效」按「錄旁白」，用 4 秒為角色說一句話。開始錄音時才需要咪高峰權限。
+匯入長片或錄音會先放入開頭 4 秒。要用全段，可在「進階」從「匯入」再加入原檔。
+
+再試一個故事
+按「檔案」→「試玩範例」。在「星星的晚安信」畫一條飛行路線，
+或在「誰在咕嚕叫？」替小恐龍和機械人配音。按「空白影片」可以從頭開始。
+原本的紙偶活動在「三步拍戲」。按「帶入紙偶故事」可把故事放到時間軸。
+
+進階模式
+想自由調整時間，按「進階」。拖動片段兩端改變長度，拖動圖層名稱改變前後次序。
+舊工作檔會保留原有時間。轉成每格 4 秒前，剪接室會先提示，轉換後也可以復原。
+空白鍵播放或暫停。方向鍵微調角色。按 ⌘ 或 Ctrl 加 Z 復原。
+
+關閉分頁前請儲存，作品不會自動存檔。下次按「檔案」→「開啟工作檔」繼續。
+工作檔只會保留時間軸用過的自備素材。請保留這一版剪接室，以便使用內置圖畫和聲音。
+圖片、影片和錄音在這部裝置處理。進階模式每次錄音最多 20 秒。
+每部影片最長 3 分鐘，最多 24 層、240 個片段，匯入上限合共 180 MB。
+匯出時請保持分頁開啟。影片大小為 1280 × 720，格式按瀏覽器支援而定，為 MP4 或 WebM。
+
+─────────────────────────────────────────────────────
+
+Unzip the folder and open index.html in desktop Chrome. The editor is in Traditional Chinese.
+Everything works offline. Press the yellow ▶ to watch the goldfish chase a tram.
+
+Easy mode (簡易) • Four seconds per column
+
+1. Choose a number on the timeline. Three columns make a 12-second movie.
+2. Pick a setting (場景), add a character (角色) or draw one (畫筆). Drag the character
+   into place, pull a corner to resize it or use 畫路線 to trace a path.
+3. Tap a yellow text cell to write dialogue. Tap an empty cell’s + to fill it.
+4. Choose music (音樂) or effects (音效). Press ▶ to listen. Tap the picture or + to
+   add it, or drag + to another column. For continuous music, select 全片用這首.
+5. Use 播放這格 to watch just this column. Add one with 加一格 or copy it with 複製這格.
+6. Save (儲存) downloads an editable .dd365 file. Open it with 檔案 → 開啟工作檔.
+   Export (匯出) creates a 720p MP4 or WebM with sound. Keep the tab open during export.
+
+Drag a scene to move the entire column. Drag an individual item to move it along its row.
+If both cells are full, they trade places. Use 復原 or ⌘/Ctrl + Z to undo.
+
+All 50 music tracks and 100 effects have individual pictures. The two picture charts
+show their names. A and B are different recordings. A short sound plays once, followed
+by silence. A short video holds its final frame. Under 音效, use 錄旁白 for four seconds
+of narration. Easy mode uses the first four seconds of longer imports. Switch to
+Advanced (進階) and add the original again from 匯入 to use a longer section.
+
+Open 檔案 → 試玩範例 to try the star or dinosaur. The three MP4 examples have matching
+.dd365 projects. Use 空白影片 to start fresh. 三步拍戲 opens the puppet activities.
+
+Advanced mode keeps free timing, trimming, layer order, splitting and 20-second narration.
+Older projects open with their original timing. If timings need to change to fit four-second
+columns, you can cancel the conversion or undo it. Space plays or pauses. Arrows nudge a character.
+
+Save before closing the tab. There is no autosave. Projects include imported files used on
+the timeline and refer to built-in art and sounds by ID. Keep this editor version.
+Photos, videos and voice stay on the device. Microphone access is requested when recording
+starts. Maximums are 3 minutes, 24 layers, 240 clips and 180 MB of imports per film.
+See MEDIA.md for art, recording and software credits.

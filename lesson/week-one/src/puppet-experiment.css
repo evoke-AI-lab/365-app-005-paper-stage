@@ -1,0 +1,67 @@
+body.puppet .wpanel.ptTheatre {
+ width:min(1080px, calc(100vw - 20px)); max-width:none; color:#30243d;
+ background:#fff8ec; border:1px solid #fde8c9; border-radius:22px;
+ font:500 16px/1.5 system-ui,sans-serif; height:fit-content; max-height:calc(100dvh - 24px);
+}
+.ptTheatre .whead {background:#311b37; color:#fff3d5;border-bottom:3px solid #eca756;padding:13px 20px}
+.ptTheatre .whead :is(h2,button) {color:inherit}
+.ptTheatre .wbody {padding:16px 22px; overflow:auto;display:block}
+.ptTheatre [hidden] {display:none!important}
+.ptLead,.ptRail,.ptVote,.ptActions,.ptChoices {display:flex;align-items:center;gap:14px}
+.ptLead {margin-bottom:14px;font-size:clamp(16px,2vw,21px);font-weight:730}
+.ptLead strong {padding:4px 10px;border-radius:6px;background:#fbde9f;color:#633521;font-size:14px;white-space:nowrap}
+.ptStage {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ptStage figure {margin:0;background:#311b37;position:relative;border-radius:12px;overflow:hidden}
+.ptStage canvas {width:100%;height:auto;display:block;aspect-ratio:16/9}
+.ptStage figcaption {position:absolute;top:10px;left:10px;color:#fff4dd;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:bold;background:#291833eb;border-radius:22px;padding-right:10px}
+.ptStage figcaption:has(span:empty) {padding-right:0;gap:0}
+.ptStage figcaption b {display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#2b193b;background:#ffcf7d}
+.ptStage figure+figure b {background:#87e6d7}
+.ptTheatre .wbody button {min-height:46px;box-sizing:border-box;background:#fffcf4;font:700 16px/1.3 system-ui;color:#422443;padding:8px 16px;border:1px solid #c8b3a4;border-radius:12px;cursor:pointer;touch-action:manipulation}
+.ptTheatre .wbody button:hover:not(:disabled){border-color:#884f23;box-shadow:0 1px 3px #6b332d42}
+.ptTheatre .wbody button:disabled {opacity:.6;cursor:default}
+.ptTheatre .wbody .ptRail button,.ptTheatre .wbody button[aria-pressed=true] {color:#fff4d8;background:#4f285e;border-color:#4f285e}
+.ptTheatre .wbody .ptRail button {min-width:102px}
+.ptRail {padding:12px 0}
+.ptRail>div {display:flex;align-items:center;gap:12px;flex:1}
+.ptRail output {min-width:88px;font:600 14px/1.2 system-ui;font-variant-numeric:tabular-nums;text-align:center}
+.ptTheatre input[type=range] {display:block;accent-color:#934268;width:100%;min-width:0;min-height:36px;margin:0;cursor:pointer}
+.ptVote,.ptEdit {background:#ffefd8;border-radius:16px;padding:16px}
+.ptVote {flex-wrap:wrap;justify-content:center;gap:8px 24px}
+.ptTheatre .wbody small {display:block;color:#745439;line-height:1.45;font-size:14px}
+.ptVote>div,.ptChoices>div>div {display:flex;gap:8px}
+.ptEdit p {margin:0 0 10px;color:#342138;font-weight:bold}
+.ptChoices {align-items:stretch;gap:5%}
+.ptChoices>label,.ptChoices>div {flex:1;font-weight:700;min-width:0}
+.ptChoices label output {color:#883554}
+.ptChoices>div {display:flex;align-items:center;gap:14px}
+.ptChoices>div>div {flex:1}
+.ptChoices>div>div button {flex:1;padding:6px;white-space:nowrap}
+.ptActions {justify-content:flex-end}
+.ptTheatre .wbody .ptActions button:last-child {color:white;background:#126059;border-color:#126059}
+.ptHint {margin:4px 0 10px}
+@media(max-width:740px) {
+ .ptTheatre .wbody {padding:12px}
+ .ptRail>div {flex-wrap:wrap;justify-content:center;gap:0}
+ .ptTheatre .wbody button {font-size:15px;padding:8px}
+ .ptLead {gap:8px;font-size:16px}
+ .ptStage {gap:6px}
+ .ptStage figcaption {font-size:12px;top:4px;left:4px}
+ .ptStage figcaption b {height:24px;width:24px}
+ .ptChoices {display:grid;grid-template-columns:minmax(0,1fr)}
+ .ptVote,.ptEdit {padding:12px}
+ .ptActions {gap:8px}
+ .ptActions>* {flex:1}
+ .ptTheatre .wbody .ptRail button {min-width:84px}
+}
+@media(max-width:560px) and (min-height:700px) {
+ .ptStage {grid-template-columns:minmax(0,1fr);max-width:min(38dvh,100%);margin:auto}
+ .ptTheatre:has(.ptVote[hidden]) .ptStage {grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%}
+}
+.w1 .ptTheatre .wbody button:is(:focus-visible,:hover):not(:disabled){background:#fbe2b0;color:#351c37}
+.w1 .ptTheatre .wbody .ptRail button:is(:focus-visible,:hover):not(:disabled),
+.w1 .ptTheatre .wbody button[aria-pressed=true]:is(:focus-visible,:hover){color:#fff9ef;background:#673673}
+.w1 .ptTheatre .wbody .ptActions button:last-child:is(:focus-visible,:hover){color:white;background:#08463f}
+.ptTheatre .wbody button:focus-visible,.ptTheatre .wbody input:focus-visible{outline:3px solid #2864ae;outline-offset:3px}
+.ptEdit .ptFirst {display:inline-block;font-size:13px;letter-spacing:.06em;color:#6b3827;background:#ffe0a4;padding:3px 8px;border-radius:6px;margin-right:7px}
+.ptEdit .ptChoices {border-top:1px solid #d8bd95;padding-top:11px}

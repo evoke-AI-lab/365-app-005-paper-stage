@@ -69,18 +69,22 @@ export function animateTrail(track, duration, base, fn, bounds) {
     return [limit(x, marginX, 1280 - marginX), limit(y, marginY, 596 - marginY)]
   }
   const raw = Array.from({ length: n + 1 }, (_, i) => sample(i / n))
-  let phase = 0
+  let phase = 0,
+    facing = base.flip
   for (let i = 0; i <= n; i++) {
     const [x, y] = raw[i],
       prev = raw[Math.max(0, i - 1)],
       a = raw[Math.max(0, i - 3)],
       b = raw[Math.min(n, i + 3)]
+    const dx = b[0] - a[0]
+    if (dx > 8) facing = 1
+    else if (dx < -8) facing = -1
     const len = Math.hypot(x - prev[0], y - prev[1])
     phase += len * 0.033
-    const speed = limit(Math.hypot(b[0] - a[0], b[1] - a[1]) / 42, 0, 1)
+    const speed = limit(Math.hypot(dx, b[1] - a[1]) / 42, 0, 1)
     const strength = Math.min(1, i / 5, (n - i) / 5)
     const rot =
-      limit((b[1] - a[1]) * 0.0029 * base.flip, -0.245, 0.245) * strength + Math.sin(phase) * 0.028 * speed
+      limit((b[1] - a[1]) * 0.0029 * facing, -0.245, 0.245) * strength + Math.sin(phase) * 0.028 * speed
     const angles = base.angles.map((v, j) =>
       track.actor === 'fish'
         ? (j === 2 ? 0.275 * Math.sin(phase - 0.73) : 0.58 * (j === 0 ? 1 : -1) * Math.sin(phase)) * speed
@@ -88,7 +92,7 @@ export function animateTrail(track, duration, base, fn, bounds) {
           ? 0.54 * (j ? 1 : -1) * Math.cos(phase) * speed
           : v,
     )
-    frames.push({ ...base, x, y, z: scale, rot, at: (duration * i) / n, angles })
+    frames.push({ ...base, flip: facing, x, y, z: scale, rot, at: (duration * i) / n, angles })
   }
   return { ...track, frames }
 }

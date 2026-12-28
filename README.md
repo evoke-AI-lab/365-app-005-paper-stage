@@ -1,4 +1,14 @@
-# 005　手繪紙偶片場 / Paper Puppet Stage
+# 003　手繪紙偶片場 / Paper Puppet Stage
+
+**2027-01-03　07:00　香港時間 / Hong Kong time**　·　[教師備課 / Teach](http://localhost:3651/?prepare=20#P01) · [學生預覽 / Student](http://localhost:3651/?ddstep=2#P01)　[三步拍戲](http://localhost:3651/#P01) · [剪接室](http://localhost:3651/#movie)
+
+「003」是公開日序。網址、儲存庫及舊作品沿用原有識別碼。調整日期時，只改 [日序資料](lesson/release.json)，並更新檢查和說明。正式時間由入口網站管理。
+
+剪接室有 50 首配樂及 100 段音效，首次播放時才載入。[錄音使用說明](notices/week-one/MEDIA.md)另列於程式碼的 MIT 授權以外。
+
+The 50 scores and 100 effects load on demand. Read the [separate recording notice](notices/week-one/MEDIA.md) before reusing audio.
+
+Day 003 is the public number. Keep the registered URL, repository and file identity stable. Edit the [release data](lesson/release.json), documentation and test together when rescheduling. Only the portal controls when the app opens.
 
 繪畫紙偶、移動角色、錄下對白，把想像的故事變成可重播的小電影。
 
@@ -50,7 +60,8 @@ MIT 適用於程式碼。第三方程式、標誌、示例錄音、圖像和教�
 
 1. 進入「說一句」錄製對白的步驟。開啟「教學」，選擇時間及提問，投影一條問題。結束投影後檢查剛才的操作是否保留。
 2. 「派題」只分享預設的活動和步驟。在同一裝置試用時可以列印任務紙。連結沿用入口的登入要求。
-3. 學生在「檔案」另存 `.dd365card`。這是三欄短答，作品本身須使用原有儲存或匯出方式。經學校原有渠道收回檔案後，在「看回應」開啟同一活動的學習卡，最多 50 張。
+3. 請學生在「回答」中下載這一題的功課 PDF，確認已找到檔案，再經學校指定渠道交回原檔。在「教學」→「看功課」可開啟同款活動的功課，最多 50 份。
+4. 下次續做請在「檔案」另行儲存進度。取消下載後提示會保留，找到最新作品檔才確認。派題不會傳送個人作品或令學生頁自動翻頁。
 
 教師桌和活動共用分頁，沒有獨立權限。只分享題目視窗。使用同頁投影時，先停止分享螢幕再返回回應。完成後清除回應、關閉分頁，並按校方指引處理已下載的檔案。
 
@@ -60,7 +71,8 @@ MIT 適用於程式碼。第三方程式、標誌、示例錄音、圖像和教�
 
 1. Move the goldfish towards the tram. Repeat, changing only the pause. Open Teach, pick a duration and project a prompt. Return to the activity and check that the last change is still there.
 2. Assign shares the preset and the step only. Print a task sheet for a local trial. Portal links keep the existing sign-in requirements.
-3. In Files, save a `.dd365card` separately from any native project or export. Collect the three short answers through the school's existing channel. Review opens up to 50 cards for the same activity and view.
+3. Download the response PDF, check Downloads and return the original through the school’s normal channel. Teach → Review accepts up to 50 responses from this activity.
+4. Save your editable work separately in Files. Confirm only after finding the latest file. Assigning a step never sends the project or moves a student’s page as the board advances.
 
 The desk shares this tab with the learner and has no role gate. Share only the question window. Stop screen sharing before returning to responses. Clear responses, close the tab and handle downloaded files according to the school's policy.
 
