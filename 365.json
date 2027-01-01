@@ -41,5 +41,104 @@
   "languages": [
     "zh",
     "en"
-  ]
+  ],
+  "guide": {
+    "search": {
+      "zh-HK": [
+        "故事創作",
+        "說話訓練",
+        "看圖說故事",
+        "動畫製作",
+        "音效",
+        "配音",
+        "分鏡",
+        "場景轉換",
+        "對白",
+        "小電影",
+        "視聽語言",
+        "電車",
+        "紙偶劇"
+      ],
+      "en": [
+        "storytelling",
+        "oral language",
+        "animation",
+        "puppet theatre",
+        "sound effects",
+        "dialogue",
+        "storyboard",
+        "visual literacy",
+        "sequence",
+        "Hong Kong tram",
+        "character movement",
+        "digital storytelling"
+      ]
+    },
+    "classroom": {
+      "zh-HK": "兩人一組。先靜音播放金魚趕電車的四秒片段，請觀眾寫下牠想去哪裏。導演保持畫面和路線不變，先配水花聲，再換電車鈴。每次都問觀眾「你聽到甚麼？所以你猜接着會發生甚麼？」\n\n兩人交換角色，複製第一格，再為第二格選場景和一句對白。播完八秒小電影，請另一組指出是哪一個聲音或動作令他們猜到結局。",
+      "en": "Work in pairs. Play the four-second tram scene in silence. The viewer writes down where the goldfish might be heading. Keep the picture and path still between takes. Play one with a splash, then one with the tram bell. Each time, ask the viewer what they heard and what they expect to happen next.\n\nSwap roles. Duplicate the shot, choose a setting for the second shot and add one line of dialogue. Show the eight-second film to another pair. Ask them to name the sound or movement that helped them predict the ending."
+    },
+    "faq": [
+      {
+        "question": {
+          "zh-HK": "金魚跳過了車門，怎樣讓牠停下來？",
+          "en": "How do I stop the fish at the door?"
+        },
+        "answer": {
+          "zh-HK": "選「畫路線」，畫一條弧線，在車門前放手。用「播放這格」檢查終點，再試一次。",
+          "en": "Choose Draw path and finish the arc at the door. Play the shot to see where the fish stops. Adjust the end of the path and play it again."
+        }
+      },
+      {
+        "question": {
+          "zh-HK": "要逐格畫出動作嗎？",
+          "en": "Does each frame need a new drawing?"
+        },
+        "answer": {
+          "zh-HK": "不用。畫好一條路線，角色就會跟着移動。想轉場時，複製這格再換場景。",
+          "en": "No. The character follows the path you draw. For a change of scene, duplicate the shot and switch sets."
+        }
+      },
+      {
+        "question": {
+          "zh-HK": "下次可以修改已匯出的影片嗎？",
+          "en": "Which file should I keep for editing later?"
+        },
+        "answer": {
+          "zh-HK": "用「檔案」內的「儲存進度」另外下載作品檔，下次選「開啟舊作」。匯出的影片用來播放。",
+          "en": "Use Files → Save progress to download an editable project. Choose Open project next time. Keep the exported film for playback."
+        }
+      }
+    ],
+    "materials": [
+      {
+        "name": {
+          "zh-HK": "學生工作紙 · 繁中一頁（PDF · 583 KB）",
+          "en": "Student sheet · Traditional Chinese, 1 page (PDF · 583 KB)"
+        },
+        "url": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-005-paper-stage/53676f5859484138db551678daac5dd68bf66ab2/catalogue/print/003-student-zh-HK.pdf"
+      },
+      {
+        "name": {
+          "zh-HK": "學生工作紙 · 英文一頁（PDF · 367 KB）",
+          "en": "Student sheet · English, 1 page (PDF · 367 KB)"
+        },
+        "url": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-005-paper-stage/53676f5859484138db551678daac5dd68bf66ab2/catalogue/print/003-student-en.pdf"
+      },
+      {
+        "name": {
+          "zh-HK": "教師參考 · 繁中一頁（PDF · 851 KB）",
+          "en": "Teacher notes · Traditional Chinese, 1 page (PDF · 851 KB)"
+        },
+        "url": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-005-paper-stage/53676f5859484138db551678daac5dd68bf66ab2/catalogue/print/003-teacher-zh-HK.pdf"
+      },
+      {
+        "name": {
+          "zh-HK": "教師參考 · 英文一頁（PDF · 512 KB）",
+          "en": "Teacher notes · English, 1 page (PDF · 512 KB)"
+        },
+        "url": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-005-paper-stage/53676f5859484138db551678daac5dd68bf66ab2/catalogue/print/003-teacher-en.pdf"
+      }
+    ]
+  }
 }
