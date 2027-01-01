@@ -1,3 +1,4 @@
+import { activityText } from '../../../../lib/i18n.ts'
 import { $, $$, esc, tell, icon } from '../dom.js'
 import { button, events, drag, activeAttr, kindIcon } from './ui.js'
 import { stickerGroups, places, cards, thumb } from './renderer.js'
@@ -219,7 +220,7 @@ export function shelf(s, host) {
         esc(query) +
         '"></label>' +
         '<select aria-label="聲音分類"><option value="">全部分類</option>' +
-        kinds.map((g) => '<option ' + (g === filter ? 'selected' : '') + '>' + esc(g) + '</option>').join('') +
+        kinds.map((g) => '<option value="' + esc(g) + '" ' + (g === filter ? 'selected' : '') + '>' + esc(g) + '</option>').join('') +
         '</select></div>' +
         (s.p.easy
           ? '<p class="mvTip mvListenTip">' +
@@ -349,7 +350,11 @@ export function shelf(s, host) {
   function repaint() {
     for (const el of $$('[data-asset] canvas', host)) {
       const asset = choices[el.parentElement.dataset.asset]
-      if (asset) thumb(el, asset, s.media)
+      if (!asset) continue
+      const tile = section === 'type'
+        ? { ...asset, text: activityText(s.host.lang, asset.text) }
+        : asset
+      thumb(el, tile, s.media)
     }
   }
   return {

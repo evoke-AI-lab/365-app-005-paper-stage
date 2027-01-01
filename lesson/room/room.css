@@ -280,6 +280,10 @@ p {
   font-size: 14px;
   white-space: nowrap;
 }
+.global .ix:disabled {
+  color: var(--dim);
+  opacity: 0.72;
+}
 .global .lang {
   font-size: 14px;
   width: 44px;
@@ -451,9 +455,6 @@ p {
   .line.noStageNav {
     min-height: 53px;
     padding: 4px 10px;
-  }
-  .global .redo {
-    display: none;
   }
 }
 @container (width < 510px) {
@@ -1956,7 +1957,7 @@ textarea::placeholder {
 }
 
 /* On small phones leave the full title readable. The corner chevron covers the icon margin,
-   never the label. Preserve the four full-size hit areas in the same order. */
+   never the label. Preserve the full-size hit areas in the same order. */
 .line .name b,
 .line .name.opensMenu b {
   white-space: normal;

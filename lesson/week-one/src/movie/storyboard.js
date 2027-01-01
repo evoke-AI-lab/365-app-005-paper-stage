@@ -65,6 +65,7 @@ function cell(c, name, tab, i, selected) {
     c.id +
     '"' +
     pos +
+    (c.kind === 'text' || c.file ? ' data-learner-text' : '') +
     ' aria-label="' +
     prefix +
     esc(title) +

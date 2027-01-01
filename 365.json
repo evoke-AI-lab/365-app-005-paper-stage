@@ -5,12 +5,12 @@
     "en": "Paper Puppet Stage"
   },
   "tagline": {
-    "zh-HK": "金魚怎樣追上最後一班電車？",
-    "en": "How can a goldfish catch the last tram?"
+    "zh-HK": "小金魚跳過了電車門！畫條弧線讓牠趕上車，配上叮叮聲，再剪出一齣八秒小電影。",
+    "en": "The goldfish missed the tram door! Draw a new path, add a bell and make an eight-second film in two shots."
   },
   "description": {
-    "zh-HK": "繪畫紙偶、移動角色、錄下對白，把想像的故事變成可重播的小電影。",
-    "en": "Draw a puppet, move it across the stage and record a voice to turn a story into a short film."
+    "zh-HK": "小金魚想上電車，一跳卻跳過了車門。要牠在門前停下來，你會在哪裏放手？\n\n選「電車夜遊」，把小金魚拖上舞台。試一次「跳高」，再親手畫一條路線。保留同一段畫面，分別配上水花聲和電車鈴，請同伴猜猜發生了甚麼。\n\n複製第一格，把下一幕搬到海旁。為兩格各寫一句對白，再播放這八秒的故事。匯出的影片可供全班觀看，另存的作品檔則可留待下次改動。",
+    "en": "A goldfish wants to catch a Hong Kong tram. One big jump takes it past the door. Where would you finish the jump?\n\nChoose Night tram, drag the goldfish onto the stage and try Jump. Draw a different route to the door. Play the same shot with a splash, then a tram bell. Ask a partner what they think happened each time.\n\nDuplicate the shot and move the story to the seafront. Give each shot a line of dialogue and play the eight-second film. Export the film to show the class and save the editable project separately for another day."
   },
   "audiences": [
     "teacher",
@@ -27,9 +27,19 @@
   "usesAi": false,
   "licence": "MIT",
   "repoUrl": "https://github.com/evoke-AI-lab/365-app-005-paper-stage",
-  "author": "DD365",
+  "author": "Open Starling 365",
   "screenshots": [
-    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-005-paper-stage/main/catalogue/preview.webp"
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-005-paper-stage/main/catalogue/cover.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-005-paper-stage/main/catalogue/tram.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-005-paper-stage/main/catalogue/place.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-005-paper-stage/main/catalogue/draw.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-005-paper-stage/main/catalogue/bell.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-005-paper-stage/main/catalogue/two.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-005-paper-stage/main/catalogue/english.webp"
   ],
-  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-005-paper-stage/main/catalogue/icon.png"
+  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-005-paper-stage/main/catalogue/icon.png",
+  "languages": [
+    "zh",
+    "en"
+  ]
 }

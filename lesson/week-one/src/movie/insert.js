@@ -1,3 +1,4 @@
+import { activityText } from '../../../../lib/i18n.ts'
 import { $, tell, pngFile } from '../dom.js'
 import { filePicker, takeVoice, pad } from '../local-studio.js'
 import { frameAt } from '../../../first-five/src/timeline.js'
@@ -81,7 +82,7 @@ function insert(s, a, where) {
       const existing = !extra && inBlock(p, 'text', start)
       Object.assign(attrs, {
         style: a.style,
-        text: existing?.kind === 'text' ? existing.text : a.text,
+        text: existing?.kind === 'text' ? existing.text : activityText(s.host.lang, a.text),
         y: { sub: 610, title: 350, talk: 188, note: 176 }[a.style],
       })
     }
@@ -139,7 +140,7 @@ function insert(s, a, where) {
   if (text)
     Object.assign(attrs, {
       style: a.style,
-      text: a.text,
+      text: activityText(s.host.lang, a.text),
       y: { sub: 610, title: 350, talk: 188, note: 176 }[a.style],
     })
   if (a.kind === 'drawing') attrs.drawing = a.drawing
@@ -258,7 +259,7 @@ export function insertions(s, api) {
       if (!(await s.canReplace('開啟另一部電影'))) return
       const p = await s.media.restore(project)
       s.reset(p, true)
-      tell('已開啟「' + p.name + '」。')
+      tell(s.host.closest('[lang]')?.lang === 'en' ? activityText('en', '已開啟作品') + ' · ' + p.name : '已開啟「' + p.name + '」。')
     })
   async function ingest(files, where, voice = false) {
     if (files.length === 1 && /\.dd365(?:-\d+)?$/i.test(files[0].name)) return open(files[0])

@@ -1,3 +1,4 @@
+import { activityText } from '../../../../lib/i18n.ts'
 import { $, tell, panel, esc, dl, pngFile, icon, confirmBox } from '../dom.js'
 import { button, events, relabel } from './ui.js'
 import { showLimit } from '../../../first-five/src/puppet-fields.js'
@@ -159,12 +160,37 @@ function fileDialog(s, actions) {
   )
   const input = $('input', d)
   showLimit(input, 'movieNameLimit')
-  if (!s.ready) {
-    input.disabled = true
-    for (const button of d.querySelectorAll('[data-m]:not([data-m=open])')) button.disabled = true
+  function syncActions() {
+    input.disabled = !s.ready
+    for (const action of d.querySelectorAll('[data-m]')) {
+      const name = action.dataset.m
+      const needsFrames = name === 'still' || name === 'export'
+      action.disabled = (name !== 'open' && !s.ready) || (needsFrames && !length(s.p))
+    }
   }
-  if (!length(s.p)) {
-    for (const button of d.querySelectorAll('[data-m=still],[data-m=export]')) button.disabled = true
+  syncActions()
+  if (!s.ready) {
+    // The stage retry button sits behind this modal. Let a failed asset load
+    // recover in place while keeping Open available for local projects.
+    const retry = document.createElement('button')
+    retry.type = 'button'
+    retry.className = 'mvBtn mvAccent'
+    retry.dataset.retryArt = ''
+    retry.textContent = '重新載入素材'
+    input.closest('label').after(retry)
+    retry.onclick = async () => {
+      retry.disabled = true
+      const ready = await s.prepare()
+      if (!d.open) return
+      syncActions()
+      if (ready) {
+        retry.remove()
+        input.focus()
+      } else {
+        retry.disabled = false
+        tell('未能載入素材，請再試一次。')
+      }
+    }
   }
   input.onchange = () => s.rename(input.value)
   input.onkeydown = (e) => {
@@ -193,6 +219,13 @@ export function mountMovie(api) {
   const movieReceipt=downloadReceipt('movie')
   let lastRevision='0/0'
   const p = examples(library, true)[0].film
+  // Localise the supplied example once. Loaded and edited captions are content.
+  if (document.documentElement.lang === 'en') {
+    p.name = activityText('en', p.name)
+    for (const clip of p.clips) if (clip.kind === 'text') {
+      clip.name = clip.text = activityText('en', clip.text)
+    }
+  }
   const old = $('.puppetdesk'),
     host = document.createElement('section'),
     bar = document.createElement('div')

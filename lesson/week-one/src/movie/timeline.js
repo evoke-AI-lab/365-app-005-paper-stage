@@ -156,6 +156,7 @@ export function timeline(s, host) {
       '<button type="button" class="mvClip mvC-' +
       kind +
       size +
+      (c.kind === 'text' || c.file ? '" data-learner-text="true' : '') +
       '" data-clip="' +
       c.id +
       '" style="left:' +
