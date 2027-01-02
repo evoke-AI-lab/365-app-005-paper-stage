@@ -234,7 +234,9 @@ export function inspector(s, host, updateDirty) {
       (isAudio(c)
         ? soundPicture(c.art) || icon(kindIcon(c.kind), 23)
         : '<canvas width="104" height="90"></canvas>') +
-      '</div><div><h2 title="' +
+      '</div><div><h2' +
+      (c.kind === 'text' || c.file ? ' data-learner-text' : '') +
+      ' title="' +
       esc(title) +
       '">' +
       esc(title) +
