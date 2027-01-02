@@ -35,3 +35,21 @@ it('keeps the stage and all 150 sound pictures within the host image budget', as
   expect(Math.max(...sizes)).toBeLessThan(1_000_000)
   expect(sizes.reduce((a,b)=>a+b,0)).toBeLessThan(4_990_000)
 })
+
+it.each([['F02a', 2.008], ['F02b', 2.01]] as const)(
+  'keeps two distinct tram strikes and the saved clip length for %s',
+  (id, duration) => {
+    const clip = tracks.find(t => t.id === id)!
+    expect(clip.duration).toBe(duration)
+    const windowPeak = (start: number, end: number) =>
+      Math.max(...clip.peaks.slice(Math.floor(start / duration * clip.peaks.length),
+        Math.ceil(end / duration * clip.peaks.length)))
+    const first = windowPeak(0, 0.075)
+    const valley = windowPeak(0.21, 0.25)
+    const second = windowPeak(0.255, 0.38)
+    expect(first).toBeGreaterThan(65)
+    expect(second).toBeGreaterThan(60)
+    expect(valley).toBeLessThan(Math.min(first, second) * 0.65)
+    expect(windowPeak(1.3, 1.9)).toBeLessThan(10)
+  },
+)
