@@ -69,6 +69,8 @@ const instructions = tips([
 ])
 frame({
   tools:
+    btn('undo', '復原', 'Undo2', 'sq flat', 'disabled') +
+    btn('redo', '重做上一步', 'Redo2', 'sq flat', 'disabled') +
     btn('addActor', '加紙偶', 'UserRoundPlus', 'collapse') +
     btn('export', '匯出', 'Download', 'primary collapse'),
   instructions,
@@ -80,11 +82,10 @@ frame({
     btn('again', '重開電車故事', 'RefreshCcw') +
     '<div class="rule"></div>' +
     btn('script', '三句故事靈感', 'Sparkles') +
-    btn('library', '整理角色庫', 'Trash2') +
-    btn('redo', '重做上一步', 'Redo2'),
+    btn('library', '整理角色庫', 'Trash2'),
   body: `<div class="frame puppetdesk">
  <div class="spread storyhead"><div class="line"><h2 id="sceneName">電車夜遊</h2><span id="take" class="pill"></span></div>
- <div class="line">${btn('undo', '復原', 'Undo2', 'sq flat')}${btn('screen', '全幕預覽', 'Expand', 'sq flat')}${btn('watch', '播放全片', 'Play', 'tint')}</div></div>
+ <div class="line">${btn('screen', '全幕預覽', 'Expand', 'sq flat')}${btn('watch', '播放全片', 'Play', 'tint')}</div></div>
  <div class="stagegrid"><div class="playarea">
  <div class="proscenium"><canvas id="stage" width="1280" height="720" aria-label="操偶舞台，拖動身體或者關節" tabindex="0"></canvas><div id="recordBadge" role="timer" hidden></div>
  <button id="stopper" data-do="stop" aria-describedby="recordBadge" hidden>${ic('Square', 16)} <span>停止</span></button></div>
@@ -136,11 +137,18 @@ const active = new Map(),
 const safeLabel = (a) =>
   a === 'fish' ? '金魚' : a === 'robot' ? '機械人' : '紙偶 ' + (film.actors.findIndex((b) => b.id === a) + 1)
 const snapshot = () => ({ film: structuredClone(film), index, t, who, tokens: projection?.identities(film) })
+// A caption can commit on blur without rebuilding the stage. Publish both
+// stack states at the point they change, independently of a repaint.
+function syncHistory() {
+  $('[data-do=undo]').disabled = !past.length
+  $('[data-do=redo]').disabled = !future.length
+}
 function commit(s) {
   if (s) {
     past.push(s)
     if (past.length > 18) past.shift()
     future = []
+    syncHistory()
     touch()
   }
 }
@@ -159,6 +167,7 @@ async function undo(redo = false) {
   }
   b.push(snapshot())
   const q = a.pop()
+  syncHistory()
   ;({ film, t, index, who } = q)
   if (q.tokens) projection?.restore(film, q.tokens)
   await prepActors(film.actors)
@@ -232,7 +241,6 @@ function refresh() {
     waveform(c.getContext('2d'), s.audio)
   }
   $$('.locations button').forEach((b) => b.setAttribute('aria-pressed', String(s.bg === b.dataset.place)))
-  $('[data-do=undo]').disabled = !past.length
   paintWho()
   render()
   renderReel()
@@ -325,7 +333,6 @@ $('#line').onblur = () => {
   if (captionStart && captionStart.film.shots[captionStart.index].line !== shot().line) {
     commit(captionStart)
     renderReel()
-    $('[data-do=undo]').disabled = false
   }
   captionStart = null
 }
@@ -850,6 +857,7 @@ async function replace(next, empty = false) {
   film = next
   past = []
   future = []
+  syncHistory()
   touch(false)
   switchShot(0, empty ? 0 : next.shots[0].duration / 2)
 }

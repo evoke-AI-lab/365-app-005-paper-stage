@@ -1,3 +1,4 @@
+import { bindActivityLabels } from './activity-labels.mjs'
 import { createTour } from './tour.mjs'
 import { text, mins, clockValue, prepTime, lessonAt } from './model.mjs'
 import { historyKey, nativeFor } from './native.mjs'
@@ -7,7 +8,7 @@ import { sheetPDF } from './sheet-pdf.mjs'
 import { boardSession } from './board.mjs'
 import { glyph } from './glyphs.mjs'
 import { graphicsURL, modeFor } from './graphics.mjs'
-import { dd365Texts, dd365Lessons } from '../../lib/i18n.ts'
+import { dd365Texts, dd365Lessons, activityText } from '../../lib/i18n.ts'
 import { skin, light, night, icon } from './skin.mjs'
 
 const stepKey = ['ask', 'doIt', 'explain']
@@ -82,7 +83,7 @@ export function mount(view, spec) {
     `<button type="button" class="row ${cl}" data-kit="${k}"><i>${glyph(sym, 21)}</i><strong>${esc(title)}${sub ? ' <small>' + esc(sub) + '</small>' : ''}</strong>${glyph('go', 16)}</button>`
   const caption = (x) => esc(x[lang])
   const img = (cls = '') => `<img src="${icon}" alt="" class="icon ${cls}">`
-  const mark = (dark = false) => `<img src="${dark ? night : light}" class="logo" alt="DD365">`
+  const mark = (dark = false) => `<img src="${dark ? night : light}" class="logo" alt="Open Starling 365">`
   const dots = (x, i) => `<span class="tag ${i ? 'alt' : ''}">${x}</span>`
   const pageURL = () =>
     review || location.protocol === 'file:'
@@ -243,22 +244,24 @@ export function mount(view, spec) {
       head.setAttribute(attr, a.id)
     }
     const nav = native.tabs(cfg)
-    const canUndo = native.has(cfg.undo),
+    const hasUndo = native.has(cfg.undo),
+      hasRedo = native.has(cfg.redo),
       undoEnabled = native.can(cfg.undo),
-      redo = native.can(cfg.redo)
+      redoEnabled = native.can(cfg.redo)
     for (const item of nav) {
+      item.label = activityText(lang, item.label)
       if (a.id === '026' && item.route === 'd:home') item.label = t.chapters
       if (a.id === '012' && document.body.dataset.view === 'live' && item.route.includes('nav:editor'))
         item.active = false
     }
     const dirty = unsaved()
     const fileLabel = t.files + (dirty ? ' · ' + t.stillWorking : '')
-    // Preserve focus and scroll position when the first edit enables Undo.
-    // Replacing the whole header can shift a short WebKit window by a full row.
-    const key = JSON.stringify([lang, nav, canUndo, !!other, short.matches])
+    // Keep both targets stationary. An empty history stack disables its button
+    // without putting the opposite action under the user's pointer.
+    const key = JSON.stringify([lang, nav, hasUndo, hasRedo, !!other, short.matches])
     if (key === last) {
-      if (canUndo) resolveRoute(rail, 'undo').disabled = !undoEnabled
-      resolveRoute(rail, 'redo').hidden = !redo
+      if (hasUndo) resolveRoute(rail, 'undo').disabled = !undoEnabled
+      if (hasRedo) resolveRoute(rail, 'redo').disabled = !redoEnabled
       const files = resolveRoute(rail, 'files')
       files.classList.toggle('needsSave', dirty)
       if (files.title !== fileLabel) {
@@ -270,13 +273,14 @@ export function mount(view, spec) {
     last = key
     const focussed = rail.activeElement?.dataset.kit
     currentNav = nav
-    const undo = canUndo
+    const undo = hasUndo
       ? ib('undo', t.undo, 'undo', '', undoEnabled ? '' : 'disabled')
       : ib('restart', t.restart, 'again')
+    const redo = hasRedo ? ib('redo', t.redo, 'redo', '', redoEnabled ? '' : 'disabled') : ''
     const quick = a.type === 'lab'
       ? button('lab', t.lab, 'card', 'quick', 'aria-haspopup="dialog" title="' + t.lab + '" aria-label="' + t.lab + '"')
       : ''
-    const control = `<div role="group" class="global" aria-label="${t.common}">${undo}${ib('redo', t.redo, 'redo', 'redo', redo ? '' : 'hidden')}${quick}${button('files', t.files, 'file', 'tool' + (dirty ? ' needsSave' : ''), 'aria-haspopup="dialog" title="' + fileLabel + '" aria-label="' + fileLabel + '"')}${button('tour', t.tutorial, 'tour', 'tool teacher tourButton', 'aria-haspopup="dialog" aria-pressed="false" title="' + esc(t.tutorial) + '" aria-label="' + esc(t.tutorial) + '"')}<button type="button" data-kit="language" title="${t.lang}" aria-label="${t.language} · ${t.lang}" class="lang">${t.language}</button></div>`
+    const control = `<div role="group" class="global" aria-label="${t.common}">${undo}${redo}${quick}${button('files', t.files, 'file', 'tool' + (dirty ? ' needsSave' : ''), 'aria-haspopup="dialog" title="' + fileLabel + '" aria-label="' + fileLabel + '"')}${button('tour', t.tutorial, 'tour', 'tool teacher tourButton', 'aria-haspopup="dialog" aria-pressed="false" title="' + esc(t.tutorial) + '" aria-label="' + esc(t.tutorial) + '"')}<button type="button" data-kit="language" title="${t.lang}" aria-label="${t.language} · ${t.lang}" class="lang">${t.language}</button></div>`
     bar.innerHTML = `<div class="line ${nav.length ? '' : 'noStageNav'}" data-count="${nav.length}">
    <div class="lockup">${review ? `<a class="logolink" href="../../index.html#day-${a.day}" target="_blank" rel="noopener noreferrer" aria-label="${t.back}">${mark(a.dark)}</a>` : `<span class="logolink">${mark(a.dark)}</span>`}
     <button type="button" class="name" data-kit="about" title="${t.about}" aria-description="${t.about}" aria-haspopup="dialog">${img()}<span><small>${a.day} <i></i> ${caption(a.subject)}</small><b>${caption(a.title)}</b></span>${glyph('down', 15)}</button></div>
@@ -545,7 +549,7 @@ export function mount(view, spec) {
       'printPane', 'printBack'
     )
     const preview = printPreview($(box, 'dd365-paper'), html, () => tell(t.noPrint))
-    printing = { ...preview, html, name: 'DD365-' + a.day + '-teacher-' + duration + 'min' }
+    printing = { ...preview, html, name: 'Open-Starling-365-' + a.day + '-teacher-' + duration + 'min' }
   }
   async function savePDF(b) {
     const shot = printing
@@ -643,7 +647,7 @@ export function mount(view, spec) {
     })
     if (separate) {
       const doc = other.document
-      doc.title = 'DD365 · ' + a.title[lang]
+      doc.title = 'Open Starling 365 · ' + a.title[lang]
       doc.documentElement.lang = lang
       doc.body.style.cssText = 'background:#0e2443;margin:0'
       const el = doc.createElement('dd365-board')
@@ -670,6 +674,8 @@ export function mount(view, spec) {
     } else cast.attach($(box, '.receiver'))
     box.focus({ preventScroll: true })
   }
+  host.lang = lang
+  const refreshActivityLabels = bindActivityLabels(document.body, host)
   function switchLanguage() {
     const op = native.current().lang
     if (cast) cast.stop()
@@ -678,6 +684,7 @@ export function mount(view, spec) {
     overlay.lang = lang
     t = dd365Texts[lang]
     if (op && stage.lang !== lang && native.has(op)) native.fire(op)
+    refreshActivityLabels()
     paintReceipt()
     sync()
     if (!op && !stage.querySelector('[data-dd365-follow-language]')) tell(t.frameOnly)
@@ -871,8 +878,7 @@ export function mount(view, spec) {
     const action = historyKey(e)
     if (!action) return projectionKey(e)
     if (e.repeat) return e.preventDefault()
-    // The two puppet editors have separate histories, including redo
-    // in the simplified stage where there is no native redo button.
+    // The movie timeline and the story stage have independent histories.
     if (a.id === '005') {
       const request = new CustomEvent('dd365:puppet-history', {
         cancelable:true, detail:{redo:action === 'redo'},

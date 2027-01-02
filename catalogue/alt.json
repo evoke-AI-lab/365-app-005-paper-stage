@@ -1,0 +1,30 @@
+{
+  "cover.webp": {
+    "zh-HK": "戴皇冠的小金魚在夜色中跳向香港電車。",
+    "en": "A crowned paper goldfish jumps towards a Hong Kong tram at night."
+  },
+  "tram.webp": {
+    "zh-HK": "在場景庫選擇電車夜遊，時間軸上出現第一格。",
+    "en": "Night tram fills the stage above a four-second shot."
+  },
+  "place.webp": {
+    "zh-HK": "從角色庫把金魚拖到電車前面。",
+    "en": "A goldfish from Cast appears in front of the tram."
+  },
+  "draw.webp": {
+    "zh-HK": "由左邊畫出金魚跳向車門的弧線。",
+    "en": "A curved path ends at the tram door."
+  },
+  "bell.webp": {
+    "zh-HK": "電車鈴出現在第一格的音效軌。",
+    "en": "A tram bell sits on the sound track beneath the first shot."
+  },
+  "two.webp": {
+    "zh-HK": "複製第一格後，時間軸上有兩段四秒畫面。",
+    "en": "Duplicating a shot makes two four-second clips."
+  },
+  "english.webp": {
+    "zh-HK": "重開英文作品，時間軸保留電車與海旁兩幕、對白和音效。",
+    "en": "The reopened English project keeps both sets, captions and sounds."
+  }
+}

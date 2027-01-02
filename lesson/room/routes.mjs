@@ -4,15 +4,16 @@ export const design = {
     guide: 'w:learn',
     demo: 'w:stage',
     nav: ['w:pExperiment', 'w:pToggle', '[data-m=toMovie]'],
-    undo: 'w:pUndo',
+    // Both story views edit the same film. Use its persistent controls,
+    // not a copy recreated only when the small stage refreshes.
+    undo: 'd:undo',
+    redo: 'd:redo',
     files: [{ action: 'w:pFile', caption: { 'zh-HK': '短片、劇照與故事檔', en: 'Film, stills and story files' } }],
     save: 'w:pFile>[data-w=pDo][data-v=save]',
     open: 'w:pFile>[data-w=pDo][data-v=load]',
     alternate: {
       when: 'body:not(.pKids)',
       nav: ['w:pToggle', 'd:addActor', 'w:pExperiment', '[data-m=toMovie]'],
-      undo: 'd:undo',
-      redo: 'd:redo',
       files: [
         { action: 'd:export', caption: { 'zh-HK': '匯出紙偶短片', en: 'Export your film' } },
         { action: 'd:files', caption: { 'zh-HK': '進階片場檔案', en: 'Studio files' } },
