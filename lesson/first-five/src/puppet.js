@@ -1,3 +1,4 @@
+import { keeps, keptChanged } from '../../kept.mjs'
 import {
   frame,
   $,
@@ -853,14 +854,31 @@ function save() {
 async function replace(next, empty = false) {
   ensure(validFilm(next), '未能讀取這個故事。請選擇從本程式下載的完整工作檔。')
   await prepActors(next.actors)
+  putFilm(next, empty, false)
+  keptChanged()
+}
+function putFilm(next, empty, fromStorage) {
   projection?.reset()
   film = next
   past = []
   future = []
   syncHistory()
-  touch(false)
+  touch(fromStorage)
   switchShot(0, empty ? 0 : next.shots[0].duration / 2)
 }
+keeps('stage', {
+  data: () => film,
+  read(value) {
+    ensure(validFilm(value))
+    // Custom actors carry pictures and recorded voices live directly on the shots.
+    if (value.actors.length || value.shots.some((shot) => shot.audio)) throw Error('Use a project file for personal media')
+    return value
+  },
+  put(value) {
+    // A kept story can only reference the two built-in actors.
+    putFilm(value, true, true)
+  },
+})
 async function reset(fresh) {
   if (!(await mayLeave())) return
   const f = demo()
