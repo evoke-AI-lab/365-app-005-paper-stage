@@ -1,3 +1,4 @@
+import { keeps, keptChanged, isKept, onKept } from '../../../kept.mjs'
 import { activityText } from '../../../../lib/i18n.ts'
 import { $, tell, panel, esc, dl, pngFile, icon, confirmBox } from '../dom.js'
 import { button, events, relabel } from './ui.js'
@@ -19,7 +20,7 @@ import {
   atTime,
 } from './model.js'
 import { mediaStore, library } from './media.js'
-import { pack } from './project.js'
+import { pack, validateMovie } from './project.js'
 import { exportMovie, filename } from './export.js'
 import { readyArt } from './renderer.js'
 import { stage } from './stage.js'
@@ -300,8 +301,8 @@ export function mountMovie(api) {
       lastRevision = revision
       movieReceipt.change(dirty)
     }
-    bar.classList.toggle('mvDirty', dirty)
-    $('[data-m=save]', bar).title = dirty ? '儲存最新修改' : '儲存電影作品檔'
+    bar.classList.toggle('mvDirty', dirty && !isKept())
+    $('[data-m=save]', bar).title = dirty && !isKept() ? '儲存最新修改' : '儲存電影作品檔'
   }
   s.refresh = () => {
     s.assetRow = null
@@ -336,6 +337,7 @@ export function mountMovie(api) {
     if (undo.length > 35) undo.shift()
     redo.length = 0
     version = ++rev
+    keptChanged()
     s.collect()
     update()
     return true
@@ -345,6 +347,7 @@ export function mountMovie(api) {
     s.id = a.id
     s.time = a.time
     version = a.version
+    keptChanged()
     s.path = false
   }
   function history(from, to) {
@@ -405,6 +408,19 @@ export function mountMovie(api) {
     s.timeline.reveal(s.id)
     s.shelf.drawShelf()
   }
+  keeps('movie', {
+    data: () => ({ name: s.p.name, clips: s.p.clips, rows: s.p.rows, easy: !!s.p.easy }),
+    // The file reader accepts imported media only with matching binary files. Pass no files here.
+    read: (value) => validateMovie(value, [], library),
+    begun: () => dirty || s.inspector.hasPendingText(),
+    put(value) {
+      s.reset(value)
+      undo.length = redo.length = 0
+      s.collect()
+      update()
+    },
+  })
+  onKept(() => updateDirty())
   s.rename = (value) =>
     s.commit(() => {
       s.p.name = value.trim() || '我的小電影'
@@ -666,7 +682,7 @@ export function mountMovie(api) {
     true,
   )
   window.addEventListener('beforeunload', (e) => {
-    if (dirty || (s.active && s.ready && [...document.querySelectorAll('.mvName input,.mvTitle input')].some(el=>el.value!==s.p.name))) {
+    if ((dirty && !isKept()) || s.inspector.hasPendingText() || (s.active && s.ready && [...document.querySelectorAll('.mvName input,.mvTitle input')].some(el=>el.value!==s.p.name))) {
       e.preventDefault()
       e.returnValue = ''
     }
